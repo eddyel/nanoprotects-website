@@ -50,6 +50,16 @@ const galleryImages: GalleryImage[] = [
 
 const SITE = 'https://nanoprotects.com';
 
+// Date de premiere publication des videos sur le site, et duree reelle de
+// chaque fichier. Google exige uploadDate et accepte mal un VideoObject sans
+// duree ni vignette.
+const VIDEO_PUBLISHED = '2026-12-02';
+const VIDEO_DURATIONS: Record<string, string> = {
+  '/images/showroom/mur-briquettes-hotel.mp4': 'PT18S',
+  '/images/showroom/mur-enduit-particulier.mp4': 'PT13S',
+  '/images/showroom/mur-pise-hotel.mp4': 'PT12S',
+};
+
 function toJsonLd(data: unknown): string {
   return JSON.stringify(data).replace(/</g, '\\u003c');
 }
@@ -110,6 +120,26 @@ export default function Showroom() {
   const tx = (key: string, fallback: string): string =>
     (t.showroom[key as keyof typeof t.showroom] as string) || fallback;
 
+  // Balisage des videos.
+  // Sans VideoObject, Google ne sait pas qu'une video existe sur cette page :
+  // la vignette est une image, et l'adresse du fichier .mp4 n'apparait qu'au
+  // clic, injectee par le JavaScript de la visionneuse. Search Console
+  // repondait donc, a juste titre, "No video indexed".
+  const videoLd = galleryImages
+    .filter((img) => img.isVideo && img.videoMp4 && img.videoPoster)
+    .map((img) => ({
+      '@context': 'https://schema.org',
+      '@type': 'VideoObject',
+      name: tx(img.titleKey, img.title),
+      description: tx(img.descriptionKey, img.title),
+      thumbnailUrl: [SITE + img.videoPoster],
+      contentUrl: SITE + img.videoMp4,
+      uploadDate: VIDEO_PUBLISHED,
+      duration: VIDEO_DURATIONS[img.videoMp4 as string] || undefined,
+      inLanguage: language,
+      publisher: { '@type': 'Organization', name: 'NanoProtects', url: `${SITE}/` },
+    }));
+
   // Balisage de la galerie.
   // Il est rendu dans le JSX et non injecte par un effet, sinon il n'existe
   // que dans le navigateur et reste absent du HTML pre-rendu.
@@ -156,6 +186,13 @@ export default function Showroom() {
     <div className="min-h-screen bg-white">
       <Navigation />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: toJsonLd(galleryLd) }} />
+      {videoLd.map((v) => (
+        <script
+          key={v.contentUrl}
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: toJsonLd(v) }}
+        />
+      ))}
       
       <div className="bg-gray-100 py-20">
         <div className="container max-w-5xl">
