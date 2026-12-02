@@ -99,6 +99,8 @@ const requiredMarkers = {
   // HTML servi, et non un placeholder, et que plus rien ne pointe vers un
   // hebergeur tiers. Si LazyImage regresse, ces marqueurs disparaissent.
   "/showroom": [
+    '"@type":"VideoObject"',
+    "/images/showroom/mur-pise-hotel.mp4",
     "/images/showroom/bejmat-corridor-riad.webp",
     "/images/showroom/sol-cuisine-carreaux-beldi-riad.webp",
     "/images/showroom/mur-briquettes-hotel-poster.webp",
@@ -106,6 +108,8 @@ const requiredMarkers = {
     '"@type":"ImageObject"',
   ],
   "/nos-realisations": [
+    '"@type":"VideoObject"',
+    "/images/showroom/mur-pise-hotel.mp4",
     "/images/showroom/bejmat-corridor-riad.webp",
     "/images/showroom/sol-cuisine-carreaux-beldi-riad.webp",
     '"@type":"ImageGallery"',
