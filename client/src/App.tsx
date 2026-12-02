@@ -18,6 +18,7 @@ const MateriauxExpertises = lazy(() => import("./pages/MateriauxExpertises"));
 const NettoyageBejmat = lazy(() => import("./pages/NettoyageBejmat"));
 const ClassementHotelier = lazy(() => import("./pages/ClassementHotelier"));
 const TempsCyclesEntretien = lazy(() => import("./pages/TempsCyclesEntretien"));
+const RenovationPierreTaza = lazy(() => import("./pages/RenovationPierreTaza"));
 const Contact = lazy(() => import("./pages/Contact"));
 const Confirmation = lazy(() => import("./pages/Confirmation"));
 const NotFound = lazy(() => import("./pages/NotFound"));
@@ -59,6 +60,10 @@ const pageSeoFr: Record<string, { title: string; description: string }> = {
   "/temps-cycles-entretien-sols-hotellerie": {
     title: "Temps et cycles d'entretien des sols | NanoProtects",
     description: "Cadences de référence du secteur en mètres et minutes : temps de nettoyage au 100 m², temps par chambre, cycles et fréquences en hôtellerie.",
+  },
+  "/renovation-pierre-de-taza-marrakech": {
+    title: "Rénovation pierre de Taza à Marrakech | NanoProtects",
+    description: "Décapage, ponçage humide et protection des sols en pierre de Taza à Marrakech. Méthode à l’eau, sans décapant chimique, pour hôtels et riads.",
   },
   "/materiaux-expertises": {
     title: "Nettoyage Bejmat, Zellige, Pierre Taza, Marbre | NanoProtects",
@@ -164,6 +169,7 @@ function Router() {
         <Route path="/nettoyage-bejmat-marrakech" component={NettoyageBejmat} />
         <Route path="/classement-hotelier-maroc-etat-des-sols" component={ClassementHotelier} />
         <Route path="/temps-cycles-entretien-sols-hotellerie" component={TempsCyclesEntretien} />
+        <Route path="/renovation-pierre-de-taza-marrakech" component={RenovationPierreTaza} />
         <Route path="/contact" component={Contact} />
         <Route path="/confirmation" component={Confirmation} />
         <Route path="/merci" component={Confirmation} />
