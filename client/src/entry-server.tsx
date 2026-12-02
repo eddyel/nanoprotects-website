@@ -13,6 +13,7 @@ import MateriauxExpertises  from "./pages/MateriauxExpertises";
 import NettoyageBejmat      from "./pages/NettoyageBejmat";
 import ClassementHotelier   from "./pages/ClassementHotelier";
 import TempsCyclesEntretien from "./pages/TempsCyclesEntretien";
+import RenovationPierreTaza from "./pages/RenovationPierreTaza";
 import Contact              from "./pages/Contact";
 
 const routeMap: Record<string, React.ComponentType> = {
@@ -26,6 +27,7 @@ const routeMap: Record<string, React.ComponentType> = {
   "/nettoyage-bejmat-marrakech": NettoyageBejmat,
   "/classement-hotelier-maroc-etat-des-sols": ClassementHotelier,
   "/temps-cycles-entretien-sols-hotellerie": TempsCyclesEntretien,
+  "/renovation-pierre-de-taza-marrakech": RenovationPierreTaza,
   "/contact":               Contact,
 };
 
