@@ -5,25 +5,6 @@ import Navigation from '@/components/Navigation';
 import LazyImage from '@/components/LazyImage';
 import { useLanguage } from '@/contexts/LanguageContext';
 
-const useLazyImage = (ref: React.RefObject<HTMLImageElement>) => {
-  const [isLoaded, setIsLoaded] = useState(false);
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting && ref.current) {
-          const img = ref.current;
-          const src = img.dataset.src;
-          if (src) { img.src = src; img.onload = () => setIsLoaded(true); observer.unobserve(img); }
-        }
-      },
-      { rootMargin: '50px' }
-    );
-    if (ref.current) observer.observe(ref.current);
-    return () => { if (ref.current) observer.unobserve(ref.current); };
-  }, [ref]);
-  return isLoaded;
-};
-
 interface GalleryImage {
   id: string;
   category: string | string[];
@@ -57,15 +38,21 @@ const galleryImages: GalleryImage[] = [
   { id: '15', category: 'Pierre de Taza', beforeImage: '/images/plage-piscine-pierre-taza-hotel.webp', afterImage: '/images/plage-piscine-pierre-taza-hotel.webp', title: 'Plage Piscine Pierre de Taza - Hotel', titleKey: 'title15', descriptionKey: 'desc15', isSingleImage: true, hideLabels: true },
   { id: '16', category: 'Pierre de Taza', beforeImage: '/images/sol-pierre-taza-particulier.webp', afterImage: '/images/sol-pierre-taza-particulier.webp', title: 'Sol Pierre de Taza - Particulier', titleKey: 'title16', descriptionKey: 'desc16', isSingleImage: true, hideLabels: true },
   { id: '17', category: 'Carreaux Beldi', beforeImage: '/images/showroom/plage-piscine-carreaux-beldi-marbre.webp', afterImage: '/images/showroom/plage-piscine-carreaux-beldi-marbre.webp', title: 'Plage Piscine Carreaux Beldi & Marbre - Hotel', titleKey: 'title17', descriptionKey: 'desc17', isSingleImage: true, hideLabels: true },
-  { id: '18', category: 'Carreaux Beldi', beforeImage: 'https://files.manuscdn.com/user_upload_by_module/session_file/310419663028302117/dDELTBipCGPPRtHU.png', afterImage: 'https://files.manuscdn.com/user_upload_by_module/session_file/310419663028302117/dDELTBipCGPPRtHU.png', title: 'Sol Cuisine Carreaux Beldi - Riad', titleKey: 'title18', descriptionKey: 'desc18', isSingleImage: true },
+  { id: '18', category: 'Carreaux Beldi', beforeImage: '/images/showroom/sol-cuisine-carreaux-beldi-riad.webp', afterImage: '/images/showroom/sol-cuisine-carreaux-beldi-riad.webp', title: 'Sol Cuisine Carreaux Beldi - Riad', titleKey: 'title18', descriptionKey: 'desc18', isSingleImage: true },
   { id: '19', category: ['Carreaux Beldi', 'Zellige'], beforeImage: '/images/showroom/sol-restaurant-carreaux-beldi-zellige-riad.webp', afterImage: '/images/showroom/sol-restaurant-carreaux-beldi-zellige-riad.webp', title: 'Sol Restaurant Carreaux Beldi & Zellige - Riad', titleKey: 'title19', descriptionKey: 'desc19', isSingleImage: true },
-  { id: '22', category: 'Minéralisation', videoMp4: 'https://files.manuscdn.com/user_upload_by_module/session_file/310419663028302117/PwAnpbCHRHTexxKs.mpeg', videoPoster: undefined, title: 'Mur Briquettes - Hotel', titleKey: 'title22', descriptionKey: 'desc22', isVideo: true, hideLabels: true },
-  { id: '23', category: 'Minéralisation', videoMp4: 'https://files.manuscdn.com/user_upload_by_module/session_file/310419663028302117/jPXDZdIxLKDvTMwd.mp4', videoPoster: undefined, title: 'Mur Enduit - Particulier', titleKey: 'title23', descriptionKey: 'desc23', isVideo: true, hideLabels: true },
-  { id: '24', category: 'Minéralisation', videoMp4: 'https://files.manuscdn.com/user_upload_by_module/session_file/310419663028302117/PaXedwwiKCwYIUps.mp4', videoPoster: undefined, title: 'Mur en Pisé - Hotel', titleKey: 'title24', descriptionKey: 'desc24', isVideo: true, hideLabels: true },
-  { id: '25', category: ['Marbre', 'Zellige'], beforeImage: '/images/showroom/Marbre, Zellige Av-Ap.png', afterImage: '/images/showroom/Marbre, Zellige Av-Ap.png', title: 'Fontaine Marbre & Zellige - Relais Châteaux', titleKey: 'title25', descriptionKey: 'desc25', isSingleImage: true },
-  { id: '26', category: 'Marbre', beforeImage: '/images/showroom/2 Console Marbre Noir.png', afterImage: '/images/showroom/2 Console Marbre Noir.png', title: 'Console Marbre Noir - Relais Châteaux', titleKey: 'title26', descriptionKey: 'desc26', isSingleImage: true },
-  { id: '27', category: 'Métal', beforeImage: '/images/showroom/Transat Allu Protected.png', afterImage: '/images/showroom/Transat Allu Protected.png', title: 'Transat Aluminium - Particulier', titleKey: 'title27', descriptionKey: 'desc27', isSingleImage: true },
+  { id: '22', category: 'Minéralisation', videoMp4: '/images/showroom/mur-briquettes-hotel.mp4', videoPoster: '/images/showroom/mur-briquettes-hotel-poster.webp', title: 'Mur Briquettes - Hotel', titleKey: 'title22', descriptionKey: 'desc22', isVideo: true, hideLabels: true },
+  { id: '23', category: 'Minéralisation', videoMp4: '/images/showroom/mur-enduit-particulier.mp4', videoPoster: '/images/showroom/mur-enduit-particulier-poster.webp', title: 'Mur Enduit - Particulier', titleKey: 'title23', descriptionKey: 'desc23', isVideo: true, hideLabels: true },
+  { id: '24', category: 'Minéralisation', videoMp4: '/images/showroom/mur-pise-hotel.mp4', videoPoster: '/images/showroom/mur-pise-hotel-poster.webp', title: 'Mur en Pisé - Hotel', titleKey: 'title24', descriptionKey: 'desc24', isVideo: true, hideLabels: true },
+  { id: '25', category: ['Marbre', 'Zellige'], beforeImage: '/images/showroom/fontaine-marbre-zellige-relais-chateaux.webp', afterImage: '/images/showroom/fontaine-marbre-zellige-relais-chateaux.webp', title: 'Fontaine Marbre & Zellige - Relais Châteaux', titleKey: 'title25', descriptionKey: 'desc25', isSingleImage: true },
+  { id: '26', category: 'Marbre', beforeImage: '/images/showroom/console-marbre-noir-relais-chateaux.webp', afterImage: '/images/showroom/console-marbre-noir-relais-chateaux.webp', title: 'Console Marbre Noir - Relais Châteaux', titleKey: 'title26', descriptionKey: 'desc26', isSingleImage: true },
+  { id: '27', category: 'Métal', beforeImage: '/images/showroom/transat-aluminium-particulier.webp', afterImage: '/images/showroom/transat-aluminium-particulier.webp', title: 'Transat Aluminium - Particulier', titleKey: 'title27', descriptionKey: 'desc27', isSingleImage: true },
 ];
+
+const SITE = 'https://nanoprotects.com';
+
+function toJsonLd(data: unknown): string {
+  return JSON.stringify(data).replace(/</g, '\\u003c');
+}
 
 export default function Showroom() {
   const { t, language } = useLanguage();
@@ -85,54 +72,6 @@ export default function Showroom() {
       es: 'Nuestros Proyectos – Antes/Después Bejmat, Zellige, Piedra Taza, Mármol | NanoProtects Marrakech',
     };
     document.title = pageTitles[language] || pageTitles['fr'];
-  }, [language]);
-
-  // SEO — Schema.org ImageGallery
-  useEffect(() => {
-    const schemaData = {
-      "@context": "https://schema.org",
-      "@type": "ImageGallery",
-      "name": language === 'fr' ? "Galerie avant/après – Nettoyage bejmat, zellige, pierre taza, marbre à Marrakech"
-        : language === 'en' ? "Before/after gallery – Bejmat, zellige, taza stone, marble cleaning in Marrakech"
-        : language === 'ar' ? "معرض قبل/بعد – تنظيف البيجمات والزليج وحجر تازة والرخام في مراكش"
-        : "Galería antes/después – Limpieza bejmat, zellige, piedra taza, mármol en Marrakech",
-      "url": "https://nanoprotects.com/showroom/",
-      "description": language === 'fr' ? "Découvrez les transformations spectaculaires de NanoProtects : nettoyage et protection du bejmat, zellige, carreaux de ciment beldi, pierre taza et marbre dans les hôtels et riads de Marrakech."
-        : language === 'en' ? "Discover NanoProtects spectacular transformations: cleaning and protection of bejmat, zellige, beldi cement tiles, taza stone and marble in Marrakech hotels and riads."
-        : language === 'ar' ? "اكتشف التحولات المذهلة لـ NanoProtects: تنظيف وحماية البيجمات والزليج وبلاط الإسمنت البلدي وحجر تازة والرخام في فنادق ورياض مراكش."
-        : "Descubra las transformaciones espectaculares de NanoProtects: limpieza y protección de bejmat, zellige, baldosas de cemento beldi, piedra taza y mármol en hoteles y riads de Marrakech.",
-      "provider": {
-        "@type": "LocalBusiness",
-        "name": "NanoProtects",
-        "telephone": "+212675971971",
-        "address": {
-          "@type": "PostalAddress",
-          "streetAddress": "Q.I. Sidi Ghanem, N°158, B44",
-          "addressLocality": "Marrakech",
-          "addressRegion": "Marrakech-Safi",
-          "postalCode": "40000",
-          "addressCountry": "MA"
-        }
-      },
-      "image": galleryImages
-        .filter(img => img.beforeImage && !img.isVideo)
-        .slice(0, 10)
-        .map(img => ({
-          "@type": "ImageObject",
-          "url": `https://nanoprotects.com${img.beforeImage}`,
-          "name": img.title,
-          "description": img.descriptionKey
-        }))
-    };
-
-    const script = document.createElement('script');
-    script.type = 'application/ld+json';
-    script.id = 'showroom-schema-ld';
-    script.textContent = JSON.stringify(schemaData);
-    const existing = document.getElementById('showroom-schema-ld');
-    if (existing) existing.remove();
-    document.head.appendChild(script);
-    return () => { const el = document.getElementById('showroom-schema-ld'); if (el) el.remove(); };
   }, [language]);
 
   const filteredImages = selectedCategory === 'Tous'
@@ -167,9 +106,56 @@ export default function Showroom() {
     return internalName;
   };
 
+  // Raccourci de traduction, avec repli sur le libelle francais du tableau.
+  const tx = (key: string, fallback: string): string =>
+    (t.showroom[key as keyof typeof t.showroom] as string) || fallback;
+
+  // Balisage de la galerie.
+  // Il est rendu dans le JSX et non injecte par un effet, sinon il n'existe
+  // que dans le navigateur et reste absent du HTML pre-rendu.
+  const galleryLd = {
+    '@context': 'https://schema.org',
+    '@type': 'ImageGallery',
+    name:
+      language === 'fr' ? 'Galerie avant/après – Nettoyage bejmat, zellige, pierre de Taza, marbre à Marrakech'
+      : language === 'en' ? 'Before/after gallery – Bejmat, zellige, Taza stone, marble cleaning in Marrakech'
+      : language === 'ar' ? 'معرض قبل/بعد – تنظيف البيجمات والزليج وحجر تازة والرخام في مراكش'
+      : 'Galería antes/después – Limpieza bejmat, zellige, piedra Taza, mármol en Marrakech',
+    url: `${SITE}/showroom/`,
+    description:
+      language === 'fr' ? "Réalisations NanoProtects en hôtels et riads de Marrakech : décapage, ponçage humide, reprise des joints, nettoyage et protection du bejmat, du zellige, des carreaux de ciment beldi, de la pierre de Taza et du marbre."
+      : language === 'en' ? 'NanoProtects projects in Marrakech hotels and riads: stripping, wet honing, joint repair, cleaning and protection of bejmat, zellige, beldi cement tiles, Taza stone and marble.'
+      : language === 'ar' ? 'إنجازات NanoProtects في فنادق ورياض مراكش: تنظيف وحماية البيجمات والزليج وبلاط الإسمنت البلدي وحجر تازة والرخام.'
+      : 'Proyectos de NanoProtects en hoteles y riads de Marrakech: limpieza y protección de bejmat, zellige, baldosas de cemento beldi, piedra Taza y mármol.',
+    provider: {
+      '@type': 'LocalBusiness',
+      name: 'NanoProtects',
+      telephone: '+212675971971',
+      url: `${SITE}/`,
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: 'Q.I. Sidi Ghanem, N°158, B44',
+        addressLocality: 'Marrakech',
+        addressRegion: 'Marrakech-Safi',
+        postalCode: '40000',
+        addressCountry: 'MA',
+      },
+    },
+    image: galleryImages
+      .filter((img) => !img.isVideo && img.beforeImage)
+      .map((img) => ({
+        '@type': 'ImageObject',
+        contentUrl: SITE + img.beforeImage,
+        url: SITE + img.beforeImage,
+        name: tx(img.titleKey, img.title),
+        description: tx(img.descriptionKey, img.title),
+      })),
+  };
+
   return (
     <div className="min-h-screen bg-white">
       <Navigation />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: toJsonLd(galleryLd) }} />
       
       <div className="bg-gray-100 py-20">
         <div className="container max-w-5xl">
@@ -209,7 +195,15 @@ export default function Showroom() {
             >
               {image.isVideo ? (
                 <div className="relative w-full h-64 bg-black">
-                  <video src={image.videoMp4} className="w-full h-full object-cover" preload="metadata" playsInline muted />
+                  {/* Vignette : une vraie image, pas un element video.
+                      Le poster d'une balise video n'est pas indexe comme image,
+                      et preload="metadata" telechargeait l'en-tete des trois
+                      videos a chaque ouverture de la page. */}
+                  <LazyImage
+                    src={image.videoPoster || ''}
+                    alt={`${tx(image.titleKey, image.title)} - NanoProtects Marrakech`}
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                  />
                   <div className="absolute inset-0 flex items-center justify-center bg-black/40 group-hover:bg-black/50 transition pointer-events-none">
                     <div className="text-white text-4xl">▶</div>
                   </div>
@@ -253,7 +247,7 @@ export default function Showroom() {
               <div className="flex-1 min-h-0 flex flex-col max-h-[70vh]">
                 {selectedImage.isVideo ? (
                   <div className="relative w-full bg-black rounded-lg overflow-hidden">
-                    <video key={selectedImage.id} ref={videoRef} src={selectedImage.videoMp4} className="w-full h-auto max-h-[70vh] object-contain" controls autoPlay playsInline preload="auto" onPlay={() => setIsPlaying(true)} onPause={() => setIsPlaying(false)} onEnded={() => setIsPlaying(false)} />
+                    <video key={selectedImage.id} ref={videoRef} src={selectedImage.videoMp4} poster={selectedImage.videoPoster} className="w-full h-auto max-h-[70vh] object-contain" controls autoPlay playsInline preload="auto" onPlay={() => setIsPlaying(true)} onPause={() => setIsPlaying(false)} onEnded={() => setIsPlaying(false)} />
                     {!isPlaying && (
                       <button onClick={handlePlayAgain} className="absolute inset-0 flex items-center justify-center bg-black/40 hover:bg-black/60 transition text-white text-6xl cursor-pointer" aria-label="Play video">▶</button>
                     )}
