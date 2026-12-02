@@ -1,5 +1,3 @@
-import { useRef, useState, useEffect } from 'react';
-
 interface LazyImageProps {
   src: string;
   alt: string;
@@ -8,8 +6,22 @@ interface LazyImageProps {
   width?: number | string;
   height?: number | string;
   fetchPriority?: 'high' | 'low' | 'auto';
+  loading?: 'lazy' | 'eager';
 }
 
+/**
+ * Image du showroom.
+ *
+ * Avant : un IntersectionObserver remplacait un placeholder SVG gris par la
+ * vraie image au defilement. Comme l'observateur n'existe pas au pre-rendu,
+ * le HTML servi aux moteurs ne contenait que le placeholder : aucune des
+ * realisations n'etait indexable, ni par Google Images ni par les robots qui
+ * n'executent pas JavaScript.
+ *
+ * Maintenant : la vraie adresse est rendue directement dans le HTML, et le
+ * differe est confie a l'attribut natif loading="lazy", gere par tous les
+ * navigateurs modernes et compris par Google.
+ */
 export default function LazyImage({
   src,
   alt,
@@ -18,58 +30,19 @@ export default function LazyImage({
   width,
   height,
   fetchPriority = 'auto',
+  loading = 'lazy',
 }: LazyImageProps) {
-  const imgRef = useRef<HTMLImageElement>(null);
-  const [isLoaded, setIsLoaded] = useState(false);
-  const [imageSrc, setImageSrc] = useState<string | null>(null);
-
-  // Reset image source when src prop changes
-  useEffect(() => {
-    setImageSrc(null);
-    setIsLoaded(false);
-  }, [src]);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting && imgRef.current && !imageSrc) {
-          setImageSrc(src);
-          observer.unobserve(imgRef.current);
-        }
-      },
-      { rootMargin: '50px' }
-    );
-
-    if (imgRef.current) observer.observe(imgRef.current);
-
-    return () => {
-      if (imgRef.current) observer.unobserve(imgRef.current);
-    };
-  }, [src, imageSrc]);
-
-  const handleImageLoad = () => {
-    setIsLoaded(true);
-    onLoad?.();
-  };
-
   return (
     <img
-      ref={imgRef}
-      src={
-        imageSrc ||
-        'data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 400 300%22%3E%3Crect fill=%22%23f0f0f0%22 width=%22400%22 height=%22300%22/%3E%3C/svg%3E'
-      }
+      src={src}
       alt={alt}
-      className={`${className} ${!isLoaded ? 'blur-sm' : 'blur-0'} transition-all duration-300`}
-      onLoad={handleImageLoad}
-      // Dimensions explicites — corrige le warning PageSpeed "Image elements do not have explicit width and height"
+      className={className}
+      onLoad={onLoad}
+      // Dimensions explicites : evite le decalage de mise en page au chargement.
       width={width ?? 800}
       height={height ?? 600}
-      // Chargement différé natif en complément de l'IntersectionObserver
-      loading="lazy"
-      // Décodage asynchrone — améliore le LCP mobile
+      loading={loading}
       decoding="async"
-      // Priorité fetch pour l'image héro si nécessaire
       fetchPriority={fetchPriority}
     />
   );
