@@ -15,6 +15,7 @@ const routes = [
   "/", "/a-propos", "/pourquoi-nous-choisir", "/notre-methode",
   "/materiaux-expertises", "/nettoyage-bejmat-marrakech", "/classement-hotelier-maroc-etat-des-sols",
   "/temps-cycles-entretien-sols-hotellerie",
+  "/renovation-pierre-de-taza-marrakech",
   "/showroom", "/nos-realisations", "/contact",
 ];
 
@@ -35,6 +36,10 @@ const pageSeo = {
   "/classement-hotelier-maroc-etat-des-sols": {
     title: "Classement hôtelier Maroc : l'état des sols | NanoProtects",
     description: "Ce que la réforme du classement hôtelier marocain (loi 80-14, arrêté 985-24) exige de l'état des sols des hôtels et riads, et comment s'y préparer.",
+  },
+  "/renovation-pierre-de-taza-marrakech": {
+    title: "Rénovation pierre de Taza à Marrakech | NanoProtects",
+    description: "Décapage, ponçage humide et protection des sols en pierre de Taza à Marrakech. Méthode à l’eau, sans décapant chimique, pour hôtels et riads.",
   },
   "/temps-cycles-entretien-sols-hotellerie": {
     title: "Temps et cycles d'entretien des sols | NanoProtects",
@@ -105,6 +110,16 @@ const requiredMarkers = {
     "/images/showroom/sol-cuisine-carreaux-beldi-riad.webp",
     '"@type":"ImageGallery"',
     '"@type":"ImageObject"',
+  ],
+  "/renovation-pierre-de-taza-marrakech": [
+    "Une pierre calcaire, et tout",
+    "Les trois dégradations que nous rencontrons le plus",
+    "La preuve tient en onze secondes",
+    "Questions fréquentes sur la pierre de Taza",
+    "/images/showroom/pierre-taza-test-eau-plage-piscine.mp4",
+    '"@type":"VideoObject"',
+    '"@type":"FAQPage"',
+    '"@type":"Service"',
   ],
   "/temps-cycles-entretien-sols-hotellerie": [
     "Temps, cycles et fréquences",
