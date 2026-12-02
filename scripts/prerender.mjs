@@ -90,6 +90,22 @@ const requiredMarkers = {
     '"@type":"FAQPage"',
     '"@type":"Article"',
   ],
+  // Le showroom : on verifie que les vraies adresses d'images sont bien dans le
+  // HTML servi, et non un placeholder, et que plus rien ne pointe vers un
+  // hebergeur tiers. Si LazyImage regresse, ces marqueurs disparaissent.
+  "/showroom": [
+    "/images/showroom/bejmat-corridor-riad.webp",
+    "/images/showroom/sol-cuisine-carreaux-beldi-riad.webp",
+    "/images/showroom/mur-briquettes-hotel-poster.webp",
+    '"@type":"ImageGallery"',
+    '"@type":"ImageObject"',
+  ],
+  "/nos-realisations": [
+    "/images/showroom/bejmat-corridor-riad.webp",
+    "/images/showroom/sol-cuisine-carreaux-beldi-riad.webp",
+    '"@type":"ImageGallery"',
+    '"@type":"ImageObject"',
+  ],
   "/temps-cycles-entretien-sols-hotellerie": [
     "Temps, cycles et fréquences",
     "Combien de temps pour nettoyer 100 m² de sol",
