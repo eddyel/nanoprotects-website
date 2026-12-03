@@ -554,6 +554,28 @@ export default function NettoyageBejmat() {
                 Ce que la réforme exige de vos sols
               </Link>
               <p className="text-gray-700 mt-3">
+                Les carreaux de ciment beldi posent une contrainte que le bejmat n&apos;a pas : leur motif vit dans
+                l&apos;épaisseur du carreau, donc l&apos;abrasion s&apos;y dose au dixième de millimètre.{' '}
+                <Link
+                  href="/renovation-carreaux-ciment-beldi-marrakech"
+                  className="font-semibold underline underline-offset-4"
+                  style={{ color: brand }}
+                >
+                  Voir la page carreaux beldi
+                </Link>
+              </p>
+              <p className="text-gray-700 mt-3">
+                Autre matériau, autre protocole : la pierre de Taza est un calcaire que l&apos;acide détruit, et sa
+                préparation ne ressemble pas à celle du bejmat.{' '}
+                <Link
+                  href="/renovation-pierre-de-taza-marrakech"
+                  className="font-semibold underline underline-offset-4"
+                  style={{ color: brand }}
+                >
+                  Voir la page pierre de Taza
+                </Link>
+              </p>
+              <p className="text-gray-700 mt-3">
                 Pour chiffrer et planifier l&apos;entretien, voir{' '}
                 <Link
                   href="/temps-cycles-entretien-sols-hotellerie"

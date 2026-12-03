@@ -1,6 +1,7 @@
 import { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, ChevronLeft, ChevronRight } from 'lucide-react';
+import { Link } from 'wouter';
 import Navigation from '@/components/Navigation';
 import LazyImage from '@/components/LazyImage';
 import { useLanguage } from '@/contexts/LanguageContext';
@@ -43,6 +44,7 @@ const galleryImages: GalleryImage[] = [
   { id: '22', category: 'Minéralisation', videoMp4: '/images/showroom/mur-briquettes-hotel.mp4', videoPoster: '/images/showroom/mur-briquettes-hotel-poster.webp', title: 'Mur Briquettes - Hotel', titleKey: 'title22', descriptionKey: 'desc22', isVideo: true, hideLabels: true },
   { id: '23', category: 'Minéralisation', videoMp4: '/images/showroom/mur-enduit-particulier.mp4', videoPoster: '/images/showroom/mur-enduit-particulier-poster.webp', title: 'Mur Enduit - Particulier', titleKey: 'title23', descriptionKey: 'desc23', isVideo: true, hideLabels: true },
   { id: '24', category: 'Minéralisation', videoMp4: '/images/showroom/mur-pise-hotel.mp4', videoPoster: '/images/showroom/mur-pise-hotel-poster.webp', title: 'Mur en Pisé - Hotel', titleKey: 'title24', descriptionKey: 'desc24', isVideo: true, hideLabels: true },
+  { id: '28', category: 'Pierre de Taza', videoMp4: '/images/showroom/pierre-taza-test-eau-plage-piscine.mp4', videoPoster: '/images/showroom/pierre-taza-test-eau-plage-piscine-poster.webp', title: 'Plage Piscine Pierre de Taza - Test a l’eau', titleKey: 'title28', descriptionKey: 'desc28', isVideo: true, hideLabels: true },
   { id: '25', category: ['Marbre', 'Zellige'], beforeImage: '/images/showroom/fontaine-marbre-zellige-relais-chateaux.webp', afterImage: '/images/showroom/fontaine-marbre-zellige-relais-chateaux.webp', title: 'Fontaine Marbre & Zellige - Relais Châteaux', titleKey: 'title25', descriptionKey: 'desc25', isSingleImage: true },
   { id: '26', category: 'Marbre', beforeImage: '/images/showroom/console-marbre-noir-relais-chateaux.webp', afterImage: '/images/showroom/console-marbre-noir-relais-chateaux.webp', title: 'Console Marbre Noir - Relais Châteaux', titleKey: 'title26', descriptionKey: 'desc26', isSingleImage: true },
   { id: '27', category: 'Métal', beforeImage: '/images/showroom/transat-aluminium-particulier.webp', afterImage: '/images/showroom/transat-aluminium-particulier.webp', title: 'Transat Aluminium - Particulier', titleKey: 'title27', descriptionKey: 'desc27', isSingleImage: true },
@@ -58,6 +60,7 @@ const VIDEO_DURATIONS: Record<string, string> = {
   '/images/showroom/mur-briquettes-hotel.mp4': 'PT18S',
   '/images/showroom/mur-enduit-particulier.mp4': 'PT13S',
   '/images/showroom/mur-pise-hotel.mp4': 'PT12S',
+  '/images/showroom/pierre-taza-test-eau-plage-piscine.mp4': 'PT11S',
 };
 
 function toJsonLd(data: unknown): string {
@@ -119,6 +122,45 @@ export default function Showroom() {
   // Raccourci de traduction, avec repli sur le libelle francais du tableau.
   const tx = (key: string, fallback: string): string =>
     (t.showroom[key as keyof typeof t.showroom] as string) || fallback;
+
+  // Pages dediees par materiau, rendues en permanence dans le HTML.
+  // Ajouter un materiau revient a ajouter un objet dans chaque langue.
+  type MatLink = { href: string; label: string; text: string; cta: string };
+  const matLinks: Record<string, { heading: string; items: MatLink[] }> = {
+    fr: {
+      heading: 'Nos pages par matériau',
+      items: [
+        { href: '/nettoyage-bejmat-marrakech', label: 'Bejmat', text: 'Nettoyage, décapage, traitement du salpêtre et protection du bejmat.', cta: 'Voir la page bejmat' },
+        { href: '/renovation-pierre-de-taza-marrakech', label: 'Pierre de Taza', text: 'Décapage, ponçage humide et protection à l’eau, avec le test à l’eau en vidéo.', cta: 'Voir la page pierre de Taza' },
+        { href: '/renovation-carreaux-ciment-beldi-marrakech', label: 'Carreaux de ciment beldi', text: 'Le motif vit dans l’épaisseur : l’abrasion se dose au dixième de millimètre.', cta: 'Voir la page carreaux beldi' },
+      ],
+    },
+    en: {
+      heading: 'Our pages by material',
+      items: [
+        { href: '/nettoyage-bejmat-marrakech', label: 'Bejmat', text: 'Cleaning, stripping, saltpetre treatment and protection of bejmat.', cta: 'See the bejmat page' },
+        { href: '/renovation-pierre-de-taza-marrakech', label: 'Taza stone', text: 'Stripping, wet honing and water-only protection, with a filmed water test. Page in French.', cta: 'See the Taza stone page' },
+        { href: '/renovation-carreaux-ciment-beldi-marrakech', label: 'Beldi cement tiles', text: 'The pattern lives inside the tile: grinding is measured to the tenth of a millimetre. Page in French.', cta: 'See the beldi tiles page' },
+      ],
+    },
+    ar: {
+      heading: 'صفحاتنا حسب المادة',
+      items: [
+        { href: '/nettoyage-bejmat-marrakech', label: 'البيجمات', text: 'تنظيف البيجمات وإزالة طبقاته القديمة ومعالجة الأملاح وحمايته.', cta: 'عرض صفحة البيجمات' },
+        { href: '/renovation-pierre-de-taza-marrakech', label: 'حجر تازة', text: 'التجريد والصنفرة الرطبة والحماية بالماء، مع اختبار الماء بالفيديو. الصفحة بالفرنسية.', cta: 'عرض صفحة حجر تازة' },
+        { href: '/renovation-carreaux-ciment-beldi-marrakech', label: 'بلاط الإسمنت البلدي', text: 'النقش داخل سماكة البلاطة: الصنفرة محسوبة بدقة. الصفحة بالفرنسية.', cta: 'عرض صفحة البلاط البلدي' },
+      ],
+    },
+    es: {
+      heading: 'Nuestras páginas por material',
+      items: [
+        { href: '/nettoyage-bejmat-marrakech', label: 'Bejmat', text: 'Limpieza, decapado, tratamiento del salitre y protección del bejmat.', cta: 'Ver la página del bejmat' },
+        { href: '/renovation-pierre-de-taza-marrakech', label: 'Piedra de Taza', text: 'Decapado, pulido en húmedo y protección con agua, con prueba de agua en vídeo. Página en francés.', cta: 'Ver la página de la piedra de Taza' },
+        { href: '/renovation-carreaux-ciment-beldi-marrakech', label: 'Baldosas de cemento beldi', text: 'El motivo vive en el espesor: el pulido se mide al décimo de milímetro. Página en francés.', cta: 'Ver la página de baldosas beldi' },
+      ],
+    },
+  };
+  const mat = matLinks[language] ?? matLinks.fr;
 
   // Balisage des videos.
   // Sans VideoObject, Google ne sait pas qu'une video existe sur cette page :
@@ -269,6 +311,29 @@ export default function Showroom() {
           ))}
         </div>
       </div>
+
+      {/* Pages dediees par materiau : donne a chaque page materiau ses liens
+          entrants depuis la galerie. La galerie prouve, la page explique. */}
+      <section className="pb-16 px-4 md:px-8">
+        <div className="max-w-7xl mx-auto">
+          <h2 className="text-xl font-bold mb-4" style={{ color: '#A33215' }}>{mat.heading}</h2>
+          <ul className="grid md:grid-cols-2 gap-4 list-none p-0 m-0">
+            {mat.items.map((m) => (
+              <li
+                key={m.href}
+                className="rounded-lg p-5"
+                style={{ backgroundColor: 'rgba(255,255,255,0.92)', border: '1px solid rgba(167,92,22,0.25)' }}
+              >
+                <h3 className="text-lg font-semibold text-gray-900 mb-2">{m.label}</h3>
+                <p className="text-gray-700 leading-relaxed mb-3">{m.text}</p>
+                <Link href={m.href} className="font-semibold underline underline-offset-4" style={{ color: '#A33215' }}>
+                  {m.cta}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
 
       <AnimatePresence>
         {selectedImage && (

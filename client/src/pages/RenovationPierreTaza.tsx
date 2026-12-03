@@ -95,7 +95,11 @@ const faqs: Faq[] = [
   },
   {
     q: 'La protection change-t-elle l’aspect de la pierre ?',
-    a: 'Notre protection est pénétrante et non filmogène : elle ne dépose pas de couche brillante en surface. La pierre garde son aspect minéral. Ce qui change visuellement vient du nettoyage et du ponçage, qui rendent sa teinte à la pierre, et non de la protection elle-même.',
+    a: 'Cela dépend de la finition que vous choisissez. La protection invisible ne change rien : la pierre garde exactement sa teinte et son grain, et ce qui vous paraitra plus beau viendra du nettoyage et du ponçage, pas du produit. La protection sublimée, elle, ravive volontairement les couleurs et donne un effet mouillé durable. Aucune des deux ne pose de film brillant en surface, et aucune ne devra être décapée plus tard.',
+  },
+  {
+    q: 'Comment choisir entre la finition invisible et la finition sublimée ?',
+    a: 'Regardez deux choses. L’aspect d’abord : voulez-vous que la pierre reste exactement comme elle est, ou qu’elle prenne une profondeur de couleur et un effet mouillé ? Les conditions du chantier ensuite : la finition invisible est sans odeur et contient moins de 2 g/l de composés organiques volatils, la sublimée en contient moins de 160 g/l dans un éco-solvant, avec une odeur très faible. Dans un patio occupé ou une suite à rendre le soir même, cela peut suffire à trancher. Nous faisons systématiquement un essai sur une zone témoin avant de décider avec vous.',
   },
   {
     q: 'Et si un vernis a déjà été posé sur le sol ?',
@@ -112,6 +116,28 @@ const faqs: Faq[] = [
   {
     q: 'Intervenez-vous dans un établissement en exploitation ?',
     a: 'Oui, et c’est précisément ce que permet une préparation faite à l’eau sans décapant chimique : pas d’odeur de solvant dans un patio occupé, pas d’effluent chimique dans vos évacuations, pas d’aile à évacuer. Le chantier se découpe en zones et s’organise sur vos horaires creux.',
+  },
+];
+
+// Les deux finitions proposees. La difference est esthetique pour le client
+// qui regarde le sol, et operationnelle pour un etablissement en exploitation :
+// l'une est sans odeur et quasi sans COV, l'autre contient un eco-solvant.
+type Finition = { nom: string; rendu: string; chimie: string; cov: string; odeur: string };
+
+const finitions: Finition[] = [
+  {
+    nom: 'Protection invisible',
+    rendu: 'Ne change rien a l’aspect de la pierre. Teinte, mat et grain restent identiques.',
+    chimie: 'Copolymere acrylique fluore en phase aqueuse, sans solvant petrolier et sans silicone.',
+    cov: 'moins de 2 g/l',
+    odeur: 'sans odeur',
+  },
+  {
+    nom: 'Protection sublimee',
+    rendu: 'Ravive les couleurs et donne un effet mouille durable. La pierre parait plus profonde.',
+    chimie: 'Melange de polysiloxane en eco-solvant, non filmogene, le support reste respirant.',
+    cov: 'moins de 160 g/l',
+    odeur: 'tres faible a nulle a l’application',
   },
 ];
 
@@ -363,8 +389,27 @@ export default function RenovationPierreTaza() {
             </h2>
             <p className="text-gray-700 leading-relaxed mb-4 max-w-3xl">
               Notre protection est pénétrante et non filmogène. Elle entre dans la porosité de la pierre au lieu de
-              poser une couche par-dessus. Chimiquement, il s’agit de copolymères en phase aqueuse, sans solvant
-              pétrolier, sans silicone et à faible teneur en composés organiques volatils.
+              poser une couche par-dessus, et le support reste perméable à l’air et à la vapeur d’eau.
+            </p>
+            <p className="text-gray-700 leading-relaxed mb-5 max-w-3xl">
+              Elle existe en deux finitions, au choix. La différence saute aux yeux sur le sol, mais elle compte aussi
+              pour un établissement en exploitation, et c’est souvent ce second critère qui tranche.
+            </p>
+            <ul className="grid md:grid-cols-2 gap-4 list-none p-0 m-0 mb-6">
+              {finitions.map((f) => (
+                <li key={f.nom} className="rounded-lg p-5" style={cardStyle}>
+                  <h3 className="text-lg font-semibold text-gray-900 mb-2">{f.nom}</h3>
+                  <p className="text-gray-700 leading-relaxed mb-3">{f.rendu}</p>
+                  <p className="text-sm text-gray-600 mb-1">{f.chimie}</p>
+                  <p className="text-sm text-gray-600">
+                    Composés organiques volatils : {f.cov}. Odeur : {f.odeur}.
+                  </p>
+                </li>
+              ))}
+            </ul>
+            <p className="text-gray-700 leading-relaxed mb-4 max-w-3xl">
+              Les deux sont non filmogènes, incolores au sens où elles ne jaunissent pas, et résistent aux UV. Aucune
+              des deux ne pose de film à décaper plus tard.
             </p>
             <p className="text-gray-700 leading-relaxed mb-4 max-w-3xl">
               Un vernis fait exactement l’inverse. Au début, l’effet est spectaculaire et le sol brille. Ensuite le film
@@ -467,7 +512,16 @@ export default function RenovationPierreTaza() {
             <h2 className="text-2xl md:text-3xl font-bold mb-6" style={{ color: brand }}>
               Pour aller plus loin
             </h2>
-            <ul className="grid md:grid-cols-3 gap-4 list-none p-0 m-0">
+            <ul className="grid md:grid-cols-4 gap-4 list-none p-0 m-0">
+              <li className="rounded-lg p-5" style={cardStyle}>
+                <h3 className="text-lg font-semibold text-gray-900 mb-2">Carreaux de ciment beldi</h3>
+                <p className="text-gray-700 leading-relaxed mb-3">
+                  Autre matériau, autre limite : le motif vit dans l’épaisseur du carreau et l’abrasion se dose.
+                </p>
+                <Link href="/renovation-carreaux-ciment-beldi-marrakech" className="font-semibold underline underline-offset-4" style={{ color: brand }}>
+                  Voir la page carreaux beldi
+                </Link>
+              </li>
               <li className="rounded-lg p-5" style={cardStyle}>
                 <h3 className="text-lg font-semibold text-gray-900 mb-2">Temps, cycles et fréquences</h3>
                 <p className="text-gray-700 leading-relaxed mb-3">

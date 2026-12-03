@@ -19,6 +19,7 @@ const NettoyageBejmat = lazy(() => import("./pages/NettoyageBejmat"));
 const ClassementHotelier = lazy(() => import("./pages/ClassementHotelier"));
 const TempsCyclesEntretien = lazy(() => import("./pages/TempsCyclesEntretien"));
 const RenovationPierreTaza = lazy(() => import("./pages/RenovationPierreTaza"));
+const RenovationCarreauxBeldi = lazy(() => import("./pages/RenovationCarreauxBeldi"));
 const Contact = lazy(() => import("./pages/Contact"));
 const Confirmation = lazy(() => import("./pages/Confirmation"));
 const NotFound = lazy(() => import("./pages/NotFound"));
@@ -60,6 +61,10 @@ const pageSeoFr: Record<string, { title: string; description: string }> = {
   "/temps-cycles-entretien-sols-hotellerie": {
     title: "Temps et cycles d'entretien des sols | NanoProtects",
     description: "Cadences de référence du secteur en mètres et minutes : temps de nettoyage au 100 m², temps par chambre, cycles et fréquences en hôtellerie.",
+  },
+  "/renovation-carreaux-ciment-beldi-marrakech": {
+    title: "Rénovation carreaux de ciment beldi Marrakech | NanoProtects",
+    description: "Décapage, ponçage humide et protection des carreaux de ciment beldi à Marrakech. Le motif est dans l’épaisseur : l’abrasion se dose. Hôtels et riads.",
   },
   "/renovation-pierre-de-taza-marrakech": {
     title: "Rénovation pierre de Taza à Marrakech | NanoProtects",
@@ -170,6 +175,7 @@ function Router() {
         <Route path="/classement-hotelier-maroc-etat-des-sols" component={ClassementHotelier} />
         <Route path="/temps-cycles-entretien-sols-hotellerie" component={TempsCyclesEntretien} />
         <Route path="/renovation-pierre-de-taza-marrakech" component={RenovationPierreTaza} />
+        <Route path="/renovation-carreaux-ciment-beldi-marrakech" component={RenovationCarreauxBeldi} />
         <Route path="/contact" component={Contact} />
         <Route path="/confirmation" component={Confirmation} />
         <Route path="/merci" component={Confirmation} />

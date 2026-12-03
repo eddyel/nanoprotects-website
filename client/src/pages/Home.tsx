@@ -1,4 +1,4 @@
-import { Link, useLocation } from 'wouter';
+import { Link } from 'wouter';
 import Navigation from '@/components/Navigation';
 import { Button } from '@/components/ui/button';
 import { useLanguage } from '@/contexts/LanguageContext';
@@ -14,7 +14,6 @@ const bejmatLabels: Record<string, { strong: string; rest: string }> = {
 };
 
 export default function Home() {
-  const [, setLocation] = useLocation();
   const { t, language } = useLanguage();
   const bejmat = bejmatLabels[language] ?? bejmatLabels.fr;
 
@@ -44,30 +43,35 @@ export default function Home() {
               dangerouslySetInnerHTML={{ __html: t.hero.subtitle }}
             />
             <div className="flex flex-col gap-4 w-fit md:gap-4 gap-3">
+              {/* asChild : le bouton est rendu comme un vrai lien.
+                  Avant, c'etait un <button> avec onClick : aucun moteur ne
+                  voyait de lien partant de la page d'accueil. */}
               <Button
                 size="lg"
-                onClick={() => setLocation('/nettoyage-bejmat-marrakech')}
+                asChild
                 className="text-lg px-6 py-6 justify-center whitespace-nowrap border-2 btn-brand md:text-lg text-base md:px-6 px-4 md:py-6 py-4"
               >
-                <span>
-                  <span className="font-bold">{bejmat.strong}</span>
-                  <span className="font-normal">{bejmat.rest}</span>
-                </span>
+                <Link href="/nettoyage-bejmat-marrakech">
+                  <span>
+                    <span className="font-bold">{bejmat.strong}</span>
+                    <span className="font-normal">{bejmat.rest}</span>
+                  </span>
+                </Link>
               </Button>
               <Button
                 size="lg"
-                onClick={() => setLocation('/showroom')}
+                asChild
                 className="text-lg px-6 py-6 font-semibold justify-center whitespace-nowrap border-2 btn-brand md:text-lg text-base md:px-6 px-4 md:py-6 py-4"
               >
-                {t.hero.realizationsButton}
+                <Link href="/showroom">{t.hero.realizationsButton}</Link>
               </Button>
               <Button
                 size="lg"
                 variant="outline"
-                onClick={() => setLocation('/contact')}
+                asChild
                 className="text-lg px-6 py-6 bg-transparent hover:bg-white/10 text-white border-2 border-[#A75C16] backdrop-blur-sm font-semibold justify-center whitespace-nowrap md:text-lg text-base md:px-6 px-4 md:py-6 py-4"
               >
-                {t.hero.cta}
+                <Link href="/contact">{t.hero.cta}</Link>
               </Button>
             </div>
 

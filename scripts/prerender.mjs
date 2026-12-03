@@ -16,6 +16,7 @@ const routes = [
   "/materiaux-expertises", "/nettoyage-bejmat-marrakech", "/classement-hotelier-maroc-etat-des-sols",
   "/temps-cycles-entretien-sols-hotellerie",
   "/renovation-pierre-de-taza-marrakech",
+  "/renovation-carreaux-ciment-beldi-marrakech",
   "/showroom", "/nos-realisations", "/contact",
 ];
 
@@ -36,6 +37,10 @@ const pageSeo = {
   "/classement-hotelier-maroc-etat-des-sols": {
     title: "Classement hôtelier Maroc : l'état des sols | NanoProtects",
     description: "Ce que la réforme du classement hôtelier marocain (loi 80-14, arrêté 985-24) exige de l'état des sols des hôtels et riads, et comment s'y préparer.",
+  },
+  "/renovation-carreaux-ciment-beldi-marrakech": {
+    title: "Rénovation carreaux de ciment beldi Marrakech | NanoProtects",
+    description: "Décapage, ponçage humide et protection des carreaux de ciment beldi à Marrakech. Le motif est dans l’épaisseur : l’abrasion se dose. Hôtels et riads.",
   },
   "/renovation-pierre-de-taza-marrakech": {
     title: "Rénovation pierre de Taza à Marrakech | NanoProtects",
@@ -77,6 +82,31 @@ const pageSeo = {
 
 // Contenus qui doivent obligatoirement se trouver dans le HTML pre-rendu de la page.
 // Si l'un manque, le deploiement est arrete et la version actuelle du site reste en ligne.
+// ---------------------------------------------------------------------------
+// Liens entrants minimaux par page.
+//
+// Une page publiee sans lien depuis le reste du site est orpheline : elle
+// n'est joignable que par le sitemap, les moteurs la jugent secondaire, et
+// personne ne la trouve en naviguant. C'est arrive trois fois.
+// Ce controle rend l'oubli impossible : si une de ces pages tombe sous son
+// seuil, le build echoue et le site en ligne reste inchange.
+//
+// REGLE pour toute nouvelle page materiau (carreaux beldi, zellige...) :
+//   1. ajouter la route ici avec un minimum de 3
+//   2. la lier depuis /materiaux-expertises (page parente)
+//   3. la lier depuis /showroom (la preuve renvoie a l'explication)
+//   4. la lier depuis les autres pages materiau (liens lateraux)
+//   5. l'ajouter au sitemap
+// ---------------------------------------------------------------------------
+const minInboundLinks = {
+  "/nettoyage-bejmat-marrakech": 3,
+  "/renovation-pierre-de-taza-marrakech": 3,
+  "/renovation-carreaux-ciment-beldi-marrakech": 3,
+  "/classement-hotelier-maroc-etat-des-sols": 3,
+  "/temps-cycles-entretien-sols-hotellerie": 2,
+  "/showroom": 1,
+};
+
 const requiredMarkers = {
   "/nettoyage-bejmat-marrakech": [
     "Nettoyage et protection du bejmat à Marrakech",
@@ -114,6 +144,15 @@ const requiredMarkers = {
     "/images/showroom/sol-cuisine-carreaux-beldi-riad.webp",
     '"@type":"ImageGallery"',
     '"@type":"ImageObject"',
+  ],
+  "/renovation-carreaux-ciment-beldi-marrakech": [
+    "Le motif est dans la matière, et cela commande tout",
+    "Les trois dégradations que nous rencontrons le plus",
+    "Deux finitions, et sur un sol à motifs le choix compte",
+    "Questions fréquentes sur les carreaux de ciment beldi",
+    "/images/showroom/carreaux-beldi-echantillon-avant-apres.webp",
+    '"@type":"FAQPage"',
+    '"@type":"Service"',
   ],
   "/renovation-pierre-de-taza-marrakech": [
     "Une pierre calcaire, et tout",
@@ -381,11 +420,45 @@ async function run() {
     }
   }
 
+  // --- Audit des liens internes entrants ---
+  // On relit le HTML reellement produit et on compte, pour chaque page
+  // surveillee, le nombre d'AUTRES pages qui pointent vers elle.
+  const inbound = {};
+  for (const target of Object.keys(minInboundLinks)) inbound[target] = [];
+  for (const route of routes) {
+    const dir = route === "/" ? "" : route;
+    const file = path.join(distPublic, dir, "index.html");
+    if (!fs.existsSync(file)) continue;
+    const html = fs.readFileSync(file, "utf-8");
+    for (const target of Object.keys(minInboundLinks)) {
+      if (route === target) continue;
+      if (html.includes('href="' + target + '"') || html.includes('href="' + target + '/"')) {
+        inbound[target].push(route);
+      }
+    }
+  }
+
+  let orphans = 0;
+  console.log("\n  Liens internes entrants :");
+  for (const [target, min] of Object.entries(minInboundLinks)) {
+    const n = inbound[target].length;
+    const mark = n >= min ? "✅" : "❌";
+    console.log("  " + mark + "  " + target.padEnd(44) + n + " lien(s), minimum " + min);
+    if (n < min) {
+      orphans++;
+      console.warn("        depuis : " + (inbound[target].join(", ") || "aucune page"));
+    }
+  }
+
   console.log("\n──────────────────────────────────────────");
   console.log("  " + ok + " page(s) générée(s)   |   " + ko + " erreur(s)   |   " + seoKo + " en-tête(s) SEO incorrect(s)");
 
   if (ko > 0) {
     console.error("\n❌ " + ko + " page(s) n'ont pas pu être générées. Déploiement arrêté par sécurité : la version actuelle du site reste en ligne.\n");
+    process.exit(1);
+  }
+  if (orphans > 0) {
+    console.error("\n❌ " + orphans + " page(s) sous le seuil de liens entrants. Une page sans lien interne est invisible en navigation et devalorisee par les moteurs. Deploiement arrete : la version actuelle du site reste en ligne.\n");
     process.exit(1);
   }
   if (seoKo > 0) {
