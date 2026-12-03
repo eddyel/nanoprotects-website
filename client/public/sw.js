@@ -60,13 +60,17 @@ self.addEventListener('activate', (event) => {
       const noms = await caches.keys();
       await Promise.all(noms.map((nom) => caches.delete(nom)));
 
-      // 2. Reprendre la main sur les pages deja ouvertes, puis les
-      //    recharger une fois pour qu'elles repartent sans worker.
-      await self.clients.claim();
-      const clients = await self.clients.matchAll({ type: 'window' });
-      clients.forEach((client) => client.navigate(client.url));
-
-      // 3. Se desinscrire.
+      // 2. Se desinscrire. Rien d'autre.
+      //
+      //    AUCUN rechargement ici. Une version precedente de ce fichier
+      //    appelait client.navigate() pour rafraichir les onglets ouverts.
+      //    Combinee a l'enregistrement qui se trouvait encore dans main.tsx,
+      //    cette ligne a provoque une boucle de rechargement sans fin en
+      //    production : activation, rechargement, reinscription, activation.
+      //    Ne jamais la remettre.
+      //
+      //    Le rechargement est inutile de toute facon : une fois desinscrit,
+      //    le worker ne controle plus rien, et la page suivante part propre.
       await self.registration.unregister();
     })()
   );
