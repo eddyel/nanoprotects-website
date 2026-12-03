@@ -80,6 +80,99 @@ const processIcons: Record<string, React.ReactNode> = {
   )
 };
 
+
+// Catalogue par besoin, en francais uniquement comme les pages materiau.
+// Les produits sont decrits par leurs proprietes mesurables, jamais par leur
+// marque ni par leur fournisseur. Les contraintes de chantier sont annoncees,
+// y compris quand elles derangent : c'est ce qui rend credible le fait que la
+// plupart des traitements n'en imposent aucune.
+type Besoin = {
+  id: string;
+  titre: string;
+  accroche: string;
+  texte: string;
+  surfaces: string;
+  donnees: string[];
+  contrainte: string | null;
+  reserve?: string;
+  lien?: { href: string; label: string };
+};
+
+const besoins: Besoin[] = [
+  {
+    id: 'renover',
+    titre: 'Rénover un sol dégradé',
+    accroche: 'La première étape, et celle qui décide de toutes les suivantes',
+    texte:
+      "Décapage des traitements et dépôts anciens, ponçage humide par abrasion diamantée progressive, reprise des joints. La préparation se fait mécaniquement et à l’eau, sans décapant chimique. Pour le dégraissage, nous employons une solution aqueuse à base de tensio-actifs d’origine végétale, sans soude ni potasse, qui ne demande aucune neutralisation après rinçage.",
+    surfaces: 'Bejmat, carreaux de ciment beldi, pierre de Taza, marbre, pavé béton, dess (sol traditionnel à la chaux damée), zellige par brossage sans abrasion.',
+    donnees: ['Composés organiques volatils du nettoyant : moins de 1 g/l', 'Agents de surface biodégradables à plus de 60 % en 28 jours', 'Aucune neutralisation après rinçage'],
+    contrainte: null,
+  },
+  {
+    id: 'proteger',
+    titre: 'Protéger durablement les sols poreux',
+    accroche: 'Deux finitions au choix, invisible ou sublimée',
+    texte:
+      "Protection hydrofuge, oléofuge et anti-taches par imprégnation. Non filmogène : le support reste perméable à l’air et à la vapeur d’eau, et il n’y aura jamais de film à décaper. La finition invisible ne change rien à l’aspect. La finition sublimée ravive les couleurs et donne un effet mouillé durable.",
+    surfaces: 'Bejmat, carreaux de ciment beldi, pierre de Taza, pierre calcaire, brique, pierres naturelles et reconstituées, béton.',
+    donnees: ['Finition invisible : copolymère acrylique fluoré en phase aqueuse, moins de 2 g/l de COV, sans odeur, sans solvant pétrolier ni silicone', 'Finition sublimée : polysiloxane en éco-solvant, moins de 160 g/l de COV, odeur très faible'],
+    contrainte: null,
+  },
+  {
+    id: 'marbre',
+    titre: 'Protéger le marbre et les surfaces polies',
+    accroche: 'Un produit à part, parce que la matière est fermée',
+    texte:
+      "Le marbre cristallisé, le granit poli et le grès cérame sont très peu poreux. Il y entre peu de produit, donc il en faut un très concentré, et celui-là est solvanté. C’est le prix d’une protection qui tient sur une surface fermée. Il prolonge la cristallisation et laisse le support respirer.",
+    surfaces: 'Marbre, granit, grès cérame, ardoise, béton, matériaux polis ou cristallisés.',
+    donnees: ['Copolymère silane fluoré, plus de 90 % de matière active', 'Rendement de 8 à 20 m² par litre', 'Surface sèche en 1 heure, efficacité optimale après 48 heures'],
+    contrainte: 'Produit solvanté : 430 g/l de COV, odeur faible, local aéré pendant l’application et 24 heures sans trafic.',
+    reserve: 'La tenue aux acides reste limitée sur marbre non cristallisé et pierres blanches : les jus de fruits, le vin et le vinaigre doivent être essuyés rapidement.',
+  },
+  {
+    id: 'mineraliser',
+    titre: 'Minéraliser un support qui s’effrite',
+    accroche: 'Durcir la matière au lieu de la recouvrir',
+    texte:
+      "Le produit pénètre dans les matériaux friables et poreux, s’y cristallise et les durcit. Le support traité devient plus résistant, cesse de poudrer et repousse l’eau. Il limite les remontées d’efflorescences et la formation de salpêtre, ainsi que les mousses et lichens. Totalement incolore, il ne modifie ni l’aspect ni la nature du support.",
+    surfaces: 'Murs, façades, toitures, chapes. Sols en dess, le sol traditionnel à la chaux damée, en bejmat et en carreaux de ciment beldi. Mortier, béton, brique, pisé, enduit.',
+    donnees: ['Siliconate et silicate en phase aqueuse', 'Moins de 1 g/l de COV, aucune odeur', 'Rendement de 3 à 6 m² par litre', 'Efficacité annoncée à 24 mois'],
+    contrainte: null,
+  },
+  {
+    id: 'antiderapant',
+    titre: 'Rendre un sol non glissant',
+    accroche: 'Traitement antidérapant : greffer au lieu de creuser',
+    texte:
+      "La quasi-totalité des antidérapants du marché repose sur de l’acide fluorhydrique, qui détruit la silice du matériau et y creuse des trous. Ces trous accrochent, mais ils se remplissent ensuite de salissures : le sol devient plus sale et plus difficile à nettoyer. Notre traitement utilise aussi la silice du support, mais pour y greffer de nouvelles molécules. Il ne creuse pas, et il ne modifie pratiquement pas l’aspect.",
+    surfaces: 'Céramique, émail, marbre cristallisé, pierres naturelles, béton, terrazzo. Abords de piscine, douches, cuisines, halls et circulations.',
+    donnees: ['Dérivés du silicium en phase aqueuse', 'Moins de 1 g/l de COV, odeur parfumée', 'Biodégradable à plus de 90 % en 5 jours', 'Utilisable en local fermé, sans protection respiratoire'],
+    contrainte: null,
+    reserve: 'Un essai préalable est obligatoire : sur certains marbres le traitement peut être peu efficace, et sur certains supports il peut modifier la brillance.',
+  },
+  {
+    id: 'verre',
+    titre: 'Traiter le verre et la céramique',
+    accroche: 'Contre le calcaire des parois de douche et des baies',
+    texte:
+      "Un traitement hydrophobe et oléophobe réduit fortement l’énergie de surface du verre et de la céramique. Le calcaire se dépose beaucoup moins, la poussière accroche moins, et le nettoyage courant devient plus rapide en consommant nettement moins d’eau et de détergent.",
+    surfaces: 'Parois de douche, sanitaires, fenêtres, baies vitrées, carrelages émaillés.',
+    donnees: ['Épaisseur du revêtement sec : 75 à 100 nanomètres', 'Transparence à 99,9 %, ne modifie pas l’aspect', 'Consommation de 5 ml par m²', 'Durabilité annoncée : 1 an'],
+    contrainte: null,
+  },
+  {
+    id: 'textile',
+    titre: 'Nettoyer et protéger les textiles',
+    accroche: 'Deux prestations distinctes, et elles ne se ressemblent pas',
+    texte:
+      "Le nettoyage se fait sur site, sans démontage, par injection-extraction simultanée à la vapeur d’eau déminéralisée sous pression. Aucun produit chimique n’intervient, et l’eau déminéralisée évite de déposer un voile calcaire en séchant. L’imperméabilisation est une prestation séparée, qui pénètre la fibre jusqu’à la trame et résiste à cinq lavages.",
+    surfaces: 'Rideaux, tentures, moquettes, tapis, têtes de lit, fauteuils, canapés, coussins, mobilier tapissé.',
+    donnees: ['Nettoyage : vapeur d’eau déminéralisée, sans chimie', 'Référence : 4 300 m² de textile traités en 21 jours dans un palace de Marrakech en exploitation', 'Imperméabilisation : copolymère acrylique fluoré en phase solvantée'],
+    contrainte: 'L’imperméabilisation est solvantée : 720 g/l de COV et une odeur nette. Les espaces traités restent inaccessibles 24 heures. Le nettoyage seul, lui, n’impose aucune contrainte.',
+  },
+];
+
 export default function MateriauxExpertises() {
   const { language } = useLanguage();
   const t = translations[language];
@@ -101,7 +194,6 @@ export default function MateriauxExpertises() {
   const fadeRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const categories = getCategoriesData(t);
-  const activeCategory = categories.find(cat => cat.id === activeTab);
 
   // SEO - titre de page dynamique pour les langues autres que le francais.
   // En francais, le titre est gere par SEOUpdater (App.tsx) pour rester identique au pre-rendu.
@@ -309,29 +401,95 @@ export default function MateriauxExpertises() {
 
   const zellige = zelligeTexts[language] ?? zelligeTexts.fr;
 
-  const bejmatLinkTexts: Record<string, { title: string; text: string; cta: string }> = {
-    fr: {
-      title: 'Bejmat : notre page dédiée',
-      text: 'Nettoyage, décapage, traitement du salpêtre et protection du bejmat : méthode, réalisations et questions fréquentes.',
-      cta: 'Voir la page Nettoyage et protection du bejmat',
-    },
-    en: {
-      title: 'Bejmat: our dedicated page',
-      text: 'Cleaning, stripping, saltpetre treatment and protection of bejmat: method, projects and frequently asked questions.',
-      cta: 'See the Bejmat cleaning and protection page',
-    },
-    ar: {
-      title: 'البيجمات: صفحتنا المخصصة',
-      text: 'تنظيف البيجمات وإزالة طبقاته القديمة ومعالجة الأملاح وحمايته: المنهجية والإنجازات والأسئلة الشائعة.',
-      cta: 'عرض صفحة تنظيف وحماية البيجمات',
-    },
-    es: {
-      title: 'Bejmat: nuestra página dedicada',
-      text: 'Limpieza, decapado, tratamiento del salitre y protección del bejmat: método, realizaciones y preguntas frecuentes.',
-      cta: 'Ver la página de limpieza y protección del bejmat',
-    },
+  // Pages dediees par materiau.
+  // Tableau volontairement generique : ajouter un materiau (carreaux beldi,
+  // zellige...) revient a ajouter un objet dans chacune des quatre langues.
+  // Ce bloc est la porte d'entree semantique vers les pages materiau : sans
+  // lui, une page nouvelle reste orpheline et n'est joignable que par le sitemap.
+  type MaterialPage = { href: string; title: string; text: string; cta: string };
+  const materialPagesTexts: Record<string, MaterialPage[]> = {
+    fr: [
+      {
+        href: '/nettoyage-bejmat-marrakech',
+        title: 'Bejmat : notre page dédiée',
+        text: 'Nettoyage, décapage, traitement du salpêtre et protection du bejmat : méthode, réalisations et questions fréquentes.',
+        cta: 'Voir la page Nettoyage et protection du bejmat',
+      },
+      {
+        href: '/renovation-pierre-de-taza-marrakech',
+        title: 'Pierre de Taza : notre page dédiée',
+        text: 'Une pierre calcaire que l’acide détruit. Décapage, ponçage humide et protection à l’eau, sans décapant chimique, avec le test à l’eau en vidéo.',
+        cta: 'Voir la page Rénovation de la pierre de Taza',
+      },
+      {
+        href: '/renovation-carreaux-ciment-beldi-marrakech',
+        title: 'Carreaux de ciment beldi : notre page dédiée',
+        text: 'Le motif vit dans l’épaisseur du carreau : une abrasion trop appuyée le traverse. Décapage dosé, ponçage humide et protection, invisible ou sublimée.',
+        cta: 'Voir la page Rénovation des carreaux de ciment beldi',
+      },
+    ],
+    en: [
+      {
+        href: '/nettoyage-bejmat-marrakech',
+        title: 'Bejmat: our dedicated page',
+        text: 'Cleaning, stripping, saltpetre treatment and protection of bejmat: method, projects and frequently asked questions.',
+        cta: 'See the Bejmat cleaning and protection page',
+      },
+      {
+        href: '/renovation-pierre-de-taza-marrakech',
+        title: 'Taza stone: our dedicated page',
+        text: 'A limestone that acid destroys. Stripping, wet honing and water-only protection, with a filmed water test. Page in French.',
+        cta: 'See the Taza stone renovation page',
+      },
+      {
+        href: '/renovation-carreaux-ciment-beldi-marrakech',
+        title: 'Beldi cement tiles: our dedicated page',
+        text: 'The pattern lives inside the tile, not printed on it: over-grinding goes straight through it. Measured stripping, wet honing and protection. Page in French.',
+        cta: 'See the beldi cement tiles page',
+      },
+    ],
+    ar: [
+      {
+        href: '/nettoyage-bejmat-marrakech',
+        title: 'البيجمات: صفحتنا المخصصة',
+        text: 'تنظيف البيجمات وإزالة طبقاته القديمة ومعالجة الأملاح وحمايته: المنهجية والإنجازات والأسئلة الشائعة.',
+        cta: 'عرض صفحة تنظيف وحماية البيجمات',
+      },
+      {
+        href: '/renovation-pierre-de-taza-marrakech',
+        title: 'حجر تازة: صفحتنا المخصصة',
+        text: 'حجر جيري يتلفه الحمض. التجريد والصنفرة الرطبة والحماية بالماء وحده، مع اختبار الماء بالفيديو. الصفحة بالفرنسية.',
+        cta: 'عرض صفحة تجديد حجر تازة',
+      },
+      {
+        href: '/renovation-carreaux-ciment-beldi-marrakech',
+        title: 'بلاط الإسمنت البلدي: صفحتنا المخصصة',
+        text: 'النقش داخل سماكة البلاطة وليس مطبوعاً عليها: الصنفرة المفرطة تخترقه. تجريد محسوب وصنفرة رطبة وحماية. الصفحة بالفرنسية.',
+        cta: 'عرض صفحة بلاط الإسمنت البلدي',
+      },
+    ],
+    es: [
+      {
+        href: '/nettoyage-bejmat-marrakech',
+        title: 'Bejmat: nuestra página dedicada',
+        text: 'Limpieza, decapado, tratamiento del salitre y protección del bejmat: método, realizaciones y preguntas frecuentes.',
+        cta: 'Ver la página de limpieza y protección del bejmat',
+      },
+      {
+        href: '/renovation-pierre-de-taza-marrakech',
+        title: 'Piedra de Taza: nuestra página dedicada',
+        text: 'Una piedra caliza que el ácido destruye. Decapado, pulido en húmedo y protección solo con agua, con prueba de agua en vídeo. Página en francés.',
+        cta: 'Ver la página de renovación de la piedra de Taza',
+      },
+      {
+        href: '/renovation-carreaux-ciment-beldi-marrakech',
+        title: 'Baldosas de cemento beldi: nuestra página dedicada',
+        text: 'El motivo vive en el espesor de la baldosa, no impreso encima: un pulido excesivo lo atraviesa. Decapado medido, pulido en húmedo y protección. Página en francés.',
+        cta: 'Ver la página de baldosas de cemento beldi',
+      },
+    ],
   };
-  const bejmatLink = bejmatLinkTexts[language] ?? bejmatLinkTexts.fr;
+  const materialPages = materialPagesTexts[language] ?? materialPagesTexts.fr;
 
   return (
     <div className="min-h-screen" style={{ position: 'relative' }}>
@@ -390,7 +548,10 @@ export default function MateriauxExpertises() {
               {categories.map((category) => (
                 <button
                   key={category.id}
-                  onClick={() => handleTabChange(category.id)}
+                  onClick={() => {
+                    handleTabChange(category.id);
+                    document.getElementById(`cat-${category.id}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                  }}
                   className={`flex-shrink-0 px-6 py-3 rounded-lg font-semibold transition-all whitespace-nowrap ${
                     activeTab === category.id
                       ? 'bg-primary text-white shadow-lg'
@@ -412,65 +573,72 @@ export default function MateriauxExpertises() {
             )}
           </div>
 
-          {/* Category Content */}
-          {activeCategory && (
-            <div className="grid md:grid-cols-2 gap-8">
-              <div>
-                <h2 className="text-2xl font-bold text-gray-900 mb-4">
-                  {getTranslationValue(`materials.${activeCategory.titleKey}`)}
-                </h2>
+          {/* Contenu des categories.
+              Avant : seule la categorie active etait rendue. Les cinq autres
+              n'existaient que dans le navigateur, apres un clic, donc invisibles
+              pour les moteurs : la page affichait 800 mots au lieu de cinq fois
+              plus. Les six sont maintenant rendues, et les onglets servent
+              d'ancres de defilement tout en pilotant l'image de fond. */}
+          <div className="space-y-14">
+            {categories.map((category) => (
+              <div key={category.id} id={`cat-${category.id}`} className="grid md:grid-cols-2 gap-8 scroll-mt-28">
+                <div>
+                  <h2 className="text-2xl font-bold text-gray-900 mb-4">
+                    {getTranslationValue(`materials.${category.titleKey}`)}
+                  </h2>
 
-                {activeCategory.subtitleKey && (
-                  <p className="text-gray-600 mb-6 italic">
-                    {getTranslationValue(`materials.${activeCategory.subtitleKey}`)}
-                  </p>
-                )}
-
-                {activeCategory.showProcessIcons && activeCategory.processStepsKeys && (
-                  <div>
-                    <p className="text-sm font-semibold text-gray-700 mb-4 uppercase tracking-wide">
-                      Processus
+                  {category.subtitleKey && (
+                    <p className="text-gray-600 mb-6 italic">
+                      {getTranslationValue(`materials.${category.subtitleKey}`)}
                     </p>
-                    <div className="flex gap-6">
-                      {activeCategory.processStepsKeys.map((stepKey, idx) => (
-                        <div key={idx} className="flex flex-col items-center gap-2">
-                          <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center text-primary">
-                            {processIcons[['prep', 'nano', 'protect'][idx]] || null}
+                  )}
+
+                  {category.showProcessIcons && category.processStepsKeys && (
+                    <div>
+                      <p className="text-sm font-semibold text-gray-700 mb-4 uppercase tracking-wide">
+                        Processus
+                      </p>
+                      <div className="flex gap-6">
+                        {category.processStepsKeys.map((stepKey, idx) => (
+                          <div key={idx} className="flex flex-col items-center gap-2">
+                            <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+                              {processIcons[['prep', 'nano', 'protect'][idx]] || null}
+                            </div>
+                            <span className="text-xs font-medium text-gray-800 text-center whitespace-nowrap">
+                              {getTranslationValue(`materials.${stepKey}`)}
+                            </span>
                           </div>
-                          <span className="text-xs font-medium text-gray-800 text-center whitespace-nowrap">
-                            {getTranslationValue(`materials.${stepKey}`)}
-                          </span>
-                        </div>
-                      ))}
+                        ))}
+                      </div>
                     </div>
+                  )}
+                </div>
+
+                <div className="space-y-6">
+                  <div>
+                    <h3 className="text-lg font-semibold text-gray-900 mb-3">{t.materials.issuesLabel}</h3>
+                    <p className="text-gray-700 leading-relaxed">
+                      {getTranslationValue(`materials.${category.issuesKey}`)}
+                    </p>
                   </div>
-                )}
-              </div>
 
-              <div className="space-y-6">
-                <div>
-                  <h3 className="text-lg font-semibold text-gray-900 mb-3">{t.materials.issuesLabel}</h3>
-                  <p className="text-gray-700 leading-relaxed">
-                    {getTranslationValue(`materials.${activeCategory.issuesKey}`)}
-                  </p>
-                </div>
+                  <div>
+                    <h3 className="text-lg font-semibold text-gray-900 mb-3">{t.materials.actionsLabel}</h3>
+                    <p className="text-gray-700 leading-relaxed">
+                      {getTranslationValue(`materials.${category.actionsKey}`)}
+                    </p>
+                  </div>
 
-                <div>
-                  <h3 className="text-lg font-semibold text-gray-900 mb-3">{t.materials.actionsLabel}</h3>
-                  <p className="text-gray-700 leading-relaxed">
-                    {getTranslationValue(`materials.${activeCategory.actionsKey}`)}
-                  </p>
-                </div>
-
-                <div>
-                  <h3 className="text-lg font-semibold text-gray-900 mb-3">{t.materials.surfacesLabel}</h3>
-                  <p className="text-gray-600 italic">
-                    {getTranslationValue(`materials.${activeCategory.surfacesKey}`)}
-                  </p>
+                  <div>
+                    <h3 className="text-lg font-semibold text-gray-900 mb-3">{t.materials.surfacesLabel}</h3>
+                    <p className="text-gray-600 italic">
+                      {getTranslationValue(`materials.${category.surfacesKey}`)}
+                    </p>
+                  </div>
                 </div>
               </div>
-            </div>
-          )}
+            ))}
+          </div>
         </div>
       </section>
 
@@ -549,14 +717,110 @@ export default function MateriauxExpertises() {
         </div>
       </section>
 
-      {/* Lien vers la page dediee Bejmat (toujours visible, y compris dans le HTML pre-rendu) */}
+      {/* Nos expertises par besoin. Francais uniquement, comme les pages
+          materiau : la cible est l'hotellerie marocaine. Chaque besoin indique
+          ses surfaces, ses donnees mesurables, et sa contrainte de chantier
+          quand il y en a une. */}
+      {language === 'fr' && (
+        <section className="py-16 px-4 md:px-8" style={{ position: 'relative', zIndex: 1, backgroundColor: 'rgba(248,243,236,0.96)' }}>
+          <div className="max-w-7xl mx-auto">
+            <p className="text-sm font-semibold uppercase tracking-wide mb-3" style={{ color: '#A75C16' }}>
+              Nos expertises par besoin
+            </p>
+            <h2 className="font-display text-3xl md:text-4xl font-bold mb-4" style={{ color: '#A33215' }}>
+              On ne protège bien que ce qui a été remis en état
+            </h2>
+            <p className="text-gray-700 leading-relaxed max-w-3xl mb-10">
+              La rénovation n’est pas une étape préalable à la protection, elle en est la condition. Une protection
+              posée sur un support mal préparé ne protège pas le support : elle fige ce qui s’y trouve, et la reprise
+              suivante coûte alors plus cher que la première. Voici nos sept domaines, avec leurs chiffres et leurs
+              limites.
+            </p>
+
+            <div className="space-y-6">
+              {besoins.map((b, i) => (
+                <article
+                  key={b.id}
+                  id={`besoin-${b.id}`}
+                  className="rounded-lg p-6 md:p-8 scroll-mt-28"
+                  style={{ backgroundColor: 'rgba(255,255,255,0.94)', border: '1px solid rgba(167,92,22,0.25)' }}
+                >
+                  <div className="flex items-start gap-4 mb-3">
+                    <span
+                      className="flex-shrink-0 w-9 h-9 rounded-full flex items-center justify-center font-bold text-white"
+                      style={{ backgroundColor: '#A33215' }}
+                      aria-hidden="true"
+                    >
+                      {i + 1}
+                    </span>
+                    <div>
+                      <h3 className="text-xl md:text-2xl font-bold text-gray-900">{b.titre}</h3>
+                      <p className="text-sm font-medium" style={{ color: '#A75C16' }}>{b.accroche}</p>
+                    </div>
+                  </div>
+
+                  <p className="text-gray-700 leading-relaxed mb-5">{b.texte}</p>
+
+                  <div className="grid md:grid-cols-2 gap-5">
+                    <div>
+                      <h4 className="text-sm font-semibold text-gray-900 uppercase tracking-wide mb-2">
+                        Surfaces concernées
+                      </h4>
+                      <p className="text-gray-700 leading-relaxed">{b.surfaces}</p>
+                    </div>
+                    <div>
+                      <h4 className="text-sm font-semibold text-gray-900 uppercase tracking-wide mb-2">
+                        Données
+                      </h4>
+                      <ul className="list-none p-0 m-0 space-y-1">
+                        {b.donnees.map((d) => (
+                          <li key={d} className="text-gray-700 leading-relaxed">{d}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+
+                  {b.contrainte && (
+                    <p className="mt-5 rounded-md px-4 py-3 text-gray-800 leading-relaxed" style={{ backgroundColor: 'rgba(167,92,22,0.10)' }}>
+                      <strong>Contrainte de chantier.</strong> {b.contrainte}
+                    </p>
+                  )}
+                  {b.reserve && (
+                    <p className="mt-3 text-sm text-gray-600 leading-relaxed">
+                      <strong>Réserve.</strong> {b.reserve}
+                    </p>
+                  )}
+                </article>
+              ))}
+            </div>
+
+            <p className="text-gray-700 leading-relaxed max-w-3xl mt-8">
+              Cinq de ces sept domaines n’imposent aucune contrainte d’exploitation : ni odeur de solvant, ni effluent
+              chimique, ni espace à fermer. Les deux qui en imposent une sont annoncés comme tels, parce qu’un
+              établissement a besoin de le savoir avant de planifier, pas pendant.
+            </p>
+          </div>
+        </section>
+      )}
+
+      {/* Pages dediees par materiau. Toujours rendues, donc presentes dans le
+          HTML pre-rendu : c'est ce qui donne a chaque page materiau ses liens
+          entrants depuis la page parente. */}
       <section className="pb-16 px-4 md:px-8" style={{ position: 'relative', zIndex: 1 }}>
-        <div className="max-w-7xl mx-auto rounded-lg p-6" style={{ backgroundColor: 'rgba(255,255,255,0.92)', border: '1px solid rgba(167,92,22,0.25)' }}>
-          <h2 className="text-xl font-bold mb-2" style={{ color: '#A33215' }}>{bejmatLink.title}</h2>
-          <p className="text-gray-700 mb-3">{bejmatLink.text}</p>
-          <Link href="/nettoyage-bejmat-marrakech" className="font-semibold underline underline-offset-4" style={{ color: '#A33215' }}>
-            {bejmatLink.cta}
-          </Link>
+        <div className="max-w-7xl mx-auto grid md:grid-cols-2 gap-5">
+          {materialPages.map((m) => (
+            <div
+              key={m.href}
+              className="rounded-lg p-6"
+              style={{ backgroundColor: 'rgba(255,255,255,0.92)', border: '1px solid rgba(167,92,22,0.25)' }}
+            >
+              <h2 className="text-xl font-bold mb-2" style={{ color: '#A33215' }}>{m.title}</h2>
+              <p className="text-gray-700 mb-3">{m.text}</p>
+              <Link href={m.href} className="font-semibold underline underline-offset-4" style={{ color: '#A33215' }}>
+                {m.cta}
+              </Link>
+            </div>
+          ))}
         </div>
       </section>
 
