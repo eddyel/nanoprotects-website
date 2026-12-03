@@ -446,13 +446,30 @@ export default function RenovationPierreTaza() {
                 className="rounded-lg overflow-hidden flex items-center justify-center h-[440px] md:h-[480px]"
                 style={{ ...cardStyle, backgroundColor: '#2b2b2b' }}
               >
+                {/*
+                  preload="metadata" et non "none".
+
+                  Avec "none", le navigateur ne telecharge strictement rien tant
+                  que le visiteur n'a pas appuye sur lecture : ni l'en-tete, ni
+                  la duree. Au clic il doit ouvrir la connexion, lire l'en-tete,
+                  puis commencer a remplir le tampon, le tout pendant que l'ecran
+                  reste fige sans aucun retour. Sur une ligne lente cela fait
+                  plusieurs secondes de vide, et c'est exactement ce qui faisait
+                  croire que la video de cette page etait cassee alors que la
+                  meme video jouait sans probleme dans le showroom.
+
+                  "metadata" ne telecharge que l'en-tete, quelques kilo-octets,
+                  ce qui donne la duree, la premiere image et un demarrage
+                  immediat au clic. C'est le reglage qu'utilise deja la
+                  visionneuse du showroom, celle qui fonctionne.
+                */}
                 <video
                   src={VIDEO_MP4}
                   poster={VIDEO_POSTER}
                   className="h-full w-auto max-w-full"
                   controls
                   playsInline
-                  preload="none"
+                  preload="metadata"
                 />
               </div>
               <div>
