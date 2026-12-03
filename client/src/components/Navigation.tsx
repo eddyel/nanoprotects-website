@@ -50,6 +50,28 @@ export default function Navigation() {
     { path: '/contact', label: t.nav.contact },
   ];
 
+  // Deroulant Expertises, en francais uniquement : les pages materiau et le
+  // catalogue par besoin n'existent qu'en francais. Dans les autres langues,
+  // l'entree reste un lien simple vers le hub.
+  // Les liens sont toujours rendus dans le HTML, et seulement masques en CSS :
+  // s'ils n'etaient montes qu'au survol, les moteurs ne les verraient jamais.
+  const expertisesHub = '/materiaux-expertises';
+  const expertisesBesoins = [
+    { href: `${expertisesHub}#besoin-renover`, t: 'Rénover un sol dégradé', d: 'décapage, ponçage humide, joints' },
+    { href: `${expertisesHub}#besoin-proteger`, t: 'Protéger durablement', d: 'hydrofuge et oléofuge, non filmogène' },
+    { href: `${expertisesHub}#besoin-marbre`, t: 'Protéger le marbre poli', d: 'surfaces cristallisées et très peu poreuses' },
+    { href: `${expertisesHub}#besoin-mineraliser`, t: 'Minéraliser un support friable', d: 'murs, pisé, enduit, dess' },
+    { href: `${expertisesHub}#besoin-antiderapant`, t: 'Rendre un sol non glissant', d: 'abords de piscine, douches, cuisines' },
+    { href: `${expertisesHub}#besoin-verre`, t: 'Verre et céramique', d: 'parois de douche, baies vitrées' },
+    { href: `${expertisesHub}#besoin-textile`, t: 'Nettoyer et protéger les textiles', d: 'rideaux, moquettes, mobilier' },
+  ];
+  const expertisesMateriaux = [
+    { href: '/nettoyage-bejmat-marrakech', t: 'Bejmat' },
+    { href: '/renovation-pierre-de-taza-marrakech', t: 'Pierre de Taza' },
+    { href: '/renovation-carreaux-ciment-beldi-marrakech', t: 'Carreaux de ciment beldi' },
+  ];
+  const hasDropdown = language === 'fr';
+
   const languages = [
     { code: 'fr', label: 'FR' },
     { code: 'ar', label: 'AR' },
@@ -83,11 +105,90 @@ export default function Navigation() {
           </Link>
 
           <div className="hidden lg:flex items-center gap-12">
-            {menuItems.map((item) => (
-              <Link key={item.path} href={item.path} className={`text-xs font-bold transition-colors text-center leading-tight whitespace-pre-line focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 rounded px-2 py-1 ${location === item.path ? 'text-white border-b-2 border-b-amber-600 pb-2' : 'text-white border-b-2 border-b-amber-600/40 hover:border-b-amber-600 pb-2'}`}>
-                {item.label}
-              </Link>
-            ))}
+            {menuItems.map((item) => {
+              const linkClass = `text-xs font-bold transition-colors text-center leading-tight whitespace-pre-line focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 rounded px-2 py-1 ${location === item.path ? 'text-white border-b-2 border-b-amber-600 pb-2' : 'text-white border-b-2 border-b-amber-600/40 hover:border-b-amber-600 pb-2'}`;
+
+              if (item.path !== expertisesHub || !hasDropdown) {
+                return (
+                  <Link key={item.path} href={item.path} className={linkClass}>
+                    {item.label}
+                  </Link>
+                );
+              }
+
+              return (
+                <div key={item.path} className="relative group">
+                  <Link href={item.path} className={`${linkClass} inline-flex items-center gap-1`} aria-haspopup="true">
+                    {item.label}
+                    <span aria-hidden="true" className="text-[8px]">&#9660;</span>
+                  </Link>
+
+                  <div
+                    className="absolute left-1/2 -translate-x-1/2 top-full pt-3 w-[46rem] invisible opacity-0 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100 transition-opacity duration-150 z-50"
+                  >
+                    <div className="rounded-xl bg-white shadow-2xl p-6 text-left">
+                      <div className="border-b border-gray-200 pb-3 mb-4">
+                        <p className="text-[10px] font-extrabold uppercase tracking-widest" style={{ color: '#A75C16' }}>
+                          Notre chaîne
+                        </p>
+                        <Link href={expertisesHub} className="block text-base font-bold mt-1" style={{ color: '#A33215' }}>
+                          On ne protège bien que ce qui a été remis en état
+                        </Link>
+                      </div>
+
+                      <div className="grid grid-cols-[1.3fr_1fr] gap-7">
+                        <div>
+                          <p className="text-[10px] font-extrabold uppercase tracking-widest text-gray-400 mb-2">
+                            Par besoin
+                          </p>
+                          <ul className="list-none p-0 m-0">
+                            {expertisesBesoins.map((b, i) => (
+                              <li key={b.href}>
+                                <Link href={b.href} className="flex gap-3 py-1.5 rounded hover:bg-gray-50">
+                                  <span
+                                    className="flex-shrink-0 w-5 h-5 rounded-full text-white text-[10px] font-bold flex items-center justify-center mt-0.5"
+                                    style={{ backgroundColor: '#A33215' }}
+                                    aria-hidden="true"
+                                  >
+                                    {i + 1}
+                                  </span>
+                                  <span>
+                                    <span className="block text-[13px] font-semibold text-gray-900 leading-snug">{b.t}</span>
+                                    <span className="block text-[11px] text-gray-500 leading-snug">{b.d}</span>
+                                  </span>
+                                </Link>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+
+                        <div>
+                          <p className="text-[10px] font-extrabold uppercase tracking-widest text-gray-400 mb-2">
+                            Par matériau
+                          </p>
+                          <ul className="list-none p-0 m-0">
+                            {expertisesMateriaux.map((m) => (
+                              <li key={m.href}>
+                                <Link href={m.href} className="block text-[13px] font-semibold text-gray-900 py-1.5 rounded hover:bg-gray-50 leading-snug">
+                                  {m.t}
+                                </Link>
+                              </li>
+                            ))}
+                          </ul>
+                          <Link
+                            href={expertisesHub}
+                            className="inline-block mt-4 text-[12px] font-bold underline underline-offset-4"
+                            style={{ color: '#A33215' }}
+                          >
+                            Toutes nos expertises &rarr;
+                          </Link>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
           </div>
 
           <div className="hidden lg:flex items-center gap-6">
@@ -149,9 +250,37 @@ export default function Navigation() {
                     <div className="container py-4 space-y-3">
                       <div className="flex flex-col space-y-2">
                         {menuItems.map((item) => (
-                          <Link key={item.path} href={item.path} className={`block text-lg py-3 px-4 rounded transition-colors w-full text-left min-h-[44px] flex items-center focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 ${location === item.path ? 'text-white bg-white/10 font-semibold' : 'text-white/90 hover:bg-white/5 hover:text-white'}`} onClick={() => setMobileMenuOpen(false)}>
-                            {item.label}
-                          </Link>
+                          <div key={item.path}>
+                            <Link href={item.path} className={`block text-lg py-3 px-4 rounded transition-colors w-full text-left min-h-[44px] flex items-center focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 ${location === item.path ? 'text-white bg-white/10 font-semibold' : 'text-white/90 hover:bg-white/5 hover:text-white'}`} onClick={() => setMobileMenuOpen(false)}>
+                              {item.label}
+                            </Link>
+                            {/* Sous-entrees du hub, deroulees en permanence sur mobile :
+                                un accordeon cacherait ces liens au pre-rendu. */}
+                            {item.path === expertisesHub && hasDropdown && (
+                              <div className="pl-4 pb-2 border-l border-white/15 ml-4 mt-1">
+                                {expertisesMateriaux.map((m) => (
+                                  <Link
+                                    key={m.href}
+                                    href={m.href}
+                                    className="block text-base py-2 px-3 rounded text-white/80 hover:bg-white/5 hover:text-white min-h-[44px] flex items-center"
+                                    onClick={() => setMobileMenuOpen(false)}
+                                  >
+                                    {m.t}
+                                  </Link>
+                                ))}
+                                {expertisesBesoins.map((b) => (
+                                  <Link
+                                    key={b.href}
+                                    href={b.href}
+                                    className="block text-sm py-2 px-3 rounded text-white/65 hover:bg-white/5 hover:text-white min-h-[44px] flex items-center"
+                                    onClick={() => setMobileMenuOpen(false)}
+                                  >
+                                    {b.t}
+                                  </Link>
+                                ))}
+                              </div>
+                            )}
+                          </div>
                         ))}
                       </div>
 
