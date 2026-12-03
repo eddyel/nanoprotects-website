@@ -463,11 +463,28 @@ export default function RenovationPierreTaza() {
                   immediat au clic. C'est le reglage qu'utilise deja la
                   visionneuse du showroom, celle qui fonctionne.
                 */}
+                {/*
+                  muted ajoute pour aligner cet element sur celui du showroom.
+
+                  Exactement le meme fichier joue sans probleme dans la
+                  visionneuse du showroom sous Firefox, et reste fige ici. La
+                  seule difference entre les deux elements portait sur la
+                  politique media du navigateur : celui du showroom est muted,
+                  celui-ci ne l'etait pas. Firefox refuse d'engager la lecture
+                  d'une piste sonore quand le site est classe en lecture
+                  automatique bloquee, et selon le reglage du site ce refus peut
+                  s'etendre a une lecture demandee par l'utilisateur.
+
+                  La video est une demonstration de tenue a l'eau sur pierre de
+                  Taza : elle n'a aucun contenu sonore utile, la couper ne retire
+                  donc rien au visiteur.
+                */}
                 <video
                   src={VIDEO_MP4}
                   poster={VIDEO_POSTER}
                   className="h-full w-auto max-w-full"
                   controls
+                  muted
                   playsInline
                   preload="metadata"
                 />
