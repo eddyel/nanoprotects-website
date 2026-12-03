@@ -128,19 +128,23 @@ const requiredMarkers = {
   // Le showroom : on verifie que les vraies adresses d'images sont bien dans le
   // HTML servi, et non un placeholder, et que plus rien ne pointe vers un
   // hebergeur tiers. Si LazyImage regresse, ces marqueurs disparaissent.
+  // Le showroom : on verifie a la fois que la grille sert bien les vignettes
+  // allegees, et que le JSON-LD continue de declarer les images pleine taille.
+  // Si la fonction vignette() regresse, la grille rechargerait 3,9 Mo sans que
+  // rien ne se voie a l'ecran : ce marqueur-la est justement fait pour ca.
   "/showroom": [
     '"@type":"VideoObject"',
     "/images/showroom/mur-pise-hotel.mp4",
-    "/images/showroom/bejmat-corridor-riad.webp",
+    "/images/showroom/thumb/bejmat-corridor-riad.webp",
+    "/images/showroom/thumb/mur-briquettes-hotel-poster.webp",
     "/images/showroom/sol-cuisine-carreaux-beldi-riad.webp",
-    "/images/showroom/mur-briquettes-hotel-poster.webp",
     '"@type":"ImageGallery"',
     '"@type":"ImageObject"',
   ],
   "/nos-realisations": [
     '"@type":"VideoObject"',
     "/images/showroom/mur-pise-hotel.mp4",
-    "/images/showroom/bejmat-corridor-riad.webp",
+    "/images/showroom/thumb/bejmat-corridor-riad.webp",
     "/images/showroom/sol-cuisine-carreaux-beldi-riad.webp",
     '"@type":"ImageGallery"',
     '"@type":"ImageObject"',
@@ -151,6 +155,7 @@ const requiredMarkers = {
     "Deux finitions, et sur un sol à motifs le choix compte",
     "Questions fréquentes sur les carreaux de ciment beldi",
     "/images/showroom/carreaux-beldi-echantillon-avant-apres.webp",
+    "/images/showroom/carreaux-beldi-zellige-restaurant-avant-apres.webp",
     '"@type":"FAQPage"',
     '"@type":"Service"',
   ],

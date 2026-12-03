@@ -12,6 +12,12 @@ const PHONE_DISPLAY = '+212 675 971 971';
 const PHONE_TEL = '+212675971971';
 const WHATSAPP_URL = 'https://wa.me/212675971971';
 
+// Image de tete de la page : un sol de restaurant en carreaux de ciment beldi
+// borde de zellige, photographie avant et apres. C'est l'element le plus grand
+// affiche au premier ecran, donc l'element qui determine le LCP de la page :
+// d'ou loading="eager" et fetchPriority="high", qui disent au navigateur de la
+// chercher en premier au lieu de la mettre dans la file d'attente.
+const IMG_TETE = '/images/showroom/carreaux-beldi-zellige-restaurant-avant-apres.webp';
 const IMG_AVANT_APRES = '/images/showroom/carreaux-beldi-echantillon-avant-apres.webp';
 const IMG_PERLAGE = '/images/showroom/carreaux-beldi-perlage-macro.webp';
 const IMG_CHANTIER = '/images/showroom/carreaux-beldi-motif-etoile-chantier.webp';
@@ -161,7 +167,10 @@ export default function RenovationCarreauxBeldi() {
     dateModified: PUBLISHED,
     mainEntityOfPage: { '@type': 'WebPage', '@id': PAGE_URL },
     url: PAGE_URL,
-    image: [SITE_URL.replace(/\/$/, '') + IMG_AVANT_APRES],
+    image: [
+      SITE_URL.replace(/\/$/, '') + IMG_TETE,
+      SITE_URL.replace(/\/$/, '') + IMG_AVANT_APRES,
+    ],
     author: { '@type': 'Organization', name: 'NanoProtects', url: SITE_URL },
     publisher: { '@type': 'Organization', name: 'NanoProtects', url: SITE_URL, address: ADDRESS },
     about: [
@@ -264,6 +273,24 @@ export default function RenovationCarreauxBeldi() {
                 </li>
               ))}
             </ul>
+
+            <figure className="m-0 mt-10">
+              <img
+                src={IMG_TETE}
+                alt="Sol de restaurant en carreaux de ciment beldi bordé de zellige à Marrakech, avant et après décapage et protection"
+                className="w-full h-auto rounded-lg"
+                width={1400}
+                height={989}
+                loading="eager"
+                fetchPriority="high"
+                decoding="async"
+              />
+              <figcaption className="text-sm text-gray-600 mt-2">
+                Sol de restaurant en carreaux de ciment beldi, bordé de zellige. À gauche l’état d’arrivée : taches
+                noires incrustées dans les lignes de passage et voile gras sur les carreaux clairs. À droite après
+                décapage et protection. Le motif, les joints et les bordures de zellige sont les mêmes qu’avant.
+              </figcaption>
+            </figure>
           </div>
         </section>
 

@@ -55,7 +55,8 @@ const SITE = 'https://nanoprotects.com';
 // Date de premiere publication des videos sur le site, et duree reelle de
 // chaque fichier. Google exige uploadDate et accepte mal un VideoObject sans
 // duree ni vignette.
-const VIDEO_PUBLISHED = '2026-12-02';
+// Date-heure complete avec fuseau : Google refuse une date seule pour uploadDate.
+const VIDEO_PUBLISHED = '2026-12-02T10:00:00Z';
 const VIDEO_DURATIONS: Record<string, string> = {
   '/images/showroom/mur-briquettes-hotel.mp4': 'PT18S',
   '/images/showroom/mur-enduit-particulier.mp4': 'PT13S',
@@ -65,6 +66,24 @@ const VIDEO_DURATIONS: Record<string, string> = {
 
 function toJsonLd(data: unknown): string {
   return JSON.stringify(data).replace(/</g, '\\u003c');
+}
+
+/**
+ * Adresse de la vignette de grille.
+ *
+ * La grille affiche des cases d'environ 420 x 256 pixels a l'ecran, mais elle
+ * chargeait les fichiers pleine taille : 3,9 Mo pour parcourir la page, dont
+ * un fichier de 2339 pixels de large pour une case de 420. Les vignettes de
+ * 700 pixels pesent 0,97 Mo au total, soit 75 pour cent de moins.
+ *
+ * La visionneuse, elle, continue d'afficher l'image pleine, et le JSON-LD
+ * ImageObject continue de declarer l'adresse pleine : c'est cette adresse que
+ * Google indexe, la vignette ne la remplace pas.
+ */
+function vignette(src?: string): string {
+  if (!src) return '';
+  const i = src.lastIndexOf('/');
+  return `${src.slice(0, i)}/thumb${src.slice(i)}`;
 }
 
 export default function Showroom() {
@@ -279,7 +298,7 @@ export default function Showroom() {
                       et preload="metadata" telechargeait l'en-tete des trois
                       videos a chaque ouverture de la page. */}
                   <LazyImage
-                    src={image.videoPoster || ''}
+                    src={vignette(image.videoPoster)}
                     alt={`${tx(image.titleKey, image.title)} - NanoProtects Marrakech`}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                   />
@@ -291,13 +310,13 @@ export default function Showroom() {
                 <div className="relative w-full h-64 overflow-hidden">
                   <span className="absolute top-2.5 left-2.5 z-10 px-3 py-1.5 rounded text-xs font-semibold uppercase text-white bg-black/75">{t.showroom.labelBefore}</span>
                   <span className="absolute top-2.5 right-2.5 z-10 px-3 py-1.5 rounded text-xs font-semibold uppercase text-white bg-[rgba(163,50,21,0.9)]">{t.showroom.labelAfter}</span>
-                  <LazyImage src={image.beforeImage || ''} alt={`${t.showroom[image.titleKey as keyof typeof t.showroom] || image.title} - NanoProtects Marrakech`} className="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-300" />
+                  <LazyImage src={vignette(image.beforeImage)} alt={`${t.showroom[image.titleKey as keyof typeof t.showroom] || image.title} - NanoProtects Marrakech`} className="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-300" />
                 </div>
               ) : (
                 <div className="relative w-full h-64 overflow-hidden">
                   <span className="absolute top-2.5 left-2.5 z-10 px-3 py-1.5 rounded text-xs font-semibold uppercase text-white bg-black/75">{t.showroom.labelBefore}</span>
                   <span className="absolute top-2.5 right-2.5 z-10 px-3 py-1.5 rounded text-xs font-semibold uppercase text-white bg-[rgba(163,50,21,0.9)]">{t.showroom.labelAfter}</span>
-                  <LazyImage src={image.beforeImage || ''} alt={`${t.showroom[image.titleKey as keyof typeof t.showroom] || image.title} avant - NanoProtects`} className="w-full h-full object-cover" />
+                  <LazyImage src={vignette(image.beforeImage)} alt={`${t.showroom[image.titleKey as keyof typeof t.showroom] || image.title} avant - NanoProtects`} className="w-full h-full object-cover" />
                   <div className="absolute inset-0 flex items-center justify-center bg-black/40 group-hover:bg-black/50 transition">
                     <div className="text-white text-center"><div className="text-sm font-semibold">{t.showroom.clickToEnlarge}</div></div>
                   </div>
@@ -349,7 +368,12 @@ export default function Showroom() {
               <div className="flex-1 min-h-0 flex flex-col max-h-[70vh]">
                 {selectedImage.isVideo ? (
                   <div className="relative w-full bg-black rounded-lg overflow-hidden">
-                    <video key={selectedImage.id} ref={videoRef} src={selectedImage.videoMp4} poster={selectedImage.videoPoster} className="w-full h-auto max-h-[70vh] object-contain" controls autoPlay playsInline preload="auto" onPlay={() => setIsPlaying(true)} onPause={() => setIsPlaying(false)} onEnded={() => setIsPlaying(false)} />
+                    {/* muted est obligatoire avec autoPlay : Firefox et Safari
+                        bloquent la lecture automatique d'une video avec son.
+                        Les commandes restent affichees, le visiteur peut activer
+                        le son d'un clic. preload="metadata" suffit et evite de
+                        telecharger tout le fichier avant la premiere image. */}
+                    <video key={selectedImage.id} ref={videoRef} src={selectedImage.videoMp4} poster={selectedImage.videoPoster} className="w-full h-auto max-h-[70vh] object-contain" controls autoPlay muted playsInline preload="metadata" onPlay={() => setIsPlaying(true)} onPause={() => setIsPlaying(false)} onEnded={() => setIsPlaying(false)} />
                     {!isPlaying && (
                       <button onClick={handlePlayAgain} className="absolute inset-0 flex items-center justify-center bg-black/40 hover:bg-black/60 transition text-white text-6xl cursor-pointer" aria-label="Play video">▶</button>
                     )}

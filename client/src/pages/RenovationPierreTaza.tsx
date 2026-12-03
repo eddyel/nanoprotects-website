@@ -215,7 +215,8 @@ export default function RenovationPierreTaza() {
       'Démonstration filmée sur une plage de piscine en pierre de Taza à Marrakech. La même eau est versée sur une zone non traitée, où elle pénètre et laisse une auréole sombre, et sur une zone traitée, où elle reste en surface.',
     thumbnailUrl: [SITE_URL.replace(/\/$/, '') + VIDEO_POSTER],
     contentUrl: SITE_URL.replace(/\/$/, '') + VIDEO_MP4,
-    uploadDate: PUBLISHED,
+    // Date-heure complete avec fuseau, exigee par Google pour uploadDate.
+    uploadDate: '2026-12-02T10:00:00Z',
     duration: 'PT11S',
     inLanguage: 'fr',
     publisher: { '@type': 'Organization', name: 'NanoProtects', url: SITE_URL },
