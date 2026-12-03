@@ -1,182 +1,73 @@
 /**
- * Service Worker for NanoProtects Website
+ * Service worker de retrait, NanoProtects.
  *
- * Features:
- * - Image caching for offline support
- * - Cache-first strategy for static assets
- * - Network-first for API calls
- * - Automatic cache versioning
+ * Ce fichier ne met plus rien en cache. Son seul role est de defaire
+ * proprement ce que l'ancien service worker a laisse derriere lui, chez
+ * chaque visiteur, a sa prochaine visite.
+ *
+ * ------------------------------------------------------------------
+ * POURQUOI L'ANCIEN A ETE RETIRE
+ * ------------------------------------------------------------------
+ *
+ * 1. Il prechargeait quatre images qui n'existent plus sur le site :
+ *    PHOTO-2026-01-25-15-41-21.jpg, hero-riad.jpg, hotel-lobby.jpg et
+ *    marble-macro.jpg. Comme le serveur renvoie 200 avec la page d'accueil
+ *    sur toute adresse inconnue, il enregistrait 33 Ko de HTML sous quatre
+ *    adresses d'images, et croyait avoir reussi.
+ *
+ * 2. Sa version de cache etait figee a "v1" depuis la creation du fichier,
+ *    et les images etaient servies cache d'abord sans jamais revalider.
+ *    Une image remplacee sous le meme nom n'atteignait donc jamais les
+ *    visiteurs deja venus. L'allegement du showroom de decembre 2026,
+ *    3,93 Mo ramenes a 1,11 Mo, ne leur serait jamais parvenu.
+ *
+ * 3. Sa branche CSS et JavaScript n'avait aucun filet de secours. Si la
+ *    requete echouait a l'interieur du worker, sur une ligne lente par
+ *    exemple, la promesse passee a respondWith etait rejetee et la feuille
+ *    de style n'arrivait jamais. La page s'affichait alors en HTML brut :
+ *    les styles en ligne fonctionnaient, les classes non.
+ *
+ * En echange de ces trois defauts, il n'apportait qu'un mode hors ligne
+ * dont un site vitrine n'a aucun usage. Le rapport etait perdant.
+ *
+ * ------------------------------------------------------------------
+ * CE QUE FAIT CE FICHIER
+ * ------------------------------------------------------------------
+ *
+ * A l'installation il prend la main immediatement, puis il efface tous les
+ * caches du domaine et se desinscrit lui-meme. Il ne declare aucun
+ * gestionnaire fetch : plus rien n'est intercepte, le navigateur reprend
+ * la main sur toutes les requetes et son cache HTTP normal suffit
+ * largement, les fichiers construits portant deja une empreinte dans leur
+ * nom.
+ *
+ * Ce fichier doit rester en place plusieurs mois. Tant qu'un visiteur
+ * conserve l'ancien service worker, c'est en telechargeant celui-ci que
+ * son navigateur s'en debarrassera.
  */
 
-const CACHE_VERSION = 'v1';
-const IMAGE_CACHE = `nanoprotects-images-${CACHE_VERSION}`;
-const STATIC_CACHE = `nanoprotects-static-${CACHE_VERSION}`;
-
-// Assets to precache on install
-const PRECACHE_ASSETS = [
-  '/',
-  '/images/PHOTO-2026-01-25-15-41-21.jpg', // Logo
-  '/images/hero-riad.jpg',
-  '/images/hotel-lobby.jpg',
-  '/images/marble-macro.jpg',
-];
-
-// Install event - precache critical assets
-self.addEventListener('install', (event) => {
-  console.log('[ServiceWorker] Install');
-
-  event.waitUntil(
-    caches.open(STATIC_CACHE)
-      .then((cache) => {
-        console.log('[ServiceWorker] Precaching static assets');
-        return cache.addAll(PRECACHE_ASSETS);
-      })
-      .then(() => self.skipWaiting()) // Activate immediately
-  );
+self.addEventListener('install', () => {
+  // Ne pas attendre que les anciens onglets se ferment.
+  self.skipWaiting();
 });
 
-// Activate event - clean up old caches
 self.addEventListener('activate', (event) => {
-  console.log('[ServiceWorker] Activate');
-
   event.waitUntil(
-    caches.keys()
-      .then((cacheNames) => {
-        return Promise.all(
-          cacheNames
-            .filter((cacheName) => {
-              // Delete old versions
-              return cacheName.startsWith('nanoprotects-') &&
-                     !cacheName.includes(CACHE_VERSION);
-            })
-            .map((cacheName) => {
-              console.log('[ServiceWorker] Deleting old cache:', cacheName);
-              return caches.delete(cacheName);
-            })
-        );
-      })
-      .then(() => self.clients.claim()) // Take control immediately
+    (async () => {
+      // 1. Effacer tous les caches du domaine, y compris ceux que
+      //    l'ancien worker avait remplis et que le vidage de cache de
+      //    Safari ne touche pas : ce sont deux stockages differents.
+      const noms = await caches.keys();
+      await Promise.all(noms.map((nom) => caches.delete(nom)));
+
+      // 2. Reprendre la main sur les pages deja ouvertes, puis les
+      //    recharger une fois pour qu'elles repartent sans worker.
+      await self.clients.claim();
+      const clients = await self.clients.matchAll({ type: 'window' });
+      clients.forEach((client) => client.navigate(client.url));
+
+      // 3. Se desinscrire.
+      await self.registration.unregister();
+    })()
   );
-});
-
-// Fetch event - cache strategy
-self.addEventListener('fetch', (event) => {
-  const { request } = event;
-  const url = new URL(request.url);
-
-  // Skip non-GET requests
-  if (request.method !== 'GET') {
-    return;
-  }
-
-  // Skip external requests
-  if (url.origin !== location.origin) {
-    return;
-  }
-
-  // Image caching strategy (cache-first)
-  if (request.destination === 'image') {
-    event.respondWith(
-      caches.match(request)
-        .then((cachedResponse) => {
-          if (cachedResponse) {
-            console.log('[ServiceWorker] Serving cached image:', url.pathname);
-            return cachedResponse;
-          }
-
-          // Not in cache, fetch from network
-          return fetch(request)
-            .then((networkResponse) => {
-              // Clone response before caching
-              const responseToCache = networkResponse.clone();
-
-              caches.open(IMAGE_CACHE)
-                .then((cache) => {
-                  console.log('[ServiceWorker] Caching new image:', url.pathname);
-                  cache.put(request, responseToCache);
-                });
-
-              return networkResponse;
-            })
-            .catch((error) => {
-              console.error('[ServiceWorker] Fetch failed for image:', url.pathname, error);
-              // Could return a placeholder image here
-              throw error;
-            });
-        })
-    );
-    return;
-  }
-
-  // Static assets strategy (cache-first with network fallback)
-  if (
-    request.destination === 'script' ||
-    request.destination === 'style' ||
-    request.destination === 'font' ||
-    url.pathname.endsWith('.js') ||
-    url.pathname.endsWith('.css')
-  ) {
-    event.respondWith(
-      caches.match(request)
-        .then((cachedResponse) => {
-          if (cachedResponse) {
-            console.log('[ServiceWorker] Serving cached asset:', url.pathname);
-            // Return cached version but update cache in background
-            fetch(request).then((networkResponse) => {
-              caches.open(STATIC_CACHE).then((cache) => {
-                cache.put(request, networkResponse);
-              });
-            });
-            return cachedResponse;
-          }
-
-          // Not in cache, fetch from network
-          return fetch(request)
-            .then((networkResponse) => {
-              const responseToCache = networkResponse.clone();
-              caches.open(STATIC_CACHE).then((cache) => {
-                cache.put(request, responseToCache);
-              });
-              return networkResponse;
-            });
-        })
-    );
-    return;
-  }
-
-  // Default: network-first for HTML and other requests
-  event.respondWith(
-    fetch(request)
-      .then((networkResponse) => {
-        // Optionally cache HTML pages for offline support
-        if (request.destination === 'document') {
-          const responseToCache = networkResponse.clone();
-          caches.open(STATIC_CACHE).then((cache) => {
-            cache.put(request, responseToCache);
-          });
-        }
-        return networkResponse;
-      })
-      .catch(() => {
-        // Fallback to cache for offline support
-        return caches.match(request);
-      })
-  );
-});
-
-// Message event - for cache clearing or updates from main thread
-self.addEventListener('message', (event) => {
-  if (event.data && event.data.type === 'CLEAR_CACHE') {
-    event.waitUntil(
-      caches.keys().then((cacheNames) => {
-        return Promise.all(
-          cacheNames.map((cacheName) => caches.delete(cacheName))
-        );
-      })
-    );
-  }
-
-  if (event.data && event.data.type === 'SKIP_WAITING') {
-    self.skipWaiting();
-  }
 });
