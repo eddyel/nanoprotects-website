@@ -44,6 +44,7 @@ export interface Translations {
     filterMineralization: string;
     filterDess: string;
     filterCeramique: string;
+    filterGranito: string;
     labelBefore: string;
     labelAfter: string;
     clickToEnlarge: string;
@@ -354,6 +355,7 @@ export const translations: Record<Language, Translations> = {
       filterMineralization: 'Minéralisation',
       filterDess: 'Dess',
       filterCeramique: 'Céramique',
+      filterGranito: 'Granito',
       labelBefore: 'AVANT',
       labelAfter: 'APRES',
       clickToEnlarge: 'Cliquer pour agrandir',
@@ -662,6 +664,7 @@ export const translations: Record<Language, Translations> = {
       filterMineralization: 'تمعدن',
       filterDess: 'Dess',
       filterCeramique: 'Ceramic',
+      filterGranito: 'Terrazzo',
       labelBefore: 'قبل',
       labelAfter: 'بعد',
       clickToEnlarge: 'انقر للتكبير',
@@ -970,6 +973,7 @@ export const translations: Record<Language, Translations> = {
       filterMineralization: 'Mineralización',
       filterDess: 'الدس',
       filterCeramique: 'سيراميك',
+      filterGranito: 'غرانيتو',
       labelBefore: 'ANTES',
       labelAfter: 'DESPUÉS',
       clickToEnlarge: 'Haz clic para ampliar',
@@ -1278,6 +1282,7 @@ export const translations: Record<Language, Translations> = {
       filterMineralization: 'Mineralization',
       filterDess: 'Dess',
       filterCeramique: 'Cerámica',
+      filterGranito: 'Granito',
       labelBefore: 'BEFORE',
       labelAfter: 'AFTER',
       clickToEnlarge: 'Click to enlarge',

@@ -149,6 +149,8 @@ const requiredMarkers = {
   "/showroom": [
     "/images/showroom/thumb/bejmat-patio-decapage-vernis-10-ans.webp",
     "/images/showroom/thumb/dess-rooftop-riad-medina-terrasse.webp",
+    "/images/showroom/thumb/granito-escalier-avant-apres.webp",
+    "/images/showroom/thumb/granito-sol-hall-avant-apres.webp",
     '"@type":"VideoObject"',
     "/images/showroom/mur-pise-hotel.mp4",
     "/images/showroom/thumb/bejmat-corridor-riad.webp",

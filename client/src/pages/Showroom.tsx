@@ -26,8 +26,8 @@ interface GalleryImage {
   hideLabels?: boolean;
 }
 
-const categoryKeys = ['filterAll','filterBejmat','filterPierreTaza','filterMarble','filterCarreauxBeldi','filterZellige','filterMetal','filterMineralization','filterDess','filterCeramique'];
-const internalCategories = ['Tous','Bejmat','Pierre de Taza','Marbre','Carreaux Beldi','Zellige','Métal','Minéralisation','Dess','Céramique'];
+const categoryKeys = ['filterAll','filterBejmat','filterPierreTaza','filterMarble','filterCarreauxBeldi','filterZellige','filterMetal','filterMineralization','filterDess','filterCeramique','filterGranito'];
+const internalCategories = ['Tous','Bejmat','Pierre de Taza','Marbre','Carreaux Beldi','Zellige','Métal','Minéralisation','Dess','Céramique','Granito'];
 
 const galleryImages: GalleryImage[] = [
   { id: '2', category: 'Bejmat', beforeImage: '/images/showroom/bejmat-corridor-riad.webp', afterImage: '/images/showroom/bejmat-corridor-riad.webp', title: 'Corridor en Bejmat - Riad', titleKey: 'title2', descriptionKey: 'desc2', isSingleImage: true },
@@ -78,6 +78,9 @@ const galleryImages: GalleryImage[] = [
   { id: 'L120', category: 'Dess', beforeImage: '/images/showroom/dess-galerie-frise-protection-mineralisation.webp', afterImage: '/images/showroom/dess-galerie-frise-protection-mineralisation.webp', title: 'Galerie en dess bordée d’une frise', description: 'Protection, sublimation et minéralisation. Le dess accepte les trois selon l’état du support.', titleKey: '', descriptionKey: '', isSingleImage: true, hideLabels: true },
   { id: 'L115', category: 'Céramique', beforeImage: '/images/showroom/ceramique-mur-douche-hydrofuge-sublimant.webp', afterImage: '/images/showroom/ceramique-mur-douche-hydrofuge-sublimant.webp', title: 'Mur de douche en carreaux de céramique', description: 'Traitement hydrofuge sublimant : le calcaire ne s’accroche plus, la couleur gagne en profondeur.', titleKey: '', descriptionKey: '', isSingleImage: true, hideLabels: true },
   { id: 'L127', category: 'Métal', beforeImage: '/images/showroom/cuivre-laiton-plateau-anti-oxydation.webp', afterImage: '/images/showroom/cuivre-laiton-plateau-anti-oxydation.webp', title: 'Plateau en cuivre et laiton', description: 'Traitement anti-oxydation et hydrophobe : plus de traces de doigts, sans vernis ni film.', titleKey: '', descriptionKey: '', isSingleImage: true, hideLabels: true },
+  { id: 'L30', category: 'Granito', beforeImage: '/images/showroom/granito-sol-hall-avant-apres.webp', afterImage: '/images/showroom/granito-sol-hall-avant-apres.webp', title: 'Sol en granito, remise en éclat', description: 'Le gris n’était pas la couleur du sol, mais une couche d’usure et de résidus d’entretien accumulés. Retirée par abrasion mécanique maîtrisée, sans acide, la surface retrouve son beige chaud et sa réflexion.', titleKey: '', descriptionKey: '', isSingleImage: true, hideLabels: true },
+  { id: 'L31', category: 'Granito', beforeImage: '/images/showroom/granito-escalier-avant-apres.webp', afterImage: '/images/showroom/granito-escalier-avant-apres.webp', title: 'Escalier en granito', description: 'Les marches concentrent le passage et l’encrassement. Même préparation que pour le sol, conduite marche par marche, avec une finition volontairement moins poussée : on cherche l’uniformité, pas le miroir.', titleKey: '', descriptionKey: '', isSingleImage: true, hideLabels: true },
+  { id: 'L29', category: 'Granito', beforeImage: '/images/showroom/granito-sol-poli-reflet-finition.webp', afterImage: '/images/showroom/granito-sol-poli-reflet-finition.webp', title: 'Granito, finition et protection', description: 'Le granito est un béton chargé d’éclats de marbre : il se prépare comme le marbre. Une fois la surface reprise et le poli retrouvé, la protection est appliquée sur un support propre et ouvert.', titleKey: '', descriptionKey: '', isSingleImage: true, hideLabels: true },
 ];
 
 const SITE = 'https://nanoprotects.com';
