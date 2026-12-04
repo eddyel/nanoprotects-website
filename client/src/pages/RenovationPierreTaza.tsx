@@ -299,6 +299,45 @@ export default function RenovationPierreTaza() {
           </div>
         </section>
 
+        {/*
+          Bandeau photo.
+
+          Cette page comptait 2 230 mots et pas une seule photo : seulement
+          une video, en bas. Les trois images ci-dessous dormaient depuis des
+          mois dans le fonds LinkedIn. Celle de la plage de piscine porte deja
+          les mentions "Non traite" et "Traitement hydrofuge et oleofuge"
+          incrustees : c'est la demonstration la plus claire du fonds, et elle
+          est sur le materiau de cette page.
+        */}
+        <section className="py-10 px-4 md:px-8" style={{ backgroundColor: 'rgba(167,92,22,0.07)' }}>
+          <div className="max-w-5xl mx-auto">
+            <ul className="grid md:grid-cols-3 gap-5 list-none p-0 m-0">
+              {[
+                {
+                  src: '/images/showroom/pierre-taza-plage-piscine-traite-non-traite.webp',
+                  alt: 'Plage de piscine en pierre de Taza, zone non traitée et zone hydrofuge et oléofuge, Marrakech',
+                  legende: 'Plage de piscine. À gauche la zone non traitée, à droite la zone hydrofuge et oléofuge. Même eau, même sol, au même instant.',
+                },
+                {
+                  src: '/images/showroom/pierre-taza-grise-patio-arcades.webp',
+                  alt: 'Dalles de pierre de Taza grise dans un patio à arcades, avant et après rénovation, Marrakech',
+                  legende: 'Patio à arcades en pierre de Taza grise. La pierre se rencontre en gris et en beige : les deux reçoivent le même traitement.',
+                },
+                {
+                  src: '/images/showroom/pierre-taza-mur-salle-de-bain-coulures.webp',
+                  alt: 'Mur de salle de bain en pierre de Taza, retrait des coulures et protection hydrofuge, Marrakech',
+                  legende: 'Mur de salle de bain. Retrait des coulures, puis protection hydrofuge. La pierre garde son aspect mat.',
+                },
+              ].map((p) => (
+                <li key={p.src} className="rounded-lg overflow-hidden" style={{ backgroundColor: 'rgba(255,255,255,0.92)', border: '1px solid rgba(167,92,22,0.25)' }}>
+                  <img src={p.src} alt={p.alt} className="w-full h-44 object-cover" width={1400} height={970} loading="lazy" decoding="async" />
+                  <p className="text-sm text-gray-700 leading-relaxed p-4">{p.legende}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
         {/* Une pierre calcaire */}
         <section className="py-12 px-4 md:px-8">
           <div className="max-w-5xl mx-auto">

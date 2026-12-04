@@ -42,6 +42,8 @@ export interface Translations {
     filterZellige: string;
     filterMetal: string;
     filterMineralization: string;
+    filterDess: string;
+    filterCeramique: string;
     labelBefore: string;
     labelAfter: string;
     clickToEnlarge: string;
@@ -100,6 +102,8 @@ export interface Translations {
     title25: string;
     title26: string;
     title27: string;
+    title28: string;
+    desc28: string;
   };
   why: {
     title: string;
@@ -348,6 +352,8 @@ export const translations: Record<Language, Translations> = {
       filterZellige: 'Zellige',
       filterMetal: 'Métal',
       filterMineralization: 'Minéralisation',
+      filterDess: 'Dess',
+      filterCeramique: 'Céramique',
       labelBefore: 'AVANT',
       labelAfter: 'APRES',
       clickToEnlarge: 'Cliquer pour agrandir',
@@ -654,6 +660,8 @@ export const translations: Record<Language, Translations> = {
       filterZellige: 'زليج',
       filterMetal: 'معدن',
       filterMineralization: 'تمعدن',
+      filterDess: 'Dess',
+      filterCeramique: 'Ceramic',
       labelBefore: 'قبل',
       labelAfter: 'بعد',
       clickToEnlarge: 'انقر للتكبير',
@@ -960,6 +968,8 @@ export const translations: Record<Language, Translations> = {
       filterZellige: 'Zellige',
       filterMetal: 'Metal',
       filterMineralization: 'Mineralización',
+      filterDess: 'الدس',
+      filterCeramique: 'سيراميك',
       labelBefore: 'ANTES',
       labelAfter: 'DESPUÉS',
       clickToEnlarge: 'Haz clic para ampliar',
@@ -1266,6 +1276,8 @@ export const translations: Record<Language, Translations> = {
       filterZellige: 'Zellige',
       filterMetal: 'Metal',
       filterMineralization: 'Mineralization',
+      filterDess: 'Dess',
+      filterCeramique: 'Cerámica',
       labelBefore: 'BEFORE',
       labelAfter: 'AFTER',
       clickToEnlarge: 'Click to enlarge',

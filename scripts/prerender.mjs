@@ -109,6 +109,8 @@ const minInboundLinks = {
 
 const requiredMarkers = {
   "/nettoyage-bejmat-marrakech": [
+    "Bejmat \u00e9maill\u00e9 ou zellige",
+    "/images/showroom/bejmat-damier-cru-et-emaille-allee-jardin.webp",
     "Nettoyage et protection du bejmat à Marrakech",
     "Essai préalable sur zone test",
     "Questions fréquentes sur le bejmat",
@@ -132,7 +134,30 @@ const requiredMarkers = {
   // allegees, et que le JSON-LD continue de declarer les images pleine taille.
   // Si la fonction vignette() regresse, la grille rechargerait 3,9 Mo sans que
   // rien ne se voie a l'ecran : ce marqueur-la est justement fait pour ca.
+  // Accueil : la page etait reduite au bandeau (146 mots, zero H2) jusqu'au
+  // 3 decembre 2026. Ces marqueurs garantissent que le corps de page ne
+  // disparaisse pas d'un rendu a l'autre sans que personne ne le voie.
+  "/": [
+    "NanoProtects, nettoyage et protection des surfaces traditionnelles marocaines",
+    "On ne prot\u00e8ge bien que ce qui a \u00e9t\u00e9 remis en \u00e9tat",
+    "Notre m\u00e9thode en trois temps",
+    "Un chantier, en chiffres",
+    '"@type":"FAQPage"',
+    "/renovation-carreaux-ciment-beldi-marrakech",
+    "/temps-cycles-entretien-sols-hotellerie",
+  ],
+  // Le hub : trois besoins n'avaient aucune illustration jusqu'au
+  // 4 decembre 2026. Ces marqueurs evitent qu'elles disparaissent en silence.
+  "/materiaux-expertises": [
+    "/images/showroom/marbre-antiderapant-pieds-nus.webp",
+    "/images/showroom/ceramique-mur-douche-hydrofuge-sublimant.webp",
+    "/images/showroom/dess-galerie-frise-protection-mineralisation.webp",
+    "besoin-antiderapant",
+    "besoin-verre",
+  ],
   "/showroom": [
+    "/images/showroom/thumb/bejmat-patio-decapage-vernis-10-ans.webp",
+    "/images/showroom/thumb/dess-rooftop-riad-medina-terrasse.webp",
     '"@type":"VideoObject"',
     "/images/showroom/mur-pise-hotel.mp4",
     "/images/showroom/thumb/bejmat-corridor-riad.webp",
@@ -160,6 +185,8 @@ const requiredMarkers = {
     '"@type":"Service"',
   ],
   "/renovation-pierre-de-taza-marrakech": [
+    "/images/showroom/pierre-taza-plage-piscine-traite-non-traite.webp",
+    "/images/showroom/pierre-taza-grise-patio-arcades.webp",
     "Une pierre calcaire, et tout",
     "Les trois dégradations que nous rencontrons le plus",
     "La preuve tient en onze secondes",

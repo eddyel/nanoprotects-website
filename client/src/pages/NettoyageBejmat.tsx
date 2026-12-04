@@ -489,6 +489,65 @@ export default function NettoyageBejmat() {
           </div>
         </section>
 
+        {/*
+          Bejmat emaille ou zellige.
+
+          Francais uniquement, comme les autres pages materiau : c'est la
+          version francaise qui est pre-rendue a l'adresse canonique.
+
+          Cette distinction n'est ecrite nulle part ailleurs sur le web
+          marocain. C'est exactement le genre de precision qu'un assistant
+          reprend quand on lui demande la difference entre les deux, et
+          personne d'autre ne la lui donne.
+        */}
+        {language === 'fr' && (
+          <section className="py-12 px-4 md:px-8" style={{ backgroundColor: 'rgba(167,92,22,0.07)' }}>
+            <div className="max-w-5xl mx-auto">
+              <h2 className="text-2xl md:text-3xl font-bold mb-5" style={{ color: brand }}>
+                Bejmat émaillé ou zellige ? La différence tient au calepinage
+              </h2>
+              <div className="grid md:grid-cols-2 gap-7 items-start">
+                <div className="space-y-4 text-gray-800 leading-relaxed">
+                  <p>
+                    On confond souvent les deux, et c’est compréhensible : l’émail est le même. La différence
+                    n’est pourtant pas dans la matière, elle est dans la pose.
+                  </p>
+                  <p>
+                    <strong>Le zellige se définit par son calepinage.</strong> Le carreau de base fait 20 x 20 cm,
+                    il est plus mince que le bejmat, et il est ensuite <strong>découpé en formes complexes</strong>
+                    {' '}pour composer le dessin. C’est ce découpage qui fait le zellige, pas la couche d’émail.
+                  </p>
+                  <p>
+                    Le bejmat, plus épais, reçoit exactement le même émaillage. Un carreau émaillé posé en damier
+                    simple, à l’épaisseur du bejmat, est donc un <strong>bejmat émaillé</strong>, et non du zellige.
+                  </p>
+                  <p>
+                    Cette nuance a une conséquence pratique : <strong>l’émail ne boit pas, le carreau cru est
+                    poreux.</strong> Un sol qui mêle les deux, comme celui de la photo, a deux comportements à la
+                    fois. Et dans les deux cas le joint, lui, reste poreux : c’est souvent lui qui noircit en
+                    premier.
+                  </p>
+                </div>
+                <figure className="m-0">
+                  <img
+                    src="/images/showroom/bejmat-damier-cru-et-emaille-allee-jardin.webp"
+                    alt="Allée de jardin en damier de bejmat cru et de bejmat émaillé, avant et après rénovation, Marrakech"
+                    className="w-full h-auto rounded-lg"
+                    width={1400}
+                    height={968}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <figcaption className="text-sm text-gray-600 mt-2">
+                    Allée de jardin en damier de bejmat cru et de bejmat émaillé. Le motif était illisible sous le
+                    dépôt, il ressort sans que l’émail ait été touché.
+                  </figcaption>
+                </figure>
+              </div>
+            </div>
+          </section>
+        )}
+
         {/* Realisations */}
         <section className="py-12 px-4 md:px-8">
           <div className="max-w-5xl mx-auto">

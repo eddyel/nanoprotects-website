@@ -96,6 +96,10 @@ type Besoin = {
   contrainte: string | null;
   reserve?: string;
   lien?: { href: string; label: string };
+  // Photo d'illustration. Trois besoins n'en avaient aucune : l'antiglissant,
+  // le verre et la ceramique, et la mineralisation. Les images existaient
+  // depuis des mois dans le fonds LinkedIn sans jamais etre publiees.
+  photo?: { src: string; alt: string; legende: string };
 };
 
 const besoins: Besoin[] = [
@@ -139,6 +143,7 @@ const besoins: Besoin[] = [
     surfaces: 'Murs, façades, toitures, chapes. Sols en dess, le sol traditionnel à la chaux damée, en bejmat et en carreaux de ciment beldi. Mortier, béton, brique, pisé, enduit.',
     donnees: ['Siliconate et silicate en phase aqueuse', 'Moins de 1 g/l de COV, aucune odeur', 'Rendement de 3 à 6 m² par litre', 'Efficacité annoncée à 24 mois'],
     contrainte: null,
+    photo: { src: '/images/showroom/dess-galerie-frise-protection-mineralisation.webp', alt: 'Galerie en dess avec frise, avant et apres protection et mineralisation, Marrakech', legende: 'Galerie en dess bordée d’une frise. Protection, sublimation et minéralisation : le dess accepte les trois selon l’état du support.' },
   },
   {
     id: 'antiderapant',
@@ -150,6 +155,7 @@ const besoins: Besoin[] = [
     donnees: ['Dérivés du silicium en phase aqueuse', 'Moins de 1 g/l de COV, odeur parfumée', 'Biodégradable à plus de 90 % en 5 jours', 'Utilisable en local fermé, sans protection respiratoire'],
     contrainte: null,
     reserve: 'Un essai préalable est obligatoire : sur certains marbres le traitement peut être peu efficace, et sur certains supports il peut modifier la brillance.',
+    photo: { src: '/images/showroom/marbre-antiderapant-pieds-nus.webp', alt: 'Pieds nus sur un sol en marbre mouille traite antiglissant, Marrakech', legende: 'Marbre mouillé, traitement antiglissant. Le traitement se greffe sur la silice de la surface au lieu de la mordre à l’acide.' },
   },
   {
     id: 'verre',
@@ -160,6 +166,7 @@ const besoins: Besoin[] = [
     surfaces: 'Parois de douche, sanitaires, fenêtres, baies vitrées, carrelages émaillés.',
     donnees: ['Épaisseur du revêtement sec : 75 à 100 nanomètres', 'Transparence à 99,9 %, ne modifie pas l’aspect', 'Consommation de 5 ml par m²', 'Durabilité annoncée : 1 an'],
     contrainte: null,
+    photo: { src: '/images/showroom/ceramique-mur-douche-hydrofuge-sublimant.webp', alt: 'Mur de douche en carreaux de ceramique, avant et apres traitement hydrofuge, Marrakech', legende: 'Mur de douche en carreaux de céramique. Traitement hydrofuge sublimant : le calcaire ne s’accroche plus, la couleur gagne en profondeur.' },
   },
   {
     id: 'textile',
@@ -760,6 +767,21 @@ export default function MateriauxExpertises() {
                   </div>
 
                   <p className="text-gray-700 leading-relaxed mb-5">{b.texte}</p>
+
+                  {b.photo && (
+                    <figure className="m-0 mb-5">
+                      <img
+                        src={b.photo.src}
+                        alt={b.photo.alt}
+                        className="w-full h-auto rounded-lg"
+                        width={1400}
+                        height={970}
+                        loading="lazy"
+                        decoding="async"
+                      />
+                      <figcaption className="text-sm text-gray-600 mt-2">{b.photo.legende}</figcaption>
+                    </figure>
+                  )}
 
                   <div className="grid md:grid-cols-2 gap-5">
                     <div>

@@ -17,13 +17,17 @@ interface GalleryImage {
   title: string;
   titleKey: string;
   descriptionKey: string;
+  // Legende francaise portee par l'entree elle-meme, pour les photos
+  // ajoutees apres la mise en place des traductions. tx() s'en sert comme
+  // repli quand la cle de traduction n'existe pas.
+  description?: string;
   isSingleImage?: boolean;
   isVideo?: boolean;
   hideLabels?: boolean;
 }
 
-const categoryKeys = ['filterAll','filterBejmat','filterPierreTaza','filterMarble','filterCarreauxBeldi','filterZellige','filterMetal','filterMineralization'];
-const internalCategories = ['Tous','Bejmat','Pierre de Taza','Marbre','Carreaux Beldi','Zellige','Métal','Minéralisation'];
+const categoryKeys = ['filterAll','filterBejmat','filterPierreTaza','filterMarble','filterCarreauxBeldi','filterZellige','filterMetal','filterMineralization','filterDess','filterCeramique'];
+const internalCategories = ['Tous','Bejmat','Pierre de Taza','Marbre','Carreaux Beldi','Zellige','Métal','Minéralisation','Dess','Céramique'];
 
 const galleryImages: GalleryImage[] = [
   { id: '2', category: 'Bejmat', beforeImage: '/images/showroom/bejmat-corridor-riad.webp', afterImage: '/images/showroom/bejmat-corridor-riad.webp', title: 'Corridor en Bejmat - Riad', titleKey: 'title2', descriptionKey: 'desc2', isSingleImage: true },
@@ -48,6 +52,32 @@ const galleryImages: GalleryImage[] = [
   { id: '25', category: ['Marbre', 'Zellige'], beforeImage: '/images/showroom/fontaine-marbre-zellige-relais-chateaux.webp', afterImage: '/images/showroom/fontaine-marbre-zellige-relais-chateaux.webp', title: 'Fontaine Marbre & Zellige - Relais Châteaux', titleKey: 'title25', descriptionKey: 'desc25', isSingleImage: true },
   { id: '26', category: 'Marbre', beforeImage: '/images/showroom/console-marbre-noir-relais-chateaux.webp', afterImage: '/images/showroom/console-marbre-noir-relais-chateaux.webp', title: 'Console Marbre Noir - Relais Châteaux', titleKey: 'title26', descriptionKey: 'desc26', isSingleImage: true },
   { id: '27', category: 'Métal', beforeImage: '/images/showroom/transat-aluminium-particulier.webp', afterImage: '/images/showroom/transat-aluminium-particulier.webp', title: 'Transat Aluminium - Particulier', titleKey: 'title27', descriptionKey: 'desc27', isSingleImage: true },
+
+  // --- 24 photos issues du fonds LinkedIn, ajoutees le 4 decembre 2026 ---
+  { id: 'L49', category: 'Bejmat', beforeImage: '/images/showroom/bejmat-patio-decapage-vernis-10-ans.webp', afterImage: '/images/showroom/bejmat-patio-decapage-vernis-10-ans.webp', title: 'Bejmat de patio, décapage de vernis', description: 'Un vernis posé dix ans plus tôt rendait ce bejmat impossible à nettoyer. Il a été retiré entièrement avant toute protection.', titleKey: '', descriptionKey: '', isSingleImage: true, hideLabels: true },
+  { id: 'L91', category: 'Bejmat', beforeImage: '/images/showroom/bejmat-terrasse-diagonale-avant-apres.webp', afterImage: '/images/showroom/bejmat-terrasse-diagonale-avant-apres.webp', title: 'Bejmat de terrasse, avant et après', description: 'Même sol, même jour, même lumière. À gauche l’état d’arrivée, à droite après décapage mécanique à l’eau et protection non filmogène.', titleKey: '', descriptionKey: '', isSingleImage: true, hideLabels: true },
+  { id: 'L54', category: 'Bejmat', beforeImage: '/images/showroom/bejmat-couloir-chevrons-riad.webp', afterImage: '/images/showroom/bejmat-couloir-chevrons-riad.webp', title: 'Couloir en bejmat à chevrons, riad', description: 'Le vernis ancien jaunissait et s’écaillait sous le passage. Retiré entièrement, puis protection invisible.', titleKey: '', descriptionKey: '', isSingleImage: true, hideLabels: true },
+  { id: 'L114', category: 'Bejmat', beforeImage: '/images/showroom/bejmat-protection-avant-apres.webp', afterImage: '/images/showroom/bejmat-protection-avant-apres.webp', title: 'Bejmat de format courant, protection', description: 'Nettoyage puis protection hydrofuge et oléofuge. La terre cuite respire, son aspect d’origine est conservé.', titleKey: '', descriptionKey: '', isSingleImage: true, hideLabels: true },
+  { id: 'L94', category: 'Bejmat', beforeImage: '/images/showroom/bejmat-damier-cru-et-emaille-allee-jardin.webp', afterImage: '/images/showroom/bejmat-damier-cru-et-emaille-allee-jardin.webp', title: 'Damier de bejmat cru et de bejmat émaillé', description: 'Deux comportements dans le même sol : l’émail ne boit pas, le carreau cru est poreux. Ce n’est pas du zellige, dont la définition tient au calepinage découpé.', titleKey: '', descriptionKey: '', isSingleImage: true, hideLabels: true },
+  { id: 'L97', category: 'Bejmat', beforeImage: '/images/showroom/bejmat-allee-jardin-brut-et-emaille.webp', afterImage: '/images/showroom/bejmat-allee-jardin-brut-et-emaille.webp', title: 'Allée de jardin, bejmat brut et émaillé', description: 'Mélange de carreaux bruts et de carreaux émaillés. Le motif était illisible sous le dépôt, il ressort sans que l’émail ait été touché.', titleKey: '', descriptionKey: '', isSingleImage: true, hideLabels: true },
+  { id: 'L85', category: 'Bejmat', beforeImage: '/images/showroom/bejmat-brut-galerie-reflet.webp', afterImage: '/images/showroom/bejmat-brut-galerie-reflet.webp', title: 'Sol en bejmat brut, galerie couverte', description: 'Le voile retiré, la terre cuite retrouve son reflet sans aucun film en surface.', titleKey: '', descriptionKey: '', isSingleImage: true, hideLabels: true },
+  { id: 'L99', category: 'Carreaux Beldi', beforeImage: '/images/showroom/carreaux-beldi-motif-floral-terrasse.webp', afterImage: '/images/showroom/carreaux-beldi-motif-floral-terrasse.webp', title: 'Carreaux de ciment beldi à motif floral', description: 'Le dessin vit dans l’épaisseur de la couche colorée. Il est intact sur toute la terrasse après rénovation.', titleKey: '', descriptionKey: '', isSingleImage: true, hideLabels: true },
+  { id: 'L101', category: 'Carreaux Beldi', beforeImage: '/images/showroom/carreaux-beldi-perlage-motif-macro.webp', afterImage: '/images/showroom/carreaux-beldi-perlage-motif-macro.webp', title: 'Perlage sur un carreau de ciment à motif', description: 'L’eau reste en gouttes au lieu de pénétrer. La protection est dans la matière, pas en film par-dessus.', titleKey: '', descriptionKey: '', isSingleImage: true, hideLabels: true },
+  { id: 'L24', category: 'Pierre de Taza', beforeImage: '/images/showroom/pierre-taza-plage-piscine-traite-non-traite.webp', afterImage: '/images/showroom/pierre-taza-plage-piscine-traite-non-traite.webp', title: 'Plage de piscine en pierre de Taza', description: 'À gauche la zone non traitée, à droite la zone hydrofuge et oléofuge. Même eau, même sol, au même instant.', titleKey: '', descriptionKey: '', isSingleImage: true, hideLabels: true },
+  { id: 'L92', category: 'Pierre de Taza', beforeImage: '/images/showroom/pierre-taza-galerie-gouttes-avant-apres.webp', afterImage: '/images/showroom/pierre-taza-galerie-gouttes-avant-apres.webp', title: 'Galerie en pierre de Taza', description: 'Les gouttes restent en surface sur la partie traitée, à droite.', titleKey: '', descriptionKey: '', isSingleImage: true, hideLabels: true },
+  { id: 'L93', category: 'Pierre de Taza', beforeImage: '/images/showroom/pierre-taza-grise-patio-arcades.webp', afterImage: '/images/showroom/pierre-taza-grise-patio-arcades.webp', title: 'Dalles de pierre de Taza grise, patio à arcades', description: 'La pierre de Taza se rencontre en gris et en beige. Les deux reçoivent le même traitement.', titleKey: '', descriptionKey: '', isSingleImage: true, hideLabels: true },
+  { id: 'L103', category: 'Pierre de Taza', beforeImage: '/images/showroom/pierre-taza-mur-salle-de-bain-coulures.webp', afterImage: '/images/showroom/pierre-taza-mur-salle-de-bain-coulures.webp', title: 'Mur de salle de bain en pierre de Taza', description: 'Retrait des coulures, puis protection hydrofuge. La pierre garde son aspect mat.', titleKey: '', descriptionKey: '', isSingleImage: true, hideLabels: true },
+  { id: 'L72', category: 'Zellige', beforeImage: '/images/showroom/zellige-fontaine-verte-jardin-riad.webp', afterImage: '/images/showroom/zellige-fontaine-verte-jardin-riad.webp', title: 'Fontaine en zellige vert, jardin de riad', description: 'Détartrage du zellige et de ses joints, puis protection.', titleKey: '', descriptionKey: '', isSingleImage: true, hideLabels: true },
+  { id: 'L63', category: 'Zellige', beforeImage: '/images/showroom/zellige-sol-mosaique-geometrique.webp', afterImage: '/images/showroom/zellige-sol-mosaique-geometrique.webp', title: 'Sol en mosaïque de zellige géométrique', description: 'Chaque tesselle est nettoyée sans attaquer l’émail ni creuser le joint.', titleKey: '', descriptionKey: '', isSingleImage: true, hideLabels: true },
+  { id: 'L52', category: 'Marbre', beforeImage: '/images/showroom/marbre-blanc-fontaine-mur-zellige-noir.webp', afterImage: '/images/showroom/marbre-blanc-fontaine-mur-zellige-noir.webp', title: 'Fontaine en marbre blanc et mur en zellige noir', description: 'Le zellige s’entartre comme le marbre : le tartre est retiré mécaniquement, par abrasion maîtrisée, sans acide.', titleKey: '', descriptionKey: '', isSingleImage: true, hideLabels: true },
+  { id: 'L105', category: 'Marbre', beforeImage: '/images/showroom/marbre-noir-or-plan-vasque.webp', afterImage: '/images/showroom/marbre-noir-or-plan-vasque.webp', title: 'Plan vasque en marbre noir et or', description: 'Les veines dorées ressortent, les auréoles calcaires ont disparu, et la brillance est restaurée : l’ampoule se reflète dans la pierre.', titleKey: '', descriptionKey: '', isSingleImage: true, hideLabels: true },
+  { id: 'L102', category: 'Marbre', beforeImage: '/images/showroom/marbre-noir-calcaire-antigliss.webp', afterImage: '/images/showroom/marbre-noir-calcaire-antigliss.webp', title: 'Marbre noir, retrait du calcaire et antiglissant', description: 'Le calcaire ternissait la pierre. Retiré, le marbre est sublimé, puis traité antiglissant sans perdre son poli.', titleKey: '', descriptionKey: '', isSingleImage: true, hideLabels: true },
+  { id: 'L89', category: 'Marbre', beforeImage: '/images/showroom/marbre-antiderapant-pieds-nus.webp', afterImage: '/images/showroom/marbre-antiderapant-pieds-nus.webp', title: 'Marbre mouillé, traitement antiglissant', description: 'Le traitement se greffe sur la silice de la surface au lieu de la mordre à l’acide.', titleKey: '', descriptionKey: '', isSingleImage: true, hideLabels: true },
+  { id: 'L117', category: 'Dess', beforeImage: '/images/showroom/dess-rooftop-riad-medina-terrasse.webp', afterImage: '/images/showroom/dess-rooftop-riad-medina-terrasse.webp', title: 'Rooftop de riad en médina, sol en dess', description: 'Retrait du calcaire et sublimation de la couleur. Le dess est un sol traditionnel marocain, longuement taloché.', titleKey: '', descriptionKey: '', isSingleImage: true, hideLabels: true },
+  { id: 'L129', category: 'Dess', beforeImage: '/images/showroom/dess-terrasse-couleur-sublimee.webp', afterImage: '/images/showroom/dess-terrasse-couleur-sublimee.webp', title: 'Terrasse en dess, médina de Marrakech', description: 'La couleur rouge profonde est celle du matériau, révélée et non ajoutée.', titleKey: '', descriptionKey: '', isSingleImage: true, hideLabels: true },
+  { id: 'L120', category: 'Dess', beforeImage: '/images/showroom/dess-galerie-frise-protection-mineralisation.webp', afterImage: '/images/showroom/dess-galerie-frise-protection-mineralisation.webp', title: 'Galerie en dess bordée d’une frise', description: 'Protection, sublimation et minéralisation. Le dess accepte les trois selon l’état du support.', titleKey: '', descriptionKey: '', isSingleImage: true, hideLabels: true },
+  { id: 'L115', category: 'Céramique', beforeImage: '/images/showroom/ceramique-mur-douche-hydrofuge-sublimant.webp', afterImage: '/images/showroom/ceramique-mur-douche-hydrofuge-sublimant.webp', title: 'Mur de douche en carreaux de céramique', description: 'Traitement hydrofuge sublimant : le calcaire ne s’accroche plus, la couleur gagne en profondeur.', titleKey: '', descriptionKey: '', isSingleImage: true, hideLabels: true },
+  { id: 'L127', category: 'Métal', beforeImage: '/images/showroom/cuivre-laiton-plateau-anti-oxydation.webp', afterImage: '/images/showroom/cuivre-laiton-plateau-anti-oxydation.webp', title: 'Plateau en cuivre et laiton', description: 'Traitement anti-oxydation et hydrophobe : plus de traces de doigts, sans vernis ni film.', titleKey: '', descriptionKey: '', isSingleImage: true, hideLabels: true },
 ];
 
 const SITE = 'https://nanoprotects.com';
@@ -192,7 +222,7 @@ export default function Showroom() {
       '@context': 'https://schema.org',
       '@type': 'VideoObject',
       name: tx(img.titleKey, img.title),
-      description: tx(img.descriptionKey, img.title),
+      description: tx(img.descriptionKey, img.description || img.title),
       thumbnailUrl: [SITE + img.videoPoster],
       contentUrl: SITE + img.videoMp4,
       uploadDate: VIDEO_PUBLISHED,
@@ -239,7 +269,7 @@ export default function Showroom() {
         contentUrl: SITE + img.beforeImage,
         url: SITE + img.beforeImage,
         name: tx(img.titleKey, img.title),
-        description: tx(img.descriptionKey, img.title),
+        description: tx(img.descriptionKey, img.description || img.title),
       })),
   };
 
@@ -324,7 +354,7 @@ export default function Showroom() {
               )}
               <div className="p-4 bg-white">
                 <h3 className="font-semibold text-gray-800">{t.showroom[image.titleKey as keyof typeof t.showroom] || image.title}</h3>
-                <p className="text-sm text-gray-600">{t.showroom[image.descriptionKey as keyof typeof t.showroom] || image.descriptionKey}</p>
+                <p className="text-sm text-gray-600">{t.showroom[image.descriptionKey as keyof typeof t.showroom] || image.description || image.title}</p>
               </div>
             </button>
           ))}
@@ -401,7 +431,7 @@ export default function Showroom() {
               </div>
               <div className="mt-4 flex-shrink-0 max-h-[20vh] overflow-y-auto rounded-lg p-4 bg-white/10 text-white">
                 <h2 className="text-xl font-bold mb-2">{t.showroom[selectedImage.titleKey as keyof typeof t.showroom] || selectedImage.title}</h2>
-                <p className="text-gray-200 text-sm">{t.showroom[selectedImage.descriptionKey as keyof typeof t.showroom] || selectedImage.descriptionKey}</p>
+                <p className="text-gray-200 text-sm">{t.showroom[selectedImage.descriptionKey as keyof typeof t.showroom] || selectedImage.description || selectedImage.title}</p>
               </div>
             </motion.div>
           </motion.div>
