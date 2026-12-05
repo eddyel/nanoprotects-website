@@ -150,9 +150,24 @@ const requiredMarkers = {
   // allegees, et que le JSON-LD continue de declarer les images pleine taille.
   // Si la fonction vignette() regresse, la grille rechargerait 3,9 Mo sans que
   // rien ne se voie a l'ecran : ce marqueur-la est justement fait pour ca.
-  // Les marqueurs de la page d'accueil seront ajoutes ici le jour ou la
-  // nouvelle page d'accueil sera elle-meme mise en ligne. Les y mettre avant
-  // bloquerait le deploiement, le garde-fou cherchant un contenu absent.
+  // Accueil : la page etait reduite au bandeau (146 mots, zero H2) jusqu'au
+  // 5 decembre 2026. Ces marqueurs garantissent que le corps de page, la bande
+  // des matieres et le nouveau bandeau ne disparaissent pas d'un rendu a
+  // l'autre sans que personne ne le voie.
+  "/": [
+    "NanoProtects, nettoyage et protection des surfaces traditionnelles marocaines",
+    "On ne prot\u00e8ge bien que ce qui a \u00e9t\u00e9 remis en \u00e9tat",
+    "Un chantier, en chiffres",
+    '"@type":"FAQPage"',
+    "np-hero",
+    "Ce que nous traitons",
+    "/images/showroom/thumb/granito-sol-hall-avant-apres.webp",
+    "/images/showroom/thumb/mineralisation-mur-riad-hauteur.webp",
+    "/images/showroom/thumb/zellige-bassin-vert-detartrage.webp",
+    "/renovation-marbre-marrakech",
+    "/renovation-carreaux-ciment-beldi-marrakech",
+    "/temps-cycles-entretien-sols-hotellerie",
+  ],
   // Le hub : trois besoins n'avaient aucune illustration jusqu'au
   // 4 decembre 2026. Ces marqueurs evitent qu'elles disparaissent en silence.
   "/materiaux-expertises": [

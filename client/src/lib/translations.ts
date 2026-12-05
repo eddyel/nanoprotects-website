@@ -330,7 +330,7 @@ export const translations: Record<Language, Translations> = {
     },
     hero: {
       title: 'Remis à Neuf. Protégés <span style="font-weight: 600; color: #fef3c7;">Durablement.</span>',
-      subtitle: '<span style="font-weight: 600; color: #fef3c7;">Bejmat</span>, <span style="font-weight: 600; color: #fef3c7;">Marbre</span>, <span style="font-weight: 600; color: #fef3c7;">Zellige</span>, Textile... — Nettoyage & Nano-Protection. Diagnostic gratuit · <span style="font-weight: 600; color: #fef3c7;">Garantie 3-5 ans</span> · Clients ravis.',
+      subtitle: 'Nettoyage et protection des surfaces traditionnelles. Hôtels, riads et résidences à Marrakech. Diagnostic gratuit · <span style="font-weight: 600; color: #fef3c7;">Garantie 3-5 ans</span>.',
       cta: 'Contactez Nous',
       realizationsButton: 'Nos Réalisations',
     },
@@ -639,7 +639,7 @@ export const translations: Record<Language, Translations> = {
     },
     hero: {
       title: 'مُجدَّد. محمي <span style="font-weight: 600; color: #fef3c7;">بشكل دائم.</span>',
-      subtitle: '<span style="font-weight: 600; color: #fef3c7;">بيجمات</span>، <span style="font-weight: 600; color: #fef3c7;">رخام</span>، <span style="font-weight: 600; color: #fef3c7;">زليج</span>، نسيج... — تنظيف وحماية نانو. تشخيص مجاني · <span style="font-weight: 600; color: #fef3c7;">ضمان 3-5 سنوات</span> · عملاء راضون.',
+      subtitle: 'تنظيف وحماية الأسطح التقليدية. فنادق ورياضات وإقامات بمراكش. تشخيص مجاني · <span style="font-weight: 600; color: #fef3c7;">ضمان من 3 إلى 5 سنوات</span>.',
       cta: 'اتصل بنا',
       realizationsButton: 'إنجازاتنا',
     },
@@ -948,7 +948,7 @@ export const translations: Record<Language, Translations> = {
     },
     hero: {
       title: 'Renovado. Protegido <span style="font-weight: 600; color: #fef3c7;">Durablemente.</span>',
-      subtitle: '<span style="font-weight: 600; color: #fef3c7;">Bejmat</span>, <span style="font-weight: 600; color: #fef3c7;">Mármol</span>, <span style="font-weight: 600; color: #fef3c7;">Zellige</span>, Textil... — Limpieza & Nano-Protección. Diagnóstico gratuito · <span style="font-weight: 600; color: #fef3c7;">Garantía 3-5 años</span> · Clientes satisfechos.',
+      subtitle: 'Limpieza y protección de superficies tradicionales. Hoteles, riads y residencias en Marrakech. Diagnóstico gratuito · <span style="font-weight: 600; color: #fef3c7;">Garantía 3-5 años</span>.',
       cta: 'Contáctanos',
       realizationsButton: 'Nuestras Realizaciones',
     },
@@ -1257,7 +1257,7 @@ export const translations: Record<Language, Translations> = {
     },
     hero: {
       title: 'Restored. Protected <span style="font-weight: 600; color: #fef3c7;">for Good.</span>',
-      subtitle: '<span style="font-weight: 600; color: #fef3c7;">Bejmat</span>, <span style="font-weight: 600; color: #fef3c7;">Marble</span>, <span style="font-weight: 600; color: #fef3c7;">Zellige</span>, Textile... — Cleaning & Nano-Protection. Free diagnosis · <span style="font-weight: 600; color: #fef3c7;">3-5 Year Guarantee</span> · Happy Clients.',
+      subtitle: 'Cleaning and protection of traditional surfaces. Hotels, riads and residences in Marrakech. Free assessment · <span style="font-weight: 600; color: #fef3c7;">3 to 5 year guarantee</span>.',
       cta: 'Contact Us',
       realizationsButton: 'Our Realizations',
     },

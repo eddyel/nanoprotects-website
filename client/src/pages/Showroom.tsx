@@ -81,6 +81,9 @@ const galleryImages: GalleryImage[] = [
   { id: 'L30', category: 'Granito', beforeImage: '/images/showroom/granito-sol-hall-avant-apres.webp', afterImage: '/images/showroom/granito-sol-hall-avant-apres.webp', title: 'Sol en granito, remise en éclat', description: 'Le gris n’était pas la couleur du sol, mais une couche d’usure et de résidus d’entretien accumulés. Retirée par abrasion mécanique maîtrisée, sans acide, la surface retrouve son beige chaud et sa réflexion.', titleKey: '', descriptionKey: '', isSingleImage: true, hideLabels: true },
   { id: 'L31', category: 'Granito', beforeImage: '/images/showroom/granito-escalier-avant-apres.webp', afterImage: '/images/showroom/granito-escalier-avant-apres.webp', title: 'Escalier en granito', description: 'Les marches concentrent le passage et l’encrassement. Même préparation que pour le sol, conduite marche par marche, avec une finition volontairement moins poussée : on cherche l’uniformité, pas le miroir.', titleKey: '', descriptionKey: '', isSingleImage: true, hideLabels: true },
   { id: 'L29', category: 'Granito', beforeImage: '/images/showroom/granito-sol-poli-reflet-finition.webp', afterImage: '/images/showroom/granito-sol-poli-reflet-finition.webp', title: 'Granito, finition et protection', description: 'Le granito est un béton chargé d’éclats de marbre : il se prépare comme le marbre. Une fois la surface reprise et le poli retrouvé, la protection est appliquée sur un support propre et ouvert.', titleKey: '', descriptionKey: '', isSingleImage: true, hideLabels: true },
+  { id: 'L50', category: 'Marbre', beforeImage: '/images/showroom/marbre-fontaine-blanche-coulures-rouille.webp', afterImage: '/images/showroom/marbre-fontaine-blanche-coulures-rouille.webp', title: 'Fontaine en marbre blanc, retrait des coulures', description: 'Les coulures ferrugineuses ne partent pas au nettoyage : elles sont retirées par abrasion mécanique maîtrisée, sans acide, puis la pierre est protégée.', titleKey: '', descriptionKey: '', isSingleImage: true, hideLabels: true },
+  { id: 'L71', category: 'Zellige', beforeImage: '/images/showroom/zellige-bassin-vert-detartrage.webp', afterImage: '/images/showroom/zellige-bassin-vert-detartrage.webp', title: 'Bassin en zellige vert, détartrage', description: 'Le tartre éteignait la couleur. Retiré mécaniquement, sans acide, le vert retrouve sa profondeur, sur le bassin comme sur les joints.', titleKey: '', descriptionKey: '', isSingleImage: true, hideLabels: true },
+  { id: 'L84', category: 'Minéralisation', beforeImage: '/images/showroom/mineralisation-mur-riad-hauteur.webp', afterImage: '/images/showroom/mineralisation-mur-riad-hauteur.webp', title: 'Mur de riad en briques, minéralisation en hauteur', description: 'Le traitement se fait depuis l’échelle, mur par mur, dans un établissement qui continue de recevoir.', titleKey: '', descriptionKey: '', isSingleImage: true, hideLabels: true },
 ];
 
 const SITE = 'https://nanoprotects.com';
@@ -125,6 +128,17 @@ export default function Showroom() {
   const [selectedImage, setSelectedImage] = useState<GalleryImage | null>(null);
   const [isPlaying, setIsPlaying] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
+
+  // Filtre passe dans l'adresse : /showroom/?matiere=Granito
+  // Lu dans un effet, et non dans l'etat initial, pour que le rendu serveur et
+  // le premier rendu navigateur restent identiques. Sans cela, React signale
+  // une divergence d'hydratation et peut refaire tout l'arbre.
+  // Le nom doit correspondre exactement a une entree de internalCategories,
+  // sinon il est ignore et le showroom s'ouvre sur "Tous".
+  useEffect(() => {
+    const demande = new URLSearchParams(window.location.search).get('matiere');
+    if (demande && internalCategories.includes(demande)) setSelectedCategory(demande);
+  }, []);
 
   // SEO — title dynamique par langue
   useEffect(() => {

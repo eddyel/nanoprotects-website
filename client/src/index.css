@@ -459,3 +459,46 @@
   clip: auto;
   white-space: normal;
 }
+
+/* ---------------------------------------------------------------------------
+   Bandeau de la page d'accueil.
+   Deux images : une taillee pour le portrait, une pour le paysage. Sans cela,
+   le cadrage "cover" d'un ecran etroit ne montrait qu'une bande de sol, et la
+   ligne de partage entre la partie non traitee et la partie traitee sortait
+   du cadre : le recit disparaissait sur mobile.
+   Les mentions AVANT et APRES sont en HTML, posees a 5 % des bords, donc
+   jamais rognees quel que soit l'ecran.
+--------------------------------------------------------------------------- */
+.np-hero {
+  background-image: url(/images/hero-bejmat-avant-apres-mobile.webp);
+  background-size: cover;
+  background-position: center;
+  background-attachment: scroll;
+}
+@media (min-width: 768px) {
+  .np-hero { background-image: url(/images/hero-bejmat-avant-apres-desktop.webp); }
+}
+.np-hero h1,
+.np-hero p { text-shadow: 0 2px 14px rgba(30, 12, 0, 0.85), 0 1px 3px rgba(30, 12, 0, 0.9); }
+
+.np-marques { position: absolute; inset: 0; z-index: 5; pointer-events: none; }
+.np-m {
+  position: absolute;
+  top: 96px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  font-size: 0.78rem;
+  color: #fff;
+  background: rgba(40, 18, 2, 0.42);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  padding: 0.32rem 0.7rem;
+  border-radius: 3px;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+}
+.np-m-g { left: 5%; }
+.np-m-d { right: 5%; }
+@media (min-width: 768px) {
+  .np-m { top: 104px; font-size: 0.86rem; padding: 0.38rem 0.9rem; letter-spacing: 0.17em; }
+  .np-m-g { left: 6%; }
+  .np-m-d { right: 6%; }
+}
