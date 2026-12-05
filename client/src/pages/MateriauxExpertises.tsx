@@ -413,86 +413,142 @@ export default function MateriauxExpertises() {
   // zellige...) revient a ajouter un objet dans chacune des quatre langues.
   // Ce bloc est la porte d'entree semantique vers les pages materiau : sans
   // lui, une page nouvelle reste orpheline et n'est joignable que par le sitemap.
-  type MaterialPage = { href: string; title: string; text: string; cta: string };
+  type MaterialPage = { href: string; title: string; text: string; cta: string; img: string; alt: string };
   const materialPagesTexts: Record<string, MaterialPage[]> = {
     fr: [
       {
         href: '/nettoyage-bejmat-marrakech',
+        img: '/images/showroom/thumb/bejmat-couloir-chevrons-riad.webp',
+        alt: 'Couloir de riad en bejmat a Marrakech, avant et apres nettoyage et protection',
         title: 'Bejmat : notre page dédiée',
         text: 'Nettoyage, décapage, traitement du salpêtre et protection du bejmat : méthode, réalisations et questions fréquentes.',
         cta: 'Voir la page Nettoyage et protection du bejmat',
       },
       {
         href: '/renovation-pierre-de-taza-marrakech',
+        img: '/images/showroom/thumb/pierre-taza-galerie-gouttes-avant-apres.webp',
+        alt: 'Galerie en pierre de Taza a Marrakech, perlage de l eau apres protection',
         title: 'Pierre de Taza : notre page dédiée',
         text: 'Une pierre calcaire que l’acide détruit. Décapage, ponçage humide et protection à l’eau, sans décapant chimique, avec le test à l’eau en vidéo.',
         cta: 'Voir la page Rénovation de la pierre de Taza',
       },
       {
         href: '/renovation-carreaux-ciment-beldi-marrakech',
+        img: '/images/showroom/thumb/carreaux-beldi-motif-floral-terrasse.webp',
+        alt: 'Terrasse en carreaux de ciment beldi a motif floral, avant et apres',
         title: 'Carreaux de ciment beldi : notre page dédiée',
         text: 'Le motif vit dans l’épaisseur du carreau : une abrasion trop appuyée le traverse. Décapage dosé, ponçage humide et protection, invisible ou sublimée.',
         cta: 'Voir la page Rénovation des carreaux de ciment beldi',
+      },
+      {
+        href: '/renovation-marbre-marrakech',
+        img: '/images/showroom/thumb/marbre-noir-calcaire-antigliss.webp',
+        alt: 'Marbre noir a Marrakech, retrait du depot calcaire et traitement antiderapant',
+        title: 'Marbre : notre page dédiée',
+        text: 'Le marbre ne se salit pas, il se dépolit. Retrait du tartre, polissage, cristallisation, traitement antidérapant et protection, au sol comme sur le mobilier.',
+        cta: 'Voir la page Rénovation du marbre',
       },
     ],
     en: [
       {
         href: '/nettoyage-bejmat-marrakech',
+        img: '/images/showroom/thumb/bejmat-couloir-chevrons-riad.webp',
+        alt: 'Couloir de riad en bejmat a Marrakech, avant et apres nettoyage et protection',
         title: 'Bejmat: our dedicated page',
         text: 'Cleaning, stripping, saltpetre treatment and protection of bejmat: method, projects and frequently asked questions.',
         cta: 'See the Bejmat cleaning and protection page',
       },
       {
         href: '/renovation-pierre-de-taza-marrakech',
+        img: '/images/showroom/thumb/pierre-taza-galerie-gouttes-avant-apres.webp',
+        alt: 'Galerie en pierre de Taza a Marrakech, perlage de l eau apres protection',
         title: 'Taza stone: our dedicated page',
         text: 'A limestone that acid destroys. Stripping, wet honing and water-only protection, with a filmed water test. Page in French.',
         cta: 'See the Taza stone renovation page',
       },
       {
         href: '/renovation-carreaux-ciment-beldi-marrakech',
+        img: '/images/showroom/thumb/carreaux-beldi-motif-floral-terrasse.webp',
+        alt: 'Terrasse en carreaux de ciment beldi a motif floral, avant et apres',
         title: 'Beldi cement tiles: our dedicated page',
         text: 'The pattern lives inside the tile, not printed on it: over-grinding goes straight through it. Measured stripping, wet honing and protection. Page in French.',
         cta: 'See the beldi cement tiles page',
+      },
+      {
+        href: '/renovation-marbre-marrakech',
+        img: '/images/showroom/thumb/marbre-noir-calcaire-antigliss.webp',
+        alt: 'Marbre noir a Marrakech, retrait du depot calcaire et traitement antiderapant',
+        title: 'Marble: our dedicated page',
+        text: 'Marble does not get dirty, it loses its polish. Limescale removal, honing, crystallisation, anti-slip treatment and protection. Page in French.',
+        cta: 'See the marble renovation page',
       },
     ],
     ar: [
       {
         href: '/nettoyage-bejmat-marrakech',
+        img: '/images/showroom/thumb/bejmat-couloir-chevrons-riad.webp',
+        alt: 'Couloir de riad en bejmat a Marrakech, avant et apres nettoyage et protection',
         title: 'البيجمات: صفحتنا المخصصة',
         text: 'تنظيف البيجمات وإزالة طبقاته القديمة ومعالجة الأملاح وحمايته: المنهجية والإنجازات والأسئلة الشائعة.',
         cta: 'عرض صفحة تنظيف وحماية البيجمات',
       },
       {
         href: '/renovation-pierre-de-taza-marrakech',
+        img: '/images/showroom/thumb/pierre-taza-galerie-gouttes-avant-apres.webp',
+        alt: 'Galerie en pierre de Taza a Marrakech, perlage de l eau apres protection',
         title: 'حجر تازة: صفحتنا المخصصة',
         text: 'حجر جيري يتلفه الحمض. التجريد والصنفرة الرطبة والحماية بالماء وحده، مع اختبار الماء بالفيديو. الصفحة بالفرنسية.',
         cta: 'عرض صفحة تجديد حجر تازة',
       },
       {
         href: '/renovation-carreaux-ciment-beldi-marrakech',
+        img: '/images/showroom/thumb/carreaux-beldi-motif-floral-terrasse.webp',
+        alt: 'Terrasse en carreaux de ciment beldi a motif floral, avant et apres',
         title: 'بلاط الإسمنت البلدي: صفحتنا المخصصة',
         text: 'النقش داخل سماكة البلاطة وليس مطبوعاً عليها: الصنفرة المفرطة تخترقه. تجريد محسوب وصنفرة رطبة وحماية. الصفحة بالفرنسية.',
         cta: 'عرض صفحة بلاط الإسمنت البلدي',
+      },
+      {
+        href: '/renovation-marbre-marrakech',
+        img: '/images/showroom/thumb/marbre-noir-calcaire-antigliss.webp',
+        alt: 'Marbre noir a Marrakech, retrait du depot calcaire et traitement antiderapant',
+        title: 'الرخام: صفحتنا المخصصة',
+        text: 'الرخام لا يتسخ بل يفقد لمعانه. إزالة الكلس والجلي والتبلور والمعالجة المضادة للانزلاق والحماية، في الأرضيات والأثاث. الصفحة بالفرنسية.',
+        cta: 'عرض صفحة تجديد الرخام',
       },
     ],
     es: [
       {
         href: '/nettoyage-bejmat-marrakech',
+        img: '/images/showroom/thumb/bejmat-couloir-chevrons-riad.webp',
+        alt: 'Couloir de riad en bejmat a Marrakech, avant et apres nettoyage et protection',
         title: 'Bejmat: nuestra página dedicada',
         text: 'Limpieza, decapado, tratamiento del salitre y protección del bejmat: método, realizaciones y preguntas frecuentes.',
         cta: 'Ver la página de limpieza y protección del bejmat',
       },
       {
         href: '/renovation-pierre-de-taza-marrakech',
+        img: '/images/showroom/thumb/pierre-taza-galerie-gouttes-avant-apres.webp',
+        alt: 'Galerie en pierre de Taza a Marrakech, perlage de l eau apres protection',
         title: 'Piedra de Taza: nuestra página dedicada',
         text: 'Una piedra caliza que el ácido destruye. Decapado, pulido en húmedo y protección solo con agua, con prueba de agua en vídeo. Página en francés.',
         cta: 'Ver la página de renovación de la piedra de Taza',
       },
       {
         href: '/renovation-carreaux-ciment-beldi-marrakech',
+        img: '/images/showroom/thumb/carreaux-beldi-motif-floral-terrasse.webp',
+        alt: 'Terrasse en carreaux de ciment beldi a motif floral, avant et apres',
         title: 'Baldosas de cemento beldi: nuestra página dedicada',
         text: 'El motivo vive en el espesor de la baldosa, no impreso encima: un pulido excesivo lo atraviesa. Decapado medido, pulido en húmedo y protección. Página en francés.',
         cta: 'Ver la página de baldosas de cemento beldi',
+      },
+      {
+        href: '/renovation-marbre-marrakech',
+        img: '/images/showroom/thumb/marbre-noir-calcaire-antigliss.webp',
+        alt: 'Marbre noir a Marrakech, retrait du depot calcaire et traitement antiderapant',
+        title: 'Mármol: nuestra página dedicada',
+        text: 'El mármol no se ensucia, se despule. Retirada de la cal, pulido, cristalización, tratamiento antideslizante y protección. Página en francés.',
+        cta: 'Ver la página de renovación del mármol',
       },
     ],
   };
@@ -526,6 +582,82 @@ export default function MateriauxExpertises() {
           </h1>
         </div>
       </section>
+
+      {/* Carrefour materiau, en tete de page.
+          C'est la premiere chose que voit un visiteur arrivant du bouton
+          "Nettoyage & Protection" de la page d'accueil. Le bloc est toujours
+          rendu, donc present dans le HTML pre-rendu : c'est ce qui donne a
+          chaque page materiau ses liens entrants depuis la page parente.
+          Deplace du bas vers le haut le 5 dec. 2026, et illustre. */}
+      <section className="pb-12 px-4 md:px-8" style={{ backgroundColor: 'rgba(245,245,245,0.18)', position: 'relative', zIndex: 1 }}>
+        <div className="max-w-7xl mx-auto">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            {materialPages.map((m) => (
+              <article
+                key={m.href}
+                className="rounded-lg overflow-hidden flex flex-col"
+                style={{ backgroundColor: 'rgba(255,255,255,0.94)', border: '1px solid rgba(167,92,22,0.25)' }}
+              >
+                <img
+                  src={m.img}
+                  alt={m.alt}
+                  className="w-full aspect-[3/2] object-cover"
+                  width={700}
+                  height={467}
+                  loading="lazy"
+                  decoding="async"
+                />
+                <div className="p-6 flex flex-col flex-1">
+                  <h2 className="text-xl font-bold mb-2" style={{ color: '#A33215' }}>{m.title}</h2>
+                  <p className="text-gray-700 mb-4 flex-1">{m.text}</p>
+                  <Link href={m.href} className="font-semibold underline underline-offset-4" style={{ color: '#A33215' }}>
+                    {m.cta}
+                  </Link>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Ouverture sur les matieres sans page dediee et sur les traitements.
+          Francais uniquement, comme les autres blocs de cette page.
+          Le granito et le metal n'etaient couverts nulle part sur le site
+          avant cette date : ce bloc comble ce manque. */}
+      {language === 'fr' && (
+        <section className="pb-14 px-4 md:px-8" style={{ backgroundColor: 'rgba(245,245,245,0.18)', position: 'relative', zIndex: 1 }}>
+          <div
+            className="max-w-7xl mx-auto rounded-lg p-6"
+            style={{ backgroundColor: 'rgba(255,255,255,0.92)', border: '1px solid rgba(167,92,22,0.25)' }}
+          >
+            <h2 className="text-xl font-bold mb-3" style={{ color: '#A33215' }}>
+              Les autres matières, et les traitements
+            </h2>
+            <p className="text-gray-700 mb-4">
+              Quatre matériaux ont leur page dédiée parce qu’ils soulèvent chacun une difficulté particulière. Nous en
+              traitons beaucoup d’autres, et certains traitements s’appliquent à plusieurs supports à la fois.
+            </p>
+            <ul className="flex flex-wrap gap-2 list-none p-0 m-0 mb-4">
+              {['Zellige', 'Dess', 'Granito', 'Céramique', 'Cuivre et laiton', 'Bois', 'Textiles', 'Verre', 'Traitement antidérapant', 'Minéralisation'].map((n) => (
+                <li
+                  key={n}
+                  className="rounded-full px-3 py-1 text-sm font-medium"
+                  style={{ backgroundColor: 'rgba(167,92,22,0.10)', color: '#7a3f0f' }}
+                >
+                  {n}
+                </li>
+              ))}
+            </ul>
+            <p className="text-gray-700">
+              Le détail matière par matière se trouve juste en dessous, et chacune est illustrée en photo dans{' '}
+              <Link href="/showroom" className="font-semibold underline underline-offset-4" style={{ color: '#A33215' }}>
+                nos réalisations
+              </Link>
+              .
+            </p>
+          </div>
+        </section>
+      )}
 
       {/* Content Section */}
       <section className="py-16 px-4 md:px-8" style={{ backgroundColor: 'rgba(245,245,245,0.18)', position: 'relative', zIndex: 1 }}>
@@ -829,27 +961,6 @@ export default function MateriauxExpertises() {
           </div>
         </section>
       )}
-
-      {/* Pages dediees par materiau. Toujours rendues, donc presentes dans le
-          HTML pre-rendu : c'est ce qui donne a chaque page materiau ses liens
-          entrants depuis la page parente. */}
-      <section className="pb-16 px-4 md:px-8" style={{ position: 'relative', zIndex: 1 }}>
-        <div className="max-w-7xl mx-auto grid md:grid-cols-2 gap-5">
-          {materialPages.map((m) => (
-            <div
-              key={m.href}
-              className="rounded-lg p-6"
-              style={{ backgroundColor: 'rgba(255,255,255,0.92)', border: '1px solid rgba(167,92,22,0.25)' }}
-            >
-              <h2 className="text-xl font-bold mb-2" style={{ color: '#A33215' }}>{m.title}</h2>
-              <p className="text-gray-700 mb-3">{m.text}</p>
-              <Link href={m.href} className="font-semibold underline underline-offset-4" style={{ color: '#A33215' }}>
-                {m.cta}
-              </Link>
-            </div>
-          ))}
-        </div>
-      </section>
 
       {/* Renvoi vers la page reglementaire. Francais uniquement : la page n'existe qu'en francais. */}
       {language === 'fr' && (

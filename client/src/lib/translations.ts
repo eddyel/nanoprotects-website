@@ -554,7 +554,7 @@ export const translations: Record<Language, Translations> = {
       section3Text: 'Authenticité, Excellence, Engagement, Proximité — quatre valeurs qui guident chacune de nos interventions pour préserver durablement votre patrimoine.',
     },
     materials: {
-      title: 'Nettoyage & Protection – Bejmat, Zellige, Pierre Taza, Marbre',
+      title: 'Nettoyage et protection des matériaux traditionnels à Marrakech',
       subtitle: 'Spécialistes du nettoyage et traitement nanotechnologique du bejmat, zellige, carreaux de ciment beldi, pierre taza et marbre pour hôtels et riads à Marrakech. Solutions adaptées à chaque surface, durables et invisibles.',
       issuesLabel: 'Enjeux',
       actionsLabel: 'Nos actions',
@@ -863,7 +863,7 @@ export const translations: Record<Language, Translations> = {
       section3Text: 'الأصالة، التميز، الالتزام، القرب — أربع قيم توجه كل تدخل من تدخلاتنا للحفاظ على تراثكم بشكل دائم.',
     },
     materials: {
-      title: 'تنظيف وحماية البيجمات والزليج وحجر تازة والرخام',
+      title: 'تنظيف وحماية المواد التقليدية بمراكش',
       subtitle: 'متخصصون في التنظيف والمعالجة النانوية للبيجمات والزليج وبلاط الإسمنت البلدي وحجر تازة والرخام لفنادق ورياض مراكش. حلول متكيفة مع كل سطح، دائمة وغير مرئية.',
       issuesLabel: 'التحديات',
       actionsLabel: 'إجراءاتنا',
@@ -1172,7 +1172,7 @@ export const translations: Record<Language, Translations> = {
       section3Text: 'Autenticidad, Excelencia, Compromiso, Proximidad — cuatro valores que guían cada una de nuestras intervenciones para preservar de manera sostenible su patrimonio.',
     },
     materials: {
-      title: 'Limpieza & Protección – Bejmat, Zellige, Piedra Taza, Mármol',
+      title: 'Limpieza y protección de materiales tradicionales en Marrakech',
       subtitle: 'Especialistas en limpieza y tratamiento nanotecnológico de bejmat, zellige, baldosas de cemento beldi, piedra taza y mármol para hoteles y riads en Marrakech. Soluciones duraderas e invisibles adaptadas a cada superficie.',
       issuesLabel: 'Desafíos',
       actionsLabel: 'Nuestras acciones',
@@ -1481,7 +1481,7 @@ export const translations: Record<Language, Translations> = {
       section3Text: 'Authenticity, Excellence, Commitment, Proximity — four values that guide each of our interventions to sustainably preserve your heritage.',
     },
     materials: {
-      title: 'Cleaning & Protection – Bejmat, Zellige, Taza Stone, Marble',
+      title: 'Cleaning and protection of traditional materials in Marrakech',
       subtitle: 'Specialists in nanotechnology cleaning and treatment of bejmat, zellige, beldi cement tiles, taza stone and marble for hotels and riads in Marrakech. Durable and invisible solutions adapted to each surface.',
       issuesLabel: 'Challenges',
       actionsLabel: 'Our Actions',

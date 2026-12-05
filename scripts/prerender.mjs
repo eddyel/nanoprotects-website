@@ -156,6 +156,14 @@ const requiredMarkers = {
   // Le hub : trois besoins n'avaient aucune illustration jusqu'au
   // 4 decembre 2026. Ces marqueurs evitent qu'elles disparaissent en silence.
   "/materiaux-expertises": [
+    "Nettoyage et protection des mat\u00e9riaux traditionnels \u00e0 Marrakech",
+    "/images/showroom/thumb/bejmat-couloir-chevrons-riad.webp",
+    "/images/showroom/thumb/carreaux-beldi-motif-floral-terrasse.webp",
+    "/images/showroom/thumb/pierre-taza-galerie-gouttes-avant-apres.webp",
+    "/images/showroom/thumb/marbre-noir-calcaire-antigliss.webp",
+    "/renovation-marbre-marrakech",
+    "Les autres mati\u00e8res, et les traitements",
+    "Granito",
     "/images/showroom/marbre-antiderapant-pieds-nus.webp",
     "/images/showroom/ceramique-mur-douche-hydrofuge-sublimant.webp",
     "/images/showroom/dess-galerie-frise-protection-mineralisation.webp",
