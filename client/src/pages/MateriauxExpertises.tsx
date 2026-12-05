@@ -586,9 +586,14 @@ export default function MateriauxExpertises() {
               pour les moteurs : la page affichait 800 mots au lieu de cinq fois
               plus. Les six sont maintenant rendues, et les onglets servent
               d'ancres de defilement tout en pilotant l'image de fond. */}
+          {/* grid-cols-1 sur les blocs ci-dessous : sans colonne declaree, la
+              grille prend sur mobile la largeur minimale de son contenu, et la
+              rangee flex interieure la poussait a 463 px dans un ecran de 390.
+              grid-cols-1 vaut minmax(0,1fr) et contraint la colonne. Mesure du
+              5 dec. 2026 : debordement horizontal de 89 px, ramene a 0. */}
           <div className="space-y-14">
             {categories.map((category) => (
-              <div key={category.id} id={`cat-${category.id}`} className="grid md:grid-cols-2 gap-8 scroll-mt-28">
+              <div key={category.id} id={`cat-${category.id}`} className="grid grid-cols-1 md:grid-cols-2 gap-8 scroll-mt-28">
                 <div>
                   <h2 className="text-2xl font-bold text-gray-900 mb-4">
                     {getTranslationValue(`materials.${category.titleKey}`)}

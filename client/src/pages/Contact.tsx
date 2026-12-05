@@ -299,7 +299,7 @@ export default function Contact() {
                     </div>
                   )}
                 </div>
-                <input id="phone" type="tel" name="phone" value={formData.phone} onChange={handlePhoneChange} className={`flex-1 px-4 py-3 border rounded-lg focus:ring-2 focus:ring-primary ${submitted && errors.phone ? 'border-red-500' : 'border-gray-300'}`} placeholder={`${expectedDigits} chiffres`} required />
+                <input id="phone" type="tel" name="phone" value={formData.phone} onChange={handlePhoneChange} className={`flex-1 min-w-0 px-4 py-3 border rounded-lg focus:ring-2 focus:ring-primary ${submitted && errors.phone ? 'border-red-500' : 'border-gray-300'}`} placeholder={`${expectedDigits} chiffres`} required />
               </div>
               <p className="text-xs text-gray-500 mt-1">{selectedCountry.code} - {expectedDigits} chiffres</p>
               {submitted && errors.phone && <p className="mt-1 text-sm text-red-500">{errors.phone}</p>}
