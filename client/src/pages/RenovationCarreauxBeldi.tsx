@@ -512,7 +512,17 @@ export default function RenovationCarreauxBeldi() {
             <h2 className="text-2xl md:text-3xl font-bold mb-6" style={{ color: brand }}>
               Pour aller plus loin
             </h2>
-            <ul className="grid md:grid-cols-4 gap-4 list-none p-0 m-0">
+            <ul className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 list-none p-0 m-0">
+              <li className="rounded-lg p-5" style={cardStyle}>
+                <h3 className="text-lg font-semibold text-gray-900 mb-2">Marbre</h3>
+                <p className="text-gray-700 leading-relaxed mb-3">
+                  Un calcaire qui ne se salit pas mais se dépolit, et dont la cristallisation précède toujours la
+                  protection.
+                </p>
+                <Link href="/renovation-marbre-marrakech" className="font-semibold underline underline-offset-4" style={{ color: brand }}>
+                  Voir la page marbre
+                </Link>
+              </li>
               <li className="rounded-lg p-5" style={cardStyle}>
                 <h3 className="text-lg font-semibold text-gray-900 mb-2">Bejmat</h3>
                 <p className="text-gray-700 leading-relaxed mb-3">

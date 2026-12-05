@@ -17,6 +17,7 @@ const routes = [
   "/temps-cycles-entretien-sols-hotellerie",
   "/renovation-pierre-de-taza-marrakech",
   "/renovation-carreaux-ciment-beldi-marrakech",
+  "/renovation-marbre-marrakech",
   "/showroom", "/nos-realisations", "/contact",
 ];
 
@@ -41,6 +42,10 @@ const pageSeo = {
   "/renovation-carreaux-ciment-beldi-marrakech": {
     title: "Rénovation carreaux de ciment beldi Marrakech | NanoProtects",
     description: "Décapage, ponçage humide et protection des carreaux de ciment beldi à Marrakech. Le motif est dans l’épaisseur : l’abrasion se dose. Hôtels et riads.",
+  },
+  "/renovation-marbre-marrakech": {
+    title: "Rénovation et cristallisation du marbre à Marrakech | NanoProtects",
+    description: "Retrait du tartre, polissage, cristallisation et protection du marbre à Marrakech. Sols, plans vasques, tables et fontaines. Hôtels, riads et résidences.",
   },
   "/renovation-pierre-de-taza-marrakech": {
     title: "Rénovation pierre de Taza à Marrakech | NanoProtects",
@@ -102,12 +107,23 @@ const minInboundLinks = {
   "/nettoyage-bejmat-marrakech": 3,
   "/renovation-pierre-de-taza-marrakech": 3,
   "/renovation-carreaux-ciment-beldi-marrakech": 3,
+  "/renovation-marbre-marrakech": 3,
   "/classement-hotelier-maroc-etat-des-sols": 3,
   "/temps-cycles-entretien-sols-hotellerie": 2,
   "/showroom": 1,
 };
 
 const requiredMarkers = {
+  "/renovation-marbre-marrakech": [
+    "Marbre : retrouver la profondeur, pas seulement la brillance",
+    "La cristallisation, et pourquoi elle vient avant la protection",
+    "Au sol, l\u2019adh\u00e9rence compte autant que l\u2019\u00e9clat",
+    "Mobilier, plans vasques et fontaines",
+    "le marbre cristallis\u00e9 et sur les carreaux de c\u00e9ramique",
+    "/images/showroom/marbre-antiderapant-pieds-nus.webp",
+    '"@type":"FAQPage"',
+    '"@type":"Service"',
+  ],
   "/nettoyage-bejmat-marrakech": [
     "Bejmat \u00e9maill\u00e9 ou zellige",
     "/images/showroom/bejmat-damier-cru-et-emaille-allee-jardin.webp",

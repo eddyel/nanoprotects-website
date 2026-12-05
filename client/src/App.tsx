@@ -20,6 +20,7 @@ const ClassementHotelier = lazy(() => import("./pages/ClassementHotelier"));
 const TempsCyclesEntretien = lazy(() => import("./pages/TempsCyclesEntretien"));
 const RenovationPierreTaza = lazy(() => import("./pages/RenovationPierreTaza"));
 const RenovationCarreauxBeldi = lazy(() => import("./pages/RenovationCarreauxBeldi"));
+const RenovationMarbre = lazy(() => import("./pages/RenovationMarbre"));
 const Contact = lazy(() => import("./pages/Contact"));
 const Confirmation = lazy(() => import("./pages/Confirmation"));
 const NotFound = lazy(() => import("./pages/NotFound"));
@@ -65,6 +66,10 @@ const pageSeoFr: Record<string, { title: string; description: string }> = {
   "/renovation-carreaux-ciment-beldi-marrakech": {
     title: "Rénovation carreaux de ciment beldi Marrakech | NanoProtects",
     description: "Décapage, ponçage humide et protection des carreaux de ciment beldi à Marrakech. Le motif est dans l’épaisseur : l’abrasion se dose. Hôtels et riads.",
+  },
+  "/renovation-marbre-marrakech": {
+    title: "Rénovation et cristallisation du marbre à Marrakech | NanoProtects",
+    description: "Retrait du tartre, polissage, cristallisation et protection du marbre à Marrakech. Sols, plans vasques, tables et fontaines. Hôtels, riads et résidences.",
   },
   "/renovation-pierre-de-taza-marrakech": {
     title: "Rénovation pierre de Taza à Marrakech | NanoProtects",
@@ -176,6 +181,7 @@ function Router() {
         <Route path="/temps-cycles-entretien-sols-hotellerie" component={TempsCyclesEntretien} />
         <Route path="/renovation-pierre-de-taza-marrakech" component={RenovationPierreTaza} />
         <Route path="/renovation-carreaux-ciment-beldi-marrakech" component={RenovationCarreauxBeldi} />
+        <Route path="/renovation-marbre-marrakech" component={RenovationMarbre} />
         <Route path="/contact" component={Contact} />
         <Route path="/confirmation" component={Confirmation} />
         <Route path="/merci" component={Confirmation} />

@@ -69,6 +69,7 @@ export default function Navigation() {
     { href: '/nettoyage-bejmat-marrakech', t: 'Bejmat' },
     { href: '/renovation-pierre-de-taza-marrakech', t: 'Pierre de Taza' },
     { href: '/renovation-carreaux-ciment-beldi-marrakech', t: 'Carreaux de ciment beldi' },
+    { href: '/renovation-marbre-marrakech', t: 'Marbre' },
   ];
   const hasDropdown = language === 'fr';
 

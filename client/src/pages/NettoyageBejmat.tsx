@@ -635,6 +635,17 @@ export default function NettoyageBejmat() {
                 </Link>
               </p>
               <p className="text-gray-700 mt-3">
+                Le marbre, lui, ne se salit pas : il se dépolit. Sa remise en état passe par le polissage puis la
+                cristallisation, et jamais par un produit acide.{' '}
+                <Link
+                  href="/renovation-marbre-marrakech"
+                  className="font-semibold underline underline-offset-4"
+                  style={{ color: brand }}
+                >
+                  Voir la page marbre
+                </Link>
+              </p>
+              <p className="text-gray-700 mt-3">
                 Pour chiffrer et planifier l&apos;entretien, voir{' '}
                 <Link
                   href="/temps-cycles-entretien-sols-hotellerie"

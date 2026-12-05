@@ -15,6 +15,7 @@ import ClassementHotelier   from "./pages/ClassementHotelier";
 import TempsCyclesEntretien from "./pages/TempsCyclesEntretien";
 import RenovationPierreTaza from "./pages/RenovationPierreTaza";
 import RenovationCarreauxBeldi from "./pages/RenovationCarreauxBeldi";
+import RenovationMarbre      from "./pages/RenovationMarbre";
 import Contact              from "./pages/Contact";
 
 const routeMap: Record<string, React.ComponentType> = {
@@ -30,6 +31,7 @@ const routeMap: Record<string, React.ComponentType> = {
   "/temps-cycles-entretien-sols-hotellerie": TempsCyclesEntretien,
   "/renovation-pierre-de-taza-marrakech": RenovationPierreTaza,
   "/renovation-carreaux-ciment-beldi-marrakech": RenovationCarreauxBeldi,
+  "/renovation-marbre-marrakech": RenovationMarbre,
   "/contact":               Contact,
 };
 
