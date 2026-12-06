@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Page introuvable | NanoProtects</title>
+<meta name="robots" content="noindex, follow" />
+<meta name="description" content="Cette adresse n'existe pas ou n'existe plus sur nanoprotects.com. Retrouvez nos pages matériau, nos réalisations et notre formulaire de contact." />
+<!--
+  Page d'erreur 404, volontairement autonome.
+
+  Elle n'utilise ni React, ni le CSS du site, ni aucune police distante : elle
+  doit s'afficher meme si le reste de l'application est casse, puisque c'est
+  precisement dans ce cas qu'on y arrive. Tout tient dans ce fichier, sauf le
+  logo.
+
+  Jusqu'au 6 decembre 2026, toute adresse inexistante renvoyait la page
+  d'accueil avec un code HTTP 200. Pour un moteur, cela signifie "cette page
+  existe", et il indexe donc autant de doublons de l'accueil qu'il essaie
+  d'adresses fausses. C'est ce qu'on appelle un soft 404.
+-->
+<style>
+  :root { --brique:#A33215; --cuivre:#A75C16; --fonce:#7a3f0f; --fond:#f8f3ec; }
+  * { box-sizing:border-box; }
+  body {
+    margin:0; background:var(--fond); color:#3b2a1a;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.6; -webkit-font-smoothing:antialiased;
+  }
+  /* Barre blanche, comme l'en-tete du site : le logo est bleu fonce, il
+     devient illisible sur un aplat brique. */
+  .barre { background:#fff; padding:.9rem 1.25rem; border-bottom:3px solid var(--brique); }
+  .barre img { height:38px; width:auto; display:block; }
+  main { max-width:46rem; margin:0 auto; padding:3rem 1.25rem 4rem; }
+  .code { font-size:.8rem; font-weight:700; letter-spacing:.18em; text-transform:uppercase; color:var(--cuivre); margin:0 0 .6rem; }
+  h1 { font-size:1.9rem; line-height:1.2; color:var(--fonce); margin:0 0 1rem; }
+  p { margin:0 0 1rem; }
+  .sous { color:#5e4a35; }
+  h2 { font-size:1rem; letter-spacing:.06em; text-transform:uppercase; color:var(--cuivre); margin:2.5rem 0 1rem; }
+  ul { list-style:none; padding:0; margin:0; display:grid; gap:.6rem; }
+  @media (min-width:640px){ ul { grid-template-columns:1fr 1fr; } }
+  a.carte {
+    display:block; text-decoration:none; background:#fff; border:1px solid rgba(167,92,22,.25);
+    border-radius:8px; padding:.85rem 1rem; color:var(--fonce); font-weight:600;
+  }
+  a.carte span { display:block; font-weight:400; font-size:.88rem; color:#6b5540; margin-top:.15rem; }
+  a.carte:hover { border-color:var(--cuivre); }
+  .actions { margin-top:2.5rem; display:flex; flex-wrap:wrap; gap:.75rem; }
+  .btn { display:inline-block; text-decoration:none; border-radius:6px; padding:.75rem 1.4rem; font-weight:600; }
+  .btn-plein { background:var(--brique); color:#fff; }
+  .btn-vide { border:2px solid var(--cuivre); color:var(--fonce); }
+  footer { max-width:46rem; margin:0 auto; padding:0 1.25rem 3rem; font-size:.85rem; color:#6b5540; }
+  footer a { color:var(--fonce); }
+</style>
+</head>
+<body>
+  <div class="barre">
+    <a href="/"><img src="/images/nanoprotects-logo-new.webp" alt="NanoProtects, nettoyage et protection toutes surfaces" width="150" height="38" /></a>
+  </div>
+
+  <main>
+    <p class="code">Erreur 404</p>
+    <h1>Cette page n'existe pas, ou n'existe plus</h1>
+    <p class="sous">
+      L'adresse que vous avez suivie ne correspond à aucune page du site. Elle a pu être modifiée,
+      ou comporter une faute de frappe. Voici par où reprendre.
+    </p>
+
+    <h2>Nos pages matériau</h2>
+    <ul>
+      <li><a class="carte" href="/nettoyage-bejmat-marrakech/">Bejmat<span>Nettoyage, décapage et protection</span></a></li>
+      <li><a class="carte" href="/renovation-pierre-de-taza-marrakech/">Pierre de Taza<span>Une pierre calcaire que l'acide détruit</span></a></li>
+      <li><a class="carte" href="/renovation-carreaux-ciment-beldi-marrakech/">Carreaux de ciment beldi<span>Le motif vit dans l'épaisseur</span></a></li>
+      <li><a class="carte" href="/renovation-marbre-marrakech/">Marbre<span>Polissage, cristallisation, antidérapant</span></a></li>
+    </ul>
+
+    <h2>Le reste du site</h2>
+    <ul>
+      <li><a class="carte" href="/materiaux-expertises/">Expertises et matériaux<span>Toutes les matières que nous traitons</span></a></li>
+      <li><a class="carte" href="/showroom/">Nos réalisations<span>Les chantiers en avant et après</span></a></li>
+      <li><a class="carte" href="/notre-methode/">Notre méthode<span>Diagnostic, rénovation, protection</span></a></li>
+      <li><a class="carte" href="/temps-cycles-entretien-sols-hotellerie/">Temps et cycles<span>Repères de durée pour un planning</span></a></li>
+    </ul>
+
+    <div class="actions">
+      <a class="btn btn-plein" href="/">Retour à l'accueil</a>
+      <a class="btn btn-vide" href="/contact/">Demander un diagnostic</a>
+    </div>
+  </main>
+
+  <footer>
+    NanoProtects, Q.I. Sidi Ghanem N°158 B44, Marrakech.
+    <a href="tel:+212675971971">06 75 97 19 71</a>
+  </footer>
+</body>
+</html>

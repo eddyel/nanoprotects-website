@@ -6,7 +6,42 @@
   directory = "netlify/functions"
   node_bundler = "esbuild"
 
+# ---------------------------------------------------------------------------
+# Regles d'adressage.
+#
+# Jusqu'au 6 decembre 2026, une seule regle existait ici :
+#   from = "/*"  to = "/index.html"  status = 200
+# Elle renvoyait la page d'accueil, avec un code HTTP 200, pour TOUTE adresse
+# inexistante. Pour un moteur, 200 signifie "cette page existe" : il indexait
+# donc un doublon de l'accueil pour chaque adresse fausse rencontree, au lieu
+# de l'oublier. C'est ce qu'on appelle un soft 404, et Google finit par le
+# signaler dans la Search Console.
+#
+# Les quatorze pages du site sont pre-rendues en vrais fichiers statiques par
+# scripts/prerender.mjs. Netlify sert un fichier existant AVANT d'appliquer la
+# moindre redirection : ces pages, les images et les scripts ne sont donc pas
+# concernes par les regles ci-dessous.
+#
+# Ne restent que les adresses sans fichier. Deux d'entre elles sont des pages
+# legitimes, gerees cote navigateur par le routeur et absentes du pre-rendu :
+# /confirmation et /merci, affichees apres l'envoi du formulaire. Elles doivent
+# continuer a repondre 200. Toutes les autres sont des erreurs, et doivent
+# repondre 404.
+#
+# L'ordre compte : Netlify applique la premiere regle qui correspond.
+# ---------------------------------------------------------------------------
+
 [[redirects]]
-  from = "/*"
+  from = "/confirmation"
   to = "/index.html"
   status = 200
+
+[[redirects]]
+  from = "/merci"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/*"
+  to = "/404.html"
+  status = 404
