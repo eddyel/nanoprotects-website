@@ -247,12 +247,17 @@ export default function Home() {
                   className="block rounded-lg overflow-hidden bg-white no-underline"
                   style={{ boxShadow: '0 3px 10px rgba(60,35,10,0.13)' }}
                 >
+                  {/* Jeu d'images dedie a la bande : deja recadre en 3/2 et
+                      taille pour l'affichage reel, environ 230 px sur grand
+                      ecran. Les vignettes du showroom faisaient 700 px de
+                      large, dont une en portrait de 100 Ko affichee recadree :
+                      576 Ko au total contre 308 ici, sans difference visible. */}
                   <img
-                    src={`/images/showroom/thumb/${m.img}.webp`}
+                    src={`/images/showroom/bande/${m.img}.webp`}
                     alt={`${m.nom}, avant et après traitement`}
                     className="w-full aspect-[3/2] object-cover"
-                    width={700}
-                    height={467}
+                    width={520}
+                    height={347}
                     loading="lazy"
                     decoding="async"
                   />

@@ -161,9 +161,10 @@ const requiredMarkers = {
     '"@type":"FAQPage"',
     "np-hero",
     "Ce que nous traitons",
-    "/images/showroom/thumb/granito-sol-hall-avant-apres.webp",
-    "/images/showroom/thumb/mineralisation-mur-riad-hauteur.webp",
-    "/images/showroom/thumb/zellige-bassin-vert-detartrage.webp",
+    "/images/showroom/bande/granito-sol-hall-avant-apres.webp",
+    "/images/showroom/bande/mineralisation-mur-riad-hauteur.webp",
+    "/images/showroom/bande/zellige-bassin-vert-detartrage.webp",
+    "hero-bejmat-avant-apres-desktop.webp",
     "/renovation-marbre-marrakech",
     "/renovation-carreaux-ciment-beldi-marrakech",
     "/temps-cycles-entretien-sols-hotellerie",
@@ -464,6 +465,24 @@ async function run() {
 
       // En-tete SEO propre a chaque page (canonical, titre, description)
       html = applyPageHead(html, route);
+
+      // Prechargement du bandeau, uniquement sur la page d'accueil.
+      //
+      // Jusqu'au 5 decembre 2026, client/index.html prechargeait en dur
+      // hero-riad-marrakech-1.webp en priorite haute. Ce fichier de 114 Ko
+      // etait tire sur les quatorze pages du site alors qu'il ne servait plus
+      // a rien depuis le changement de bandeau, et il entrait en concurrence
+      // avec la ressource reellement affichee. Mesure du 5 dec. 2026 : premier
+      // chargement de la page d'accueil a 970 Ko.
+      //
+      // Deux images, une par orientation, avec la meme regle d'ecran que
+      // la classe np-hero dans index.css : le navigateur n'en tire qu'une.
+      if (route === "/") {
+        html = html.replace("</head>", () =>
+          '  <link rel="preload" as="image" href="/images/hero-bejmat-avant-apres-mobile.webp" media="(max-width: 767px)" fetchpriority="high" />\n' +
+          '  <link rel="preload" as="image" href="/images/hero-bejmat-avant-apres-desktop.webp" media="(min-width: 768px)" fetchpriority="high" />\n' +
+          "</head>");
+      }
       const problems = checkPageHead(html, route);
 
       const destDir = route === "/" ? distPublic : path.join(distPublic, route.slice(1));
