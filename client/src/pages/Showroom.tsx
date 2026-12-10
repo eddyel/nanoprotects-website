@@ -1,5 +1,4 @@
 import { useState, useRef, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
 import { X, ChevronLeft, ChevronRight } from 'lucide-react';
 import { Link } from 'wouter';
 import Navigation from '@/components/Navigation';
@@ -401,10 +400,13 @@ export default function Showroom() {
         </div>
       </section>
 
-      <AnimatePresence>
-        {selectedImage && (
-          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="fixed inset-0 bg-black/90 z-50 flex items-center justify-center p-4" onClick={() => setSelectedImage(null)}>
-            <motion.div initial={{ scale: 0.9 }} animate={{ scale: 1 }} exit={{ scale: 0.9 }} className="relative max-w-4xl w-full flex flex-col max-h-[90vh]" onClick={e => e.stopPropagation()}>
+      {/* Visionneuse. L'ouverture est animee en CSS (np-vis, np-vis-cadre dans
+          index.css) et non plus avec framer-motion : cette librairie pesait
+          119,8 Ko sur une page que les prospects consultent longuement, pour
+          deux fondus que le navigateur sait faire seul. */}
+      {selectedImage && (
+          <div className="np-vis fixed inset-0 bg-black/90 z-50 flex items-center justify-center p-4" onClick={() => setSelectedImage(null)}>
+            <div className="np-vis-cadre relative max-w-4xl w-full flex flex-col max-h-[90vh]" onClick={e => e.stopPropagation()}>
               <button onClick={() => setSelectedImage(null)} className="absolute -top-10 right-0 text-white hover:text-gray-300 z-[1001]"><X size={32} /></button>
               {hasPrev && (
                 <button type="button" onClick={(e) => { e.stopPropagation(); setSelectedImage(filteredImages[selectedIndex - 1]); }} className="absolute left-4 top-1/2 -translate-y-1/2 z-[1001] bg-black/50 hover:bg-black/80 text-white border-0 py-5 px-4 rounded transition-colors" aria-label="Previous"><ChevronLeft size={28} /></button>
@@ -450,10 +452,9 @@ export default function Showroom() {
                 <h2 className="text-xl font-bold mb-2">{t.showroom[selectedImage.titleKey as keyof typeof t.showroom] || selectedImage.title}</h2>
                 <p className="text-gray-200 text-sm">{t.showroom[selectedImage.descriptionKey as keyof typeof t.showroom] || selectedImage.description || selectedImage.title}</p>
               </div>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+            </div>
+          </div>
+      )}
     </div>
   );
 }

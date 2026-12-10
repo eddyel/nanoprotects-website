@@ -591,3 +591,35 @@
 .np-direct a.np-direct-wa:focus-visible {
   background: #1ebe5a;
 }
+
+/* ---------------------------------------------------------------------------
+   Visionneuse du showroom.
+
+   Remplace les animations framer-motion de la page Showroom. Cette librairie
+   pesait 119,8 Ko telecharges a chaque visite de la page, pour un fondu et un
+   agrandissement que le navigateur produit seul, sans javascript.
+
+   L'animation de fermeture n'existe plus : pour la conserver il faudrait
+   maintenir l'element monte apres sa disparition, ce que le code ne faisait
+   deja pas pour le menu mobile. Le comportement est donc le meme partout.
+   --------------------------------------------------------------------------- */
+.np-vis {
+  animation: np-vis-fondu 0.2s ease-out;
+}
+.np-vis-cadre {
+  animation: np-vis-zoom 0.2s ease-out;
+}
+@keyframes np-vis-fondu {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes np-vis-zoom {
+  from { transform: scale(0.92); }
+  to   { transform: scale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .np-vis,
+  .np-vis-cadre {
+    animation: none;
+  }
+}

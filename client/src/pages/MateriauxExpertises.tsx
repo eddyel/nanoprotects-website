@@ -189,12 +189,12 @@ export default function MateriauxExpertises() {
   const containerRef = useRef<HTMLDivElement>(null);
 
   const bgImages: Record<string, string> = {
-    pierres:    '/images/BackgroundImages/bg-pierres-marbres.png',
-    maconnerie: '/images/BackgroundImages/bg-maconnerie.png',
-    bois:       '/images/BackgroundImages/bg-bois.png',
-    textiles:   '/images/BackgroundImages/bg-textile.png',
-    securite:   '/images/BackgroundImages/bg-anti-derapant.png',
-    metaux:     '/images/BackgroundImages/bg-mineralisant.png',
+    pierres:    '/images/BackgroundImages/bg-pierres-marbres.webp',
+    maconnerie: '/images/BackgroundImages/bg-maconnerie.webp',
+    bois:       '/images/BackgroundImages/bg-bois.webp',
+    textiles:   '/images/BackgroundImages/bg-textile.webp',
+    securite:   '/images/BackgroundImages/bg-anti-derapant.webp',
+    metaux:     '/images/BackgroundImages/bg-mineralisant.webp',
   };
   const [bgImage, setBgImage] = useState(bgImages['pierres']);
   const [bgOpacity, setBgOpacity] = useState(0.18);
