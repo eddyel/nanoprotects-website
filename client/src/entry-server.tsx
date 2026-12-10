@@ -22,6 +22,7 @@ import Contact              from "./pages/Contact";
 // le HTML pre-rendu, donc ni pour les moteurs, ni avant que le JavaScript
 // du navigateur ait fini de se charger.
 import ContactDirect        from "./components/ContactDirect";
+import RappelChantiers      from "./components/RappelChantiers";
 
 const routeMap: Record<string, React.ComponentType> = {
   "/":                      Home,
@@ -59,6 +60,7 @@ export function render(url: string): string {
       <ThemeProvider>
         <LanguageProvider>
           <PageComponent />
+          <RappelChantiers />
           <ContactDirect />
         </LanguageProvider>
       </ThemeProvider>

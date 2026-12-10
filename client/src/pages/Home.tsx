@@ -340,94 +340,13 @@ export default function Home() {
             </div>
           </section>
 
-          {/* Materiaux */}
-          <section className="py-14 px-4 md:px-8">
-            <div className="max-w-5xl mx-auto">
-              <h2 className="font-display text-2xl md:text-3xl font-bold mb-3" style={{ color: BRAND }}>
-                Les matériaux que nous traitons
-              </h2>
-              <p className="text-gray-700 mb-8 max-w-3xl text-lg">
-                Chaque matière réagit différemment. Un geste qui convient au marbre détruit un carreau de ciment.
-              </p>
-              <ul className="grid md:grid-cols-2 gap-4 list-none p-0 m-0">
-                {materiaux.map((m) => (
-                  <li key={m.nom} className="rounded-lg p-5" style={cardStyle}>
-                    <Link href={m.href} className="font-bold text-lg block mb-1" style={{ color: BRAND }}>
-                      {m.nom}
-                    </Link>
-                    <span className="text-gray-700 leading-relaxed">{m.texte}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </section>
-
-          {/* Methode */}
-          <section className="py-14 px-4 md:px-8" style={{ backgroundColor: 'rgba(167,92,22,0.07)' }}>
-            <div className="max-w-5xl mx-auto">
-              <h2 className="font-display text-2xl md:text-3xl font-bold mb-8" style={{ color: BRAND }}>
-                Notre méthode en trois temps
-              </h2>
-              <ol className="grid md:grid-cols-3 gap-5 list-none p-0 m-0">
-                {methode.map((e) => (
-                  <li key={e.numero} className="rounded-lg p-6" style={cardStyle}>
-                    <span
-                      className="inline-flex items-center justify-center w-9 h-9 rounded-full text-white font-bold mb-4"
-                      style={{ backgroundColor: BRAND }}
-                      aria-hidden="true"
-                    >
-                      {e.numero}
-                    </span>
-                    <h3 className="font-bold text-xl mb-2" style={{ color: BRAND }}>{e.titre}</h3>
-                    <p className="text-gray-700 leading-relaxed">{e.texte}</p>
-                  </li>
-                ))}
-              </ol>
-              <Link
-                href="/notre-methode"
-                className="inline-block mt-7 font-bold underline underline-offset-4"
-                style={{ color: BRAND }}
-              >
-                Notre méthode en détail &rarr;
-              </Link>
-            </div>
-          </section>
-
-          {/* Exploitation */}
-          <section className="py-14 px-4 md:px-8">
-            <div className="max-w-5xl mx-auto">
-              <h2 className="font-display text-2xl md:text-3xl font-bold mb-6" style={{ color: BRAND }}>
-                Ce que cela change dans un établissement en exploitation
-              </h2>
-              <div className="max-w-3xl space-y-4 text-gray-800 text-lg leading-relaxed">
-                <p>
-                  Pour un directeur d’hôtel, la vraie question n’est pas la chimie du produit. C’est le nombre de
-                  jours pendant lesquels une zone reste fermée, et la charge d’entretien une fois rouverte.
-                </p>
-                <p>
-                  Sur bejmat, le premier entretien intervient à 24 mois, puis tous les 36 mois. Sur marbre, la
-                  cristallisation se refait une fois par an. Nous observons également qu’un sol traité demande
-                  environ 60 % d’eau en moins au nettoyage, parce que l’eau reste en surface au lieu d’être
-                  absorbée, et qu’il revient plus vite en exploitation parce qu’il sèche plus vite.{' '}
-                  <strong>Ce chiffre est une observation de terrain, pas encore une mesure documentée</strong>, et
-                  nous déployons un protocole de relevé pour l’établir.
-                </p>
-              </div>
-              <div className="grid sm:grid-cols-2 gap-4 mt-8">
-                <Link href="/temps-cycles-entretien-sols-hotellerie" className="rounded-lg p-5 block" style={cardStyle}>
-                  <span className="font-bold block mb-1" style={{ color: BRAND }}>Temps et cycles d’entretien</span>
-                  <span className="text-gray-700">Ce qu’un sol protégé change sur le planning des équipes.</span>
-                </Link>
-                <Link href="/classement-hotelier-maroc-etat-des-sols" className="rounded-lg p-5 block" style={cardStyle}>
-                  <span className="font-bold block mb-1" style={{ color: BRAND }}>Classement hôtelier</span>
-                  <span className="text-gray-700">L’état des sols fait partie de ce qui est inspecté.</span>
-                </Link>
-              </div>
-            </div>
-          </section>
-
-          {/* Reference chiffree */}
-          <section className="py-14 px-4 md:px-8" style={{ backgroundColor: 'rgba(167,92,22,0.07)' }}>
+          {/* Reference chiffree. Remontee en 3e position le 10 dec. 2026 : la
+              section etait 6e sur 8, a 67 % de la page, soit huit ecrans de
+              defilement sur mobile ou se trouvent 60,8 % des visiteurs. La
+              preuve arrive desormais juste apres le principe, avant le
+              catalogue des matieres et la methode.
+              L'ancre np-ancre menage la hauteur du bandeau fixe. */}
+          <section id="chantiers" className="np-ancre py-14 px-4 md:px-8">
             <div className="max-w-5xl mx-auto">
               <h2 className="font-display text-2xl md:text-3xl font-bold mb-6" style={{ color: BRAND }}>
                 Deux chantiers, en chiffres
@@ -473,6 +392,92 @@ export default function Home() {
               >
                 Voir nos réalisations en photos et en vidéo &rarr;
               </Link>
+            </div>
+          </section>
+
+          {/* Materiaux */}
+          <section className="py-14 px-4 md:px-8" style={{ backgroundColor: 'rgba(167,92,22,0.07)' }}>
+            <div className="max-w-5xl mx-auto">
+              <h2 className="font-display text-2xl md:text-3xl font-bold mb-3" style={{ color: BRAND }}>
+                Les matériaux que nous traitons
+              </h2>
+              <p className="text-gray-700 mb-8 max-w-3xl text-lg">
+                Chaque matière réagit différemment. Un geste qui convient au marbre détruit un carreau de ciment.
+              </p>
+              <ul className="grid md:grid-cols-2 gap-4 list-none p-0 m-0">
+                {materiaux.map((m) => (
+                  <li key={m.nom} className="rounded-lg p-5" style={cardStyle}>
+                    <Link href={m.href} className="font-bold text-lg block mb-1" style={{ color: BRAND }}>
+                      {m.nom}
+                    </Link>
+                    <span className="text-gray-700 leading-relaxed">{m.texte}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </section>
+
+          {/* Methode */}
+          <section className="py-14 px-4 md:px-8">
+            <div className="max-w-5xl mx-auto">
+              <h2 className="font-display text-2xl md:text-3xl font-bold mb-8" style={{ color: BRAND }}>
+                Notre méthode en trois temps
+              </h2>
+              <ol className="grid md:grid-cols-3 gap-5 list-none p-0 m-0">
+                {methode.map((e) => (
+                  <li key={e.numero} className="rounded-lg p-6" style={cardStyle}>
+                    <span
+                      className="inline-flex items-center justify-center w-9 h-9 rounded-full text-white font-bold mb-4"
+                      style={{ backgroundColor: BRAND }}
+                      aria-hidden="true"
+                    >
+                      {e.numero}
+                    </span>
+                    <h3 className="font-bold text-xl mb-2" style={{ color: BRAND }}>{e.titre}</h3>
+                    <p className="text-gray-700 leading-relaxed">{e.texte}</p>
+                  </li>
+                ))}
+              </ol>
+              <Link
+                href="/notre-methode"
+                className="inline-block mt-7 font-bold underline underline-offset-4"
+                style={{ color: BRAND }}
+              >
+                Notre méthode en détail &rarr;
+              </Link>
+            </div>
+          </section>
+
+          {/* Exploitation */}
+          <section className="py-14 px-4 md:px-8" style={{ backgroundColor: 'rgba(167,92,22,0.07)' }}>
+            <div className="max-w-5xl mx-auto">
+              <h2 className="font-display text-2xl md:text-3xl font-bold mb-6" style={{ color: BRAND }}>
+                Ce que cela change dans un établissement en exploitation
+              </h2>
+              <div className="max-w-3xl space-y-4 text-gray-800 text-lg leading-relaxed">
+                <p>
+                  Pour un directeur d’hôtel, la vraie question n’est pas la chimie du produit. C’est le nombre de
+                  jours pendant lesquels une zone reste fermée, et la charge d’entretien une fois rouverte.
+                </p>
+                <p>
+                  Sur bejmat, le premier entretien intervient à 24 mois, puis tous les 36 mois. Sur marbre, la
+                  cristallisation se refait une fois par an. Nous observons également qu’un sol traité demande
+                  environ 60 % d’eau en moins au nettoyage, parce que l’eau reste en surface au lieu d’être
+                  absorbée, et qu’il revient plus vite en exploitation parce qu’il sèche plus vite.{' '}
+                  <strong>Ce chiffre est une observation de terrain, pas encore une mesure documentée</strong>, et
+                  nous déployons un protocole de relevé pour l’établir.
+                </p>
+              </div>
+              <div className="grid sm:grid-cols-2 gap-4 mt-8">
+                <Link href="/temps-cycles-entretien-sols-hotellerie" className="rounded-lg p-5 block" style={cardStyle}>
+                  <span className="font-bold block mb-1" style={{ color: BRAND }}>Temps et cycles d’entretien</span>
+                  <span className="text-gray-700">Ce qu’un sol protégé change sur le planning des équipes.</span>
+                </Link>
+                <Link href="/classement-hotelier-maroc-etat-des-sols" className="rounded-lg p-5 block" style={cardStyle}>
+                  <span className="font-bold block mb-1" style={{ color: BRAND }}>Classement hôtelier</span>
+                  <span className="text-gray-700">L’état des sols fait partie de ce qui est inspecté.</span>
+                </Link>
+              </div>
             </div>
           </section>
 

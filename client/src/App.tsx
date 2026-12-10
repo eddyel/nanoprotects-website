@@ -6,6 +6,7 @@ import ErrorBoundary from "./components/ErrorBoundary";
 // Charge normalement, et non en differe : c'est le premier moyen de nous
 // joindre, il ne doit pas attendre le chargement d'un morceau de code.
 import ContactDirect from "./components/ContactDirect";
+import RappelChantiers from "./components/RappelChantiers";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import { LanguageProvider } from "./contexts/LanguageContext";
 import { useLanguage } from "./contexts/LanguageContext";
@@ -249,6 +250,7 @@ export default function App() {
           <TooltipProvider>
             <SEOUpdater />
             <Router />
+            <RappelChantiers />
             <ContactDirect />
             <Toaster />
           </TooltipProvider>

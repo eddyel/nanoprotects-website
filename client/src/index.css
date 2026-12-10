@@ -623,3 +623,56 @@
     animation: none;
   }
 }
+
+/* ---------------------------------------------------------------------------
+   Cible d'ancre sous un bandeau fixe.
+
+   Sans cette marge, un lien vers /#chantiers positionne la section exactement
+   en haut de la fenetre, c'est-a-dire sous le bandeau de navigation, et le
+   titre de la section reste invisible.
+   --------------------------------------------------------------------------- */
+.np-ancre {
+  scroll-margin-top: 5.5rem;
+}
+
+/* ---------------------------------------------------------------------------
+   Rappel chiffre des chantiers, en bas des pages de lecture.
+
+   Une ligne, pas un encadre : la phrase doit porter le fait pour qui ne clique
+   pas, sans devenir un bandeau publicitaire repete de page en page.
+   --------------------------------------------------------------------------- */
+.np-rappel {
+  padding: 1.75rem 1rem 2.5rem;
+  background: rgba(167, 92, 22, 0.07);
+}
+.np-rappel p {
+  max-width: 64rem;
+  margin: 0 auto;
+  color: #3f3f46;
+  font-size: 0.95rem;
+  line-height: 1.7;
+  text-align: center;
+}
+.np-rappel a {
+  color: #a33215;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  white-space: nowrap;
+}
+.np-rappel a:hover {
+  color: #7a3f0f;
+}
+@media (min-width: 768px) {
+  .np-rappel {
+    padding: 2rem 2rem 2.75rem;
+  }
+  .np-rappel p {
+    font-size: 1rem;
+  }
+}
+@media print {
+  .np-rappel {
+    display: none;
+  }
+}
