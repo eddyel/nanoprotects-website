@@ -17,6 +17,11 @@ import RenovationPierreTaza from "./pages/RenovationPierreTaza";
 import RenovationCarreauxBeldi from "./pages/RenovationCarreauxBeldi";
 import RenovationMarbre      from "./pages/RenovationMarbre";
 import Contact              from "./pages/Contact";
+// Monte ici aussi, et pas seulement dans App.tsx : le rendu serveur appelle
+// la page seule. Sans cette ligne, le bouton de contact n'existerait pas dans
+// le HTML pre-rendu, donc ni pour les moteurs, ni avant que le JavaScript
+// du navigateur ait fini de se charger.
+import ContactDirect        from "./components/ContactDirect";
 
 const routeMap: Record<string, React.ComponentType> = {
   "/":                      Home,
@@ -43,6 +48,7 @@ export function render(url: string): string {
       <ThemeProvider>
         <LanguageProvider>
           <PageComponent />
+          <ContactDirect />
         </LanguageProvider>
       </ThemeProvider>
     </Router>

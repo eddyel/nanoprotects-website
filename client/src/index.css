@@ -502,3 +502,92 @@
   .np-m-g { left: 6%; }
   .np-m-d { right: 6%; }
 }
+
+/* ---------------------------------------------------------------------------
+   Bouton de contact direct (composant ContactDirect).
+
+   Mesure du 10 decembre 2026 : la page d'accueil et la page contact ne
+   contenaient aucun lien WhatsApp, aucun numero cliquable, aucune adresse
+   cliquable, alors que WhatsApp est le canal d'entree principal.
+
+   Pastille ronde et non pilule avec libelle : mesure du 10 dec. 2026, la
+   pilule de 142 px couvrait l'icone Instagram du bandeau d'accueil sur
+   mobile (Instagram x 237 a 273, pilule x 232 a 374). La pastille de 56 px
+   occupe x 318 a 374 sur un ecran de 390, et laisse les trois icones libres
+   sur toutes les largeurs courantes.
+
+   Le vert est celui que les gens associent a WhatsApp : la reconnaissance
+   immediate compte davantage ici que l'harmonie avec la palette brique.
+   --------------------------------------------------------------------------- */
+.np-wa {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 50;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #25d366;
+  color: #fff;
+  text-decoration: none;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
+  transition: background-color 0.15s ease, transform 0.15s ease;
+}
+.np-wa:hover,
+.np-wa:focus-visible {
+  background: #1ebe5a;
+  color: #fff;
+  transform: scale(1.06);
+}
+.np-wa svg {
+  width: 30px;
+  height: 30px;
+  display: block;
+}
+@media print {
+  .np-wa {
+    display: none;
+  }
+}
+
+/* Bloc de contact direct en tete de la page contact. */
+.np-direct {
+  display: grid;
+  gap: 0.75rem;
+  margin-bottom: 2.5rem;
+}
+@media (min-width: 640px) {
+  .np-direct {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.np-direct a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 56px;
+  padding: 0 1rem;
+  border-radius: 8px;
+  font-weight: 600;
+  text-decoration: none;
+  border: 2px solid #a75c16;
+  color: #7a3f0f;
+  background: #fff;
+}
+.np-direct a:hover,
+.np-direct a:focus-visible {
+  background: #fdf7f0;
+}
+.np-direct a.np-direct-wa {
+  border-color: #25d366;
+  background: #25d366;
+  color: #fff;
+}
+.np-direct a.np-direct-wa:hover,
+.np-direct a.np-direct-wa:focus-visible {
+  background: #1ebe5a;
+}

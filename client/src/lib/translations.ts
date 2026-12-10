@@ -158,6 +158,10 @@ export interface Translations {
   contact: {
     title: string;
     subtitle: string;
+    directIntro: string;
+    directWhatsapp: string;
+    directPhone: string;
+    directEmail: string;
     material1: string;
     material2: string;
     material3: string;
@@ -467,6 +471,10 @@ export const translations: Record<Language, Translations> = {
       phase2Step2Text: 'Protection longue durée avec effet autonettoyant, facilitant l\'entretien et préservant l\'éclat et l\'intégrité des surfaces traitées.',
     },
     contact: {
+      directIntro: 'Le plus rapide, et c\'est nous qui répondons.',
+      directWhatsapp: 'Écrire sur WhatsApp',
+      directPhone: 'Appeler',
+      directEmail: 'Envoyer un email',
       material1: 'Bejmat',
       material2: 'Pierre de Taza',
       material3: 'Pierres Naturelles',
@@ -776,6 +784,10 @@ export const translations: Record<Language, Translations> = {
       phase2Step2Text: 'حماية طويلة الأجل مع تأثير التنظيف الذاتي، مما يسهل الصيانة ويحافظ على بريق وسلامة الأسطح المعالجة.',
     },
     contact: {
+      directIntro: 'The fastest way, and you reach us directly.',
+      directWhatsapp: 'Message on WhatsApp',
+      directPhone: 'Call us',
+      directEmail: 'Send an email',
       material1: 'بجمات',
       material2: 'حجر التازة',
       material3: 'الحجارة الطبيعية',
@@ -1085,6 +1097,10 @@ export const translations: Record<Language, Translations> = {
       phase2Step2Text: 'Protección de larga duración con efecto autolimpiante, facilitando el mantenimiento y preservando el brillo e integridad de las superficies tratadas.',
     },
     contact: {
+      directIntro: 'الأسرع، وسنرد عليكم مباشرة.',
+      directWhatsapp: 'راسلونا على واتساب',
+      directPhone: 'اتصلوا بنا',
+      directEmail: 'أرسلوا بريدا إلكترونيا',
       material1: 'Bejmat',
       material2: 'Piedra de Taza',
       material3: 'Piedras Naturales',
@@ -1394,6 +1410,10 @@ export const translations: Record<Language, Translations> = {
       phase2Step2Text: 'Long-lasting protection with self-cleaning effect, facilitating maintenance and preserving the shine and integrity of treated surfaces.',
     },
     contact: {
+      directIntro: 'Lo más rápido, y le respondemos directamente.',
+      directWhatsapp: 'Escribir por WhatsApp',
+      directPhone: 'Llamar',
+      directEmail: 'Enviar un correo',
       material1: 'Bejmat',
       material2: 'Taza Stone',
       material3: 'Natural Stones',

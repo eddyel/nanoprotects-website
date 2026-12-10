@@ -7,6 +7,16 @@ import { useLanguage } from '@/contexts/LanguageContext';
 import { translations } from '@/lib/translations';
 import { toast } from 'sonner';
 
+// Contact direct. Mesure du 10 decembre 2026 : cette page ne proposait ni
+// lien WhatsApp, ni numero cliquable, ni adresse cliquable. Le telephone et
+// l'email n'existaient que dans les donnees structurees, donc lisibles par
+// les moteurs mais invisibles pour le visiteur.
+const WHATSAPP_URL =
+  'https://wa.me/212675971971?text=' +
+  encodeURIComponent('Bonjour, je vous contacte depuis votre page contact.');
+const TELEPHONE_URL = 'tel:+212675971971';
+const EMAIL_URL = 'mailto:contact@nanoprotects.com';
+
 interface Country {
   id: string; code: string; flag: string; name: string; search: string; phoneDigits: number;
 }
@@ -249,7 +259,16 @@ export default function Contact() {
       <section className="pt-32 pb-20">
         <div className="container max-w-3xl">
           <h1 className="text-4xl md:text-5xl font-bold text-[#A33215] mb-8">{t.contact.title}</h1>
-          <p className="text-center text-gray-600 text-lg mb-12">{t.contact.subtitle}</p>
+          <p className="text-center text-gray-600 text-lg mb-8">{t.contact.subtitle}</p>
+
+          <p className="text-center text-gray-700 font-medium mb-4">{t.contact.directIntro}</p>
+          <div className="np-direct">
+            <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="np-direct-wa">
+              {t.contact.directWhatsapp}
+            </a>
+            <a href={TELEPHONE_URL}>{t.contact.directPhone}</a>
+            <a href={EMAIL_URL}>{t.contact.directEmail}</a>
+          </div>
 
           {submitted && errorCount > 0 && (
             <div className="mb-6 p-4 bg-red-50 border-l-4 border-red-500 rounded">

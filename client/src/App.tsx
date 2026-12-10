@@ -3,6 +3,9 @@ import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { Route, Switch, useLocation } from "wouter";
 import ErrorBoundary from "./components/ErrorBoundary";
+// Charge normalement, et non en differe : c'est le premier moyen de nous
+// joindre, il ne doit pas attendre le chargement d'un morceau de code.
+import ContactDirect from "./components/ContactDirect";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import { LanguageProvider } from "./contexts/LanguageContext";
 import { useLanguage } from "./contexts/LanguageContext";
@@ -201,6 +204,7 @@ export default function App() {
           <TooltipProvider>
             <SEOUpdater />
             <Router />
+            <ContactDirect />
             <Toaster />
           </TooltipProvider>
         </LanguageProvider>

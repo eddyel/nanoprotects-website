@@ -342,6 +342,17 @@ function checkPageHead(html, route) {
   for (const marker of requiredMarkers[route] || []) {
     if (!html.includes(marker) && !html.includes(escText(marker))) problems.push("contenu manquant dans le HTML : " + marker);
   }
+
+  // Le bouton de contact direct doit exister sur les quatorze pages, dans le
+  // HTML pre-rendu et pas seulement apres chargement du JavaScript. C'est le
+  // premier moyen de nous joindre : s'il disparait d'un lot, le deploiement
+  // doit s'arreter plutot que de mettre en ligne un site injoignable.
+  // Ajoute le 10 dec. 2026, apres avoir constate zero lien WhatsApp, zero
+  // numero cliquable et zero adresse cliquable sur l'accueil et le contact.
+  if (!html.includes('wa.me/212675971971')) {
+    problems.push("bouton de contact WhatsApp absent du HTML pré-rendu");
+  }
+
   return problems;
 }
 
