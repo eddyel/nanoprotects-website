@@ -193,9 +193,9 @@ export default function Navigation() {
           </div>
 
           <div className="hidden lg:flex items-center gap-6">
-            <a href="https://web.facebook.com/NanoProtects" target="_blank" rel="noopener noreferrer" className="text-white/80 hover:text-[#A75C16] transition-all duration-300 hover:scale-110 rounded p-1" aria-label="Visit NanoProtects on Facebook"><SiFacebook className="w-6 h-6" /></a>
-            <a href="https://www.linkedin.com/company/nanoprotects" target="_blank" rel="noopener noreferrer" className="text-white/80 hover:text-[#A75C16] transition-all duration-300 hover:scale-110 rounded p-1" aria-label="Visit NanoProtects on LinkedIn"><SiLinkedin className="w-6 h-6" /></a>
-            <a href="https://www.instagram.com/nanoprotects" target="_blank" rel="noopener noreferrer" className="text-white/80 hover:text-[#A75C16] transition-all duration-300 hover:scale-110 rounded p-1" aria-label="Visit NanoProtects on Instagram"><SiInstagram className="w-6 h-6" /></a>
+            <a href="https://web.facebook.com/NanoProtects" target="_blank" rel="noopener noreferrer" className="text-white/80 hover:text-[#A75C16] transition-all duration-300 hover:scale-110 rounded p-1" aria-label="Visit NanoProtects on Facebook"><SiFacebook className="w-6 h-6" aria-hidden="true" focusable="false" /></a>
+            <a href="https://www.linkedin.com/company/nanoprotects" target="_blank" rel="noopener noreferrer" className="text-white/80 hover:text-[#A75C16] transition-all duration-300 hover:scale-110 rounded p-1" aria-label="Visit NanoProtects on LinkedIn"><SiLinkedin className="w-6 h-6" aria-hidden="true" focusable="false" /></a>
+            <a href="https://www.instagram.com/nanoprotects" target="_blank" rel="noopener noreferrer" className="text-white/80 hover:text-[#A75C16] transition-all duration-300 hover:scale-110 rounded p-1" aria-label="Visit NanoProtects on Instagram"><SiInstagram className="w-6 h-6" aria-hidden="true" focusable="false" /></a>
 
             <Select value={language} onValueChange={(value) => setLanguage(value as any)}>
               <SelectTrigger className="w-auto border-0 bg-transparent text-white hover:bg-white/10 focus:ring-0 px-3 py-1.5 h-auto"><SelectValue placeholder="Language" /></SelectTrigger>
@@ -208,7 +208,7 @@ export default function Navigation() {
           </div>
 
           <button className="lg:hidden text-white p-2 min-w-[44px] min-h-[44px] flex items-center justify-center" onClick={() => setMobileMenuOpen(!mobileMenuOpen)} aria-label="Toggle menu" aria-expanded={mobileMenuOpen}>
-            {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+            {mobileMenuOpen ? <X size={24} aria-hidden="true" /> : <Menu size={24} aria-hidden="true" />}
           </button>
         </div>
       </div>
@@ -286,9 +286,9 @@ export default function Navigation() {
                       </div>
 
                       <div className="pt-4 border-t border-white/10 flex gap-6">
-                        <a href="https://web.facebook.com/NanoProtects" target="_blank" rel="noopener noreferrer" className="text-white/80 hover:text-[#A75C16] transition-all duration-300 hover:scale-110 rounded p-1" aria-label="Visit NanoProtects on Facebook"><SiFacebook className="w-7 h-7" /></a>
-                        <a href="https://www.linkedin.com/company/nanoprotects" target="_blank" rel="noopener noreferrer" className="text-white/80 hover:text-[#A75C16] transition-all duration-300 hover:scale-110 rounded p-1" aria-label="Visit NanoProtects on LinkedIn"><SiLinkedin className="w-7 h-7" /></a>
-                        <a href="https://www.instagram.com/nanoprotects" target="_blank" rel="noopener noreferrer" className="text-white/80 hover:text-[#A75C16] transition-all duration-300 hover:scale-110 rounded p-1" aria-label="Visit NanoProtects on Instagram"><SiInstagram className="w-7 h-7" /></a>
+                        <a href="https://web.facebook.com/NanoProtects" target="_blank" rel="noopener noreferrer" className="text-white/80 hover:text-[#A75C16] transition-all duration-300 hover:scale-110 rounded p-1" aria-label="Visit NanoProtects on Facebook"><SiFacebook className="w-7 h-7" aria-hidden="true" focusable="false" /></a>
+                        <a href="https://www.linkedin.com/company/nanoprotects" target="_blank" rel="noopener noreferrer" className="text-white/80 hover:text-[#A75C16] transition-all duration-300 hover:scale-110 rounded p-1" aria-label="Visit NanoProtects on LinkedIn"><SiLinkedin className="w-7 h-7" aria-hidden="true" focusable="false" /></a>
+                        <a href="https://www.instagram.com/nanoprotects" target="_blank" rel="noopener noreferrer" className="text-white/80 hover:text-[#A75C16] transition-all duration-300 hover:scale-110 rounded p-1" aria-label="Visit NanoProtects on Instagram"><SiInstagram className="w-7 h-7" aria-hidden="true" focusable="false" /></a>
                       </div>
 
                       <div className="pt-4">

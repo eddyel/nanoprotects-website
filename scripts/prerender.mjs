@@ -69,11 +69,11 @@ const pageSeo = {
   },
   "/notre-methode": {
     title: "Notre Méthode : Nettoyage puis Protection Nano | NanoProtects",
-    description: "Diagnostic, nettoyage régénérant puis protection nanotechnologique invisible pour 3 à 5 ans. Découvrez notre méthode en trois étapes.",
+    description: "Diagnostic, nettoyage régénérant puis protection nanotechnologique invisible, entretenue par cycles. Découvrez notre méthode en trois étapes.",
   },
   "/pourquoi-nous-choisir": {
     title: "Pourquoi Choisir NanoProtects | Protection Nano Durable",
-    description: "Expertise scientifique, protection invisible de 3 à 5 ans, intervention discrète et partenariat de confiance : pourquoi hôtels et riads nous choisissent.",
+    description: "Expertise scientifique, protection invisible entretenue par cycles, intervention discrète et partenariat de confiance : pourquoi hôtels et riads nous choisissent.",
   },
   "/a-propos": {
     title: "À Propos de NanoProtects | Nano-Protection à Marrakech",
@@ -157,7 +157,9 @@ const requiredMarkers = {
   "/": [
     "NanoProtects, nettoyage et protection des surfaces traditionnelles marocaines",
     "On ne prot\u00e8ge bien que ce qui a \u00e9t\u00e9 remis en \u00e9tat",
-    "Un chantier, en chiffres",
+    "Deux chantiers, en chiffres",
+    "5 500 m\u00b2 r\u00e9nov\u00e9s et prot\u00e9g\u00e9s en deux mois",
+    "4 300 m\u00b2 de textile trait\u00e9s en 21 jours",
     '"@type":"FAQPage"',
     "np-hero",
     "Ce que nous traitons",

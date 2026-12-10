@@ -61,3 +61,34 @@
     Content-Security-Policy = "frame-ancestors 'none'"
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
+
+# ---------------------------------------------------------------------------
+# Duree de cache.
+#
+# Mesure du 10 dec. 2026 : Netlify renvoyait "max-age=0, must-revalidate" sur
+# tous les fichiers, y compris ceux dont le nom contient deja une empreinte de
+# contenu (index-B018LAqG.js). Un visiteur qui revenait sur le site redemandait
+# donc chaque fichier au serveur pour s'entendre repondre qu'il n'avait pas
+# change : une quinzaine d'allers-retours avant le premier affichage, a 150 ms
+# chacun depuis le Maroc.
+#
+# Les fichiers de /assets/ portent une empreinte dans leur nom : quand leur
+# contenu change, leur nom change aussi. Les mettre en cache un an ne peut donc
+# jamais servir une version perimee.
+#
+# Les images n'ont pas d'empreinte dans leur nom. Si une image est remplacee
+# sans changer de nom, les visiteurs garderaient l'ancienne pendant toute la
+# duree du cache. Une semaine capture l'essentiel du benefice sans ce risque.
+# ---------------------------------------------------------------------------
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+    X-Content-Type-Options = "nosniff"
+
+[[headers]]
+  for = "/images/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+    X-Content-Type-Options = "nosniff"

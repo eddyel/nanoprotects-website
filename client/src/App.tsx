@@ -92,11 +92,11 @@ const pageSeoFr: Record<string, { title: string; description: string }> = {
   },
   "/notre-methode": {
     title: "Notre Méthode : Nettoyage puis Protection Nano | NanoProtects",
-    description: "Diagnostic, nettoyage régénérant puis protection nanotechnologique invisible pour 3 à 5 ans. Découvrez notre méthode en trois étapes.",
+    description: "Diagnostic, nettoyage régénérant puis protection nanotechnologique invisible, entretenue par cycles. Découvrez notre méthode en trois étapes.",
   },
   "/pourquoi-nous-choisir": {
     title: "Pourquoi Choisir NanoProtects | Protection Nano Durable",
-    description: "Expertise scientifique, protection invisible de 3 à 5 ans, intervention discrète et partenariat de confiance : pourquoi hôtels et riads nous choisissent.",
+    description: "Expertise scientifique, protection invisible entretenue par cycles, intervention discrète et partenariat de confiance : pourquoi hôtels et riads nous choisissent.",
   },
   "/a-propos": {
     title: "À Propos de NanoProtects | Nano-Protection à Marrakech",
