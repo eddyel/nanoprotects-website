@@ -2,6 +2,7 @@ import { useState, useRef, useEffect } from 'react';
 import { Link } from 'wouter';
 import Navigation from '@/components/Navigation';
 import { useLanguage } from '@/contexts/LanguageContext';
+import { useLienLocalise } from '@/lib/langues';
 import { translations } from '@/lib/translations';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 
@@ -182,6 +183,7 @@ const besoins: Besoin[] = [
 
 export default function MateriauxExpertises() {
   const { language } = useLanguage();
+  const lien = useLienLocalise();
   const t = translations[language];
   const [activeTab, setActiveTab] = useState('pierres');
   const [showLeftArrow, setShowLeftArrow] = useState(false);
@@ -205,7 +207,10 @@ export default function MateriauxExpertises() {
   // SEO - titre de page dynamique pour les langues autres que le francais.
   // En francais, le titre est gere par SEOUpdater (App.tsx) pour rester identique au pre-rendu.
   useEffect(() => {
-    if (language === 'fr') return;
+    // Francais et anglais : le titre est pose par SEOUpdater (App.tsx), avec
+    // les memes valeurs que le pre-rendu. Les titres ci-dessous depassent
+    // 60 caracteres, longueur au-dela de laquelle Google coupe l'affichage.
+    if (language === 'fr' || language === 'en') return;
     const pageTitles: Record<string, string> = {
       fr: 'Bejmat, Zellige, Pierre Taza, Marbre – Matériaux & Expertises | NanoProtects Marrakech',
       en: 'Bejmat, Zellige, Taza Stone, Marble – Materials & Expertise | NanoProtects Marrakech',
@@ -610,7 +615,7 @@ export default function MateriauxExpertises() {
                 <div className="p-6 flex flex-col flex-1">
                   <h2 className="text-xl font-bold mb-2" style={{ color: '#A33215' }}>{m.title}</h2>
                   <p className="text-gray-700 mb-4 flex-1">{m.text}</p>
-                  <Link href={m.href} className="font-semibold underline underline-offset-4" style={{ color: '#A33215' }}>
+                  <Link href={lien(m.href)} className="font-semibold underline underline-offset-4" style={{ color: '#A33215' }}>
                     {m.cta}
                   </Link>
                 </div>
@@ -650,7 +655,7 @@ export default function MateriauxExpertises() {
             </ul>
             <p className="text-gray-700">
               Le détail matière par matière se trouve juste en dessous, et chacune est illustrée en photo dans{' '}
-              <Link href="/showroom" className="font-semibold underline underline-offset-4" style={{ color: '#A33215' }}>
+              <Link href={lien("/showroom")} className="font-semibold underline underline-offset-4" style={{ color: '#A33215' }}>
                 nos réalisations
               </Link>
               .
@@ -850,7 +855,7 @@ export default function MateriauxExpertises() {
               <h3 className="text-lg font-semibold text-gray-900 mb-2">{zellige.doTitle}</h3>
               <p className="text-gray-700 leading-relaxed mb-4">{zellige.doText}</p>
               <Link
-                href="/contact"
+                href={lien("/contact")}
                 className="font-semibold underline underline-offset-4"
                 style={{ color: '#A33215' }}
               >
@@ -974,7 +979,7 @@ export default function MateriauxExpertises() {
               d&apos;entretien et de propreté des sols parmi les normes obligatoires, et impose aux riads des matériaux
               traditionnels : pierre, marbre, zellijs ou parquet en bois.
             </p>
-            <Link href="/classement-hotelier-maroc-etat-des-sols" className="font-semibold underline underline-offset-4" style={{ color: '#A33215' }}>
+            <Link href={lien("/classement-hotelier-maroc-etat-des-sols")} className="font-semibold underline underline-offset-4" style={{ color: '#A33215' }}>
               Ce que la réforme exige de vos sols
             </Link>
           </div>

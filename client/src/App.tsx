@@ -108,6 +108,38 @@ const pageSeoFr: Record<string, { title: string; description: string }> = {
   },
 };
 
+// Titre et description des pages anglaises. Doit rester identique a
+// pageSeoEn dans scripts/prerender.mjs : le pre-rendu pose ces valeurs dans le
+// HTML, SEOUpdater doit poser les memes apres hydratation. Sans cette table,
+// le navigateur remplacait le titre anglais de la page par le titre generique
+// du site, et Google, qui execute le javascript, voyait le second.
+const pageSeoEn: Record<string, { title: string; description: string }> = {
+  "/en/about": {
+    title: "About NanoProtects | Surface Care for Marrakech Hotels",
+    description: "Founded in Marrakech in 2019. We clean and protect bejmat, zellige, taza stone and marble for hotels, riads and private residences across Morocco.",
+  },
+  "/en/why-choose-us": {
+    title: "Why Hotels and Riads Choose NanoProtects | Marrakech",
+    description: "Scientific expertise, invisible protection maintained in cycles, discreet work inside operating establishments. Why hotels and riads in Marrakech work with us.",
+  },
+  "/en/our-method": {
+    title: "Our Method: Clean First, Then Protect | NanoProtects",
+    description: "Assessment, regenerative cleaning, then invisible nanotechnology protection maintained in cycles. Our three-stage method for traditional Moroccan surfaces.",
+  },
+  "/en/materials-expertise": {
+    title: "Materials We Treat | Bejmat, Zellige, Marble, Taza Stone",
+    description: "Each material reacts differently. How we treat bejmat, zellige, beldi cement tiles, taza stone, marble, masonry, wood and textiles in Marrakech.",
+  },
+  "/en/bejmat-cleaning-marrakech": {
+    title: "Bejmat Cleaning and Protection in Marrakech | NanoProtects",
+    description: "Deep cleaning, varnish stripping and invisible protection of bejmat floors for hotels and riads in Marrakech. Maintained in cycles, not promised in years.",
+  },
+  "/en/contact": {
+    title: "Free Assessment | Contact NanoProtects Marrakech",
+    description: "Request a free, no-obligation assessment for your bejmat, zellige, marble or taza stone surfaces. Reply within one working day.",
+  },
+};
+
 // SEO Updater : met à jour le title, la description, le canonical et lang selon la langue et la route active
 function SEOUpdater() {
   const { language } = useLanguage();
@@ -124,7 +156,7 @@ function SEOUpdater() {
     const canonicalUrl = canonicalRoute === '/' ? `${baseUrl}/` : `${baseUrl}${canonicalRoute}/`;
 
     // Titre et description : propres à la page en français, génériques sinon
-    const pageSeo = language === 'fr' ? pageSeoFr[route] : undefined;
+    const pageSeo = pageSeoEn[route] ?? (language === 'fr' ? pageSeoFr[route] : undefined);
     const title = pageSeo ? pageSeo.title : seo.title;
     const description = pageSeo ? pageSeo.description : seo.description;
 
@@ -189,6 +221,19 @@ function Router() {
         <Route path="/confirmation" component={Confirmation} />
         <Route path="/merci" component={Confirmation} />
         <Route path="/404" component={NotFound} />
+
+        {/* Adresses anglaises. Memes composants : seul le dictionnaire change,
+            pilote par LanguageProvider a partir du prefixe /en/. Cette liste
+            doit rester identique a EN_VERS_FR dans client/src/lib/langues.ts
+            et a routesEn dans scripts/prerender.mjs. */}
+        <Route path="/en/about" component={APropos} />
+        <Route path="/en/why-choose-us" component={PourquoiNousChoisir} />
+        <Route path="/en/our-method" component={NotreMethode} />
+        <Route path="/en/materials-expertise" component={MateriauxExpertises} />
+        <Route path="/en/bejmat-cleaning-marrakech" component={NettoyageBejmat} />
+        <Route path="/en/showroom" component={Showroom} />
+        <Route path="/en/contact" component={Contact} />
+
         {/* Final fallback route */}
         <Route component={NotFound} />
       </Switch>

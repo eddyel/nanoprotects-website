@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { Link } from 'wouter';
 import Navigation from '@/components/Navigation';
 import { useLanguage } from '@/contexts/LanguageContext';
+import { useLienLocalise } from '@/lib/langues';
 import type { Language } from '@/lib/translations';
 
 // Page dediee au nettoyage et a la protection du bejmat.
@@ -325,11 +326,15 @@ function toJsonLd(data: unknown): string {
 
 export default function NettoyageBejmat() {
   const { language } = useLanguage();
+  const lien = useLienLocalise();
   const c = content[language] ?? content.fr;
 
   // En francais, le titre est gere par SEOUpdater (App.tsx) pour rester identique au pre-rendu.
   useEffect(() => {
-    if (language === 'fr') return;
+    // Francais et anglais : le titre est pose par SEOUpdater (App.tsx), avec
+    // les memes valeurs que le pre-rendu. Les titres ci-dessous depassent
+    // 60 caracteres, longueur au-dela de laquelle Google coupe l'affichage.
+    if (language === 'fr' || language === 'en') return;
     document.title = c.docTitle;
   }, [language, c.docTitle]);
 
@@ -404,7 +409,7 @@ export default function NettoyageBejmat() {
 
             <div className="flex flex-col sm:flex-row gap-3 mb-10">
               <Link
-                href="/contact"
+                href={lien("/contact")}
                 className="btn-brand inline-flex items-center justify-center rounded-md px-6 py-3 font-semibold min-h-[44px]"
               >
                 {c.ctaDiagnostic}
@@ -572,7 +577,7 @@ export default function NettoyageBejmat() {
                 </li>
               ))}
             </ul>
-            <Link href="/showroom" className="font-semibold underline underline-offset-4" style={{ color: brand }}>
+            <Link href={lien("/showroom")} className="font-semibold underline underline-offset-4" style={{ color: brand }}>
               {c.worksLink}
             </Link>
           </div>
@@ -606,7 +611,7 @@ export default function NettoyageBejmat() {
                 en bon état d&apos;entretien et de propreté dans tous les espaces de l&apos;établissement.
               </p>
               <Link
-                href="/classement-hotelier-maroc-etat-des-sols"
+                href={lien("/classement-hotelier-maroc-etat-des-sols")}
                 className="font-semibold underline underline-offset-4"
                 style={{ color: brand }}
               >
@@ -616,7 +621,7 @@ export default function NettoyageBejmat() {
                 Les carreaux de ciment beldi posent une contrainte que le bejmat n&apos;a pas : leur motif vit dans
                 l&apos;épaisseur du carreau, donc l&apos;abrasion s&apos;y dose au dixième de millimètre.{' '}
                 <Link
-                  href="/renovation-carreaux-ciment-beldi-marrakech"
+                  href={lien("/renovation-carreaux-ciment-beldi-marrakech")}
                   className="font-semibold underline underline-offset-4"
                   style={{ color: brand }}
                 >
@@ -627,7 +632,7 @@ export default function NettoyageBejmat() {
                 Autre matériau, autre protocole : la pierre de Taza est un calcaire que l&apos;acide détruit, et sa
                 préparation ne ressemble pas à celle du bejmat.{' '}
                 <Link
-                  href="/renovation-pierre-de-taza-marrakech"
+                  href={lien("/renovation-pierre-de-taza-marrakech")}
                   className="font-semibold underline underline-offset-4"
                   style={{ color: brand }}
                 >
@@ -638,7 +643,7 @@ export default function NettoyageBejmat() {
                 Le marbre, lui, ne se salit pas : il se dépolit. Sa remise en état passe par le polissage puis la
                 cristallisation, et jamais par un produit acide.{' '}
                 <Link
-                  href="/renovation-marbre-marrakech"
+                  href={lien("/renovation-marbre-marrakech")}
                   className="font-semibold underline underline-offset-4"
                   style={{ color: brand }}
                 >
@@ -648,7 +653,7 @@ export default function NettoyageBejmat() {
               <p className="text-gray-700 mt-3">
                 Pour chiffrer et planifier l&apos;entretien, voir{' '}
                 <Link
-                  href="/temps-cycles-entretien-sols-hotellerie"
+                  href={lien("/temps-cycles-entretien-sols-hotellerie")}
                   className="font-semibold underline underline-offset-4"
                   style={{ color: brand }}
                 >
@@ -667,7 +672,7 @@ export default function NettoyageBejmat() {
             <p className="text-gray-700 mb-6">{c.finalText}</p>
             <div className="flex flex-col sm:flex-row gap-3 justify-center mb-6">
               <Link
-                href="/contact"
+                href={lien("/contact")}
                 className="btn-brand inline-flex items-center justify-center rounded-md px-6 py-3 font-semibold min-h-[44px]"
               >
                 {c.ctaDiagnostic}

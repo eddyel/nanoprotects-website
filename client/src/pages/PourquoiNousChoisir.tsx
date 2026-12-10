@@ -16,8 +16,10 @@ export default function PourquoiNousChoisir() {
 
   // SEO : title dynamique par langue
   useEffect(() => {
-    // En francais, le titre est gere par SEOUpdater (App.tsx) pour rester identique au pre-rendu.
-    if (language === 'fr') return;
+    // Francais et anglais : le titre est pose par SEOUpdater (App.tsx), avec
+    // les memes valeurs que le pre-rendu. Les titres ci-dessous depassent
+    // 60 caracteres, longueur au-dela de laquelle Google coupe l'affichage.
+    if (language === 'fr' || language === 'en') return;
     const pageTitles: Record<string, string> = {
       fr: 'Pourquoi Choisir NanoProtects – Expert Bejmat, Zellige & Surfaces Traditionnelles Marrakech',
       en: 'Why Choose NanoProtects – Bejmat, Zellige & Traditional Surface Expert Marrakech',

@@ -1,4 +1,5 @@
 import { Link, useLocation } from 'wouter';
+import { equivalent, normalise, ACCUEIL_EN } from '@/lib/langues';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { Menu, X } from 'lucide-react';
 import { SiFacebook, SiLinkedin, SiInstagram } from 'react-icons/si';
@@ -14,11 +15,25 @@ const AnimatePresence = lazy(() =>
 );
 
 export default function Navigation() {
-  const [location] = useLocation();
+  const [location, navigate] = useLocation();
   const { language, setLanguage, t } = useLanguage();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const mobileMenuRef = useRef<HTMLDivElement>(null);
+
+  // Changer de langue change d'adresse quand la page existe dans l'autre
+  // langue. Sans cela, un visiteur passe en anglais sur /a-propos/ obtenait
+  // bien la page anglaise, mais a une adresse francaise : rien de partageable,
+  // rien d'indexable, et un retour en arriere qui perdait la langue.
+  // Les pages sans version anglaise gardent l'ancien comportement : la langue
+  // change sur place, l'adresse ne bouge pas.
+  const changerLangue = useCallback((code: string) => {
+    const cible = code === 'en' ? equivalent(location, 'en')
+                : normalise(location).startsWith('/en') ? equivalent(location, 'fr')
+                : null;
+    setLanguage(code as any);
+    if (cible) navigate(cible + '/');
+  }, [location, setLanguage, navigate]);
 
   useEffect(() => {
     const handleScroll = () => setIsScrolled(window.scrollY > 50);
@@ -41,13 +56,25 @@ export default function Navigation() {
 
   const handleBackdropClick = useCallback(() => setMobileMenuOpen(false), []);
 
+  // Sur une page anglaise, le menu doit mener aux pages anglaises. Mesure du
+  // 10 dec. 2026 : sans cette conversion, un visiteur arrive sur /en/about/ et
+  // cliquant sur "Why Choose Us?" atterrissait sur la page francaise, et
+  // sortait de l'anglais au premier clic.
+  //
+  // Le showroom n'a pas encore de version anglaise : 48 legendes de photos y
+  // sont ecrites en francais. Son lien reste donc francais, ce que equivalent()
+  // traduit en renvoyant null.
+  const enAnglais = normalise(location).startsWith('/en');
+  const lien = (chemin: string) =>
+    (enAnglais ? equivalent(chemin, 'en') : null) ?? chemin;
+
   const menuItems = [
-    { path: '/pourquoi-nous-choisir', label: t.nav.hospitality },
-    { path: '/notre-methode', label: t.nav.materials },
-    { path: '/materiaux-expertises', label: t.nav.projects },
-    { path: '/showroom', label: t.nav.realizations },
-    { path: '/a-propos', label: t.nav.philosophy },
-    { path: '/contact', label: t.nav.contact },
+    { path: lien('/pourquoi-nous-choisir'), label: t.nav.hospitality },
+    { path: lien('/notre-methode'), label: t.nav.materials },
+    { path: lien('/materiaux-expertises'), label: t.nav.projects },
+    { path: lien('/showroom'), label: t.nav.realizations },
+    { path: lien('/a-propos'), label: t.nav.philosophy },
+    { path: lien('/contact'), label: t.nav.contact },
   ];
 
   // Deroulant Expertises, en francais uniquement : les pages materiau et le
@@ -98,7 +125,7 @@ export default function Navigation() {
       <div className="container">
         <div className="flex items-center justify-between h-20">
 
-          <Link href="/" className="logo-link flex items-center gap-2">
+          <Link href={enAnglais ? ACCUEIL_EN : "/"} className="logo-link flex items-center gap-2">
             <picture>
               <source srcSet="/images/nanoprotects-logo-new-1.webp" type="image/webp" />
               <img src="/images/nanoprotects-logo-new.png" alt="NanoProtects – Nettoyage Bejmat Zellige Marrakech" className="h-16 object-contain brightness-0 invert" loading="eager" width="423" height="112" decoding="sync" />
@@ -197,7 +224,7 @@ export default function Navigation() {
             <a href="https://www.linkedin.com/company/nanoprotects" target="_blank" rel="noopener noreferrer" className="text-white/80 hover:text-[#A75C16] transition-all duration-300 hover:scale-110 rounded p-1" aria-label="Visit NanoProtects on LinkedIn"><SiLinkedin className="w-6 h-6" aria-hidden="true" focusable="false" /></a>
             <a href="https://www.instagram.com/nanoprotects" target="_blank" rel="noopener noreferrer" className="text-white/80 hover:text-[#A75C16] transition-all duration-300 hover:scale-110 rounded p-1" aria-label="Visit NanoProtects on Instagram"><SiInstagram className="w-6 h-6" aria-hidden="true" focusable="false" /></a>
 
-            <Select value={language} onValueChange={(value) => setLanguage(value as any)}>
+            <Select value={language} onValueChange={changerLangue}>
               <SelectTrigger className="w-auto border-0 bg-transparent text-white hover:bg-white/10 focus:ring-0 px-3 py-1.5 h-auto"><SelectValue placeholder="Language" /></SelectTrigger>
               <SelectContent className="bg-secondary border-white/20">
                 {languages.map((lang) => (
@@ -292,7 +319,7 @@ export default function Navigation() {
                       </div>
 
                       <div className="pt-4">
-                        <Select value={language} onValueChange={(value) => { setLanguage(value as any); setMobileMenuOpen(false); }}>
+                        <Select value={language} onValueChange={(value) => { changerLangue(value); setMobileMenuOpen(false); }}>
                           <SelectTrigger className="w-full border border-white/20 bg-white/10 text-white focus:ring-0 py-2 min-h-[44px]"><SelectValue placeholder="Language" /></SelectTrigger>
                           <SelectContent className="bg-secondary border-white/20">
                             {languages.map((lang) => (

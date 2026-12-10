@@ -27,6 +27,68 @@ const canonicalTarget = {
   "/nos-realisations": "/showroom",
 };
 
+// ---------------------------------------------------------------------------
+// Adresses anglaises.
+//
+// Constat du 10 decembre 2026 : ?lang=en servait le titre francais et le
+// canonical francais. Les pages anglaises n'existaient donc pour aucun moteur,
+// et aucun lien vers une page anglaise n'etait partageable, alors que l'anglais
+// devance le francais dans les langues des visiteurs mesurees sur 28 jours.
+//
+// Ne figurent ici que les pages integralement traduites. Marbre, Pierre de
+// Taza, Carreaux Beldi, Classement Hotelier, Temps et Cycles et la page
+// d'accueil contiennent du francais ecrit en dur dans leur composant : leur
+// donner une adresse en /en/ publierait du francais sous une adresse anglaise.
+//
+// Cette table doit rester identique a EN_VERS_FR dans client/src/lib/langues.ts,
+// aux routes /en/ de client/src/App.tsx et au routeMap de entry-server.tsx.
+// ---------------------------------------------------------------------------
+const enVersFr = {
+  "/en/about":                     "/a-propos",
+  "/en/why-choose-us":             "/pourquoi-nous-choisir",
+  "/en/our-method":                "/notre-methode",
+  "/en/materials-expertise":       "/materiaux-expertises",
+  "/en/bejmat-cleaning-marrakech": "/nettoyage-bejmat-marrakech",
+  "/en/showroom":                  "/showroom",
+  "/en/contact":                   "/contact",
+};
+const frVersEn = Object.fromEntries(Object.entries(enVersFr).map(([en, fr]) => [fr, en]));
+const routesEn = Object.keys(enVersFr);
+
+// Titre et description de chaque page anglaise. Ecrits pour la recherche
+// anglophone, pas traduits mot a mot : un directeur d'hotel cherche
+// "bejmat cleaning marrakech", pas "nettoyage".
+const pageSeoEn = {
+  "/en/about": {
+    title: "About NanoProtects | Surface Care for Marrakech Hotels",
+    description: "Founded in Marrakech in 2019. We clean and protect bejmat, zellige, taza stone and marble for hotels, riads and private residences across Morocco.",
+  },
+  "/en/why-choose-us": {
+    title: "Why Hotels and Riads Choose NanoProtects | Marrakech",
+    description: "Scientific expertise, invisible protection maintained in cycles, discreet work inside operating establishments. Why hotels and riads in Marrakech work with us.",
+  },
+  "/en/our-method": {
+    title: "Our Method: Clean First, Then Protect | NanoProtects",
+    description: "Assessment, regenerative cleaning, then invisible nanotechnology protection maintained in cycles. Our three-stage method for traditional Moroccan surfaces.",
+  },
+  "/en/materials-expertise": {
+    title: "Materials We Treat | Bejmat, Zellige, Marble, Taza Stone",
+    description: "Each material reacts differently. How we treat bejmat, zellige, beldi cement tiles, taza stone, marble, masonry, wood and textiles in Marrakech.",
+  },
+  "/en/bejmat-cleaning-marrakech": {
+    title: "Bejmat Cleaning and Protection in Marrakech | NanoProtects",
+    description: "Deep cleaning, varnish stripping and invisible protection of bejmat floors for hotels and riads in Marrakech. Maintained in cycles, not promised in years.",
+  },
+  "/en/showroom": {
+    title: "Before and After | Our Work in Marrakech Riads and Hotels",
+    description: "Photo and video gallery of our work on bejmat, zellige, taza stone and marble in Marrakech riads and hotels. Visible results, lasting protection.",
+  },
+  "/en/contact": {
+    title: "Free Assessment | Contact NanoProtects Marrakech",
+    description: "Request a free, no-obligation assessment for your bejmat, zellige, marble or taza stone surfaces. Reply within one working day.",
+  },
+};
+
 // Titre et description par page (francais, langue du HTML pre-rendu).
 // L'accueil ("/") garde ceux du template index.html.
 // Ces textes doivent rester identiques a ceux de client/src/App.tsx.
@@ -304,13 +366,39 @@ function readMeta(html, key) {
   return m ? m[2] : null;
 }
 
+// Titre et description de la page, quelle que soit sa langue.
+const seoFor = (route) => pageSeoEn[route] || pageSeo[route];
+
+// Les trois balises hreflang d'une page qui existe dans les deux langues.
+// Le francais porte x-default : c'est la langue du marche principal, et c'est
+// vers elle que les moteurs envoient un visiteur dont la langue n'est ni
+// francaise ni anglaise. Une page sans equivalent ne recoit aucune balise :
+// une hreflang qui pointe vers une page inexistante est signalee en erreur
+// dans la Search Console.
+function hreflangFor(route) {
+  let fr, en;
+  if (enVersFr[route])      { en = route; fr = enVersFr[route]; }
+  else if (frVersEn[route]) { fr = route; en = frVersEn[route]; }
+  else return "";
+  const lien = (lang, chemin) =>
+    '  <link rel="alternate" hreflang="' + lang + '" href="' + SITE + chemin + '/" />';
+  return [lien("fr", fr), lien("en", en), lien("x-default", fr)].join("\n") + "\n";
+}
+
 function applyPageHead(html, route) {
   const url = canonicalFor(route);
   html = setCanonical(html, url);
   html = setMeta(html, "property", "og:url", url);
   html = setMeta(html, "name", "twitter:url", url);
 
-  const seo = pageSeo[route];
+  // Langue du document. Le gabarit est en francais ; une page anglaise doit
+  // l'annoncer, sinon moteurs et lecteurs d'ecran la traitent comme du francais.
+  if (enVersFr[route]) html = html.replace('<html lang="fr">', '<html lang="en">');
+
+  const liens = hreflangFor(route);
+  if (liens) html = html.replace("</head>", () => liens + "</head>");
+
+  const seo = seoFor(route);
   if (seo) {
     html = setTitle(html, seo.title);
     html = setMeta(html, "name", "description", seo.description);
@@ -332,9 +420,18 @@ function checkPageHead(html, route) {
   if (readCanonical(html) !== expected) problems.push("canonical attendu " + expected + " mais trouve " + readCanonical(html));
   if (count(/<title[\s>]/gi) !== 1) problems.push("le nombre de balises title est different de 1");
   if (readMeta(html, "og:url") !== expected) problems.push("og:url incorrect");
-  if (count(/hreflang=/gi) !== 0) problems.push("des balises hreflang sont encore presentes");
+  // Une page traduite porte exactement trois hreflang (fr, en, x-default),
+  // une page sans equivalent n'en porte aucune.
+  const hrefAttendues = hreflangFor(route) ? 3 : 0;
+  if (count(/hreflang=/gi) !== hrefAttendues) {
+    problems.push("balises hreflang : " + count(/hreflang=/gi) + " au lieu de " + hrefAttendues);
+  }
+  const langAttendue = enVersFr[route] ? "en" : "fr";
+  if (!html.includes('<html lang="' + langAttendue + '">')) {
+    problems.push("attribut lang du document attendu : " + langAttendue);
+  }
 
-  const seo = pageSeo[route];
+  const seo = seoFor(route);
   if (seo) {
     const t = html.match(/<title[^>]*>([\s\S]*?)<\/title>/i);
     if (!t || t[1] !== escText(seo.title)) problems.push("title incorrect");
@@ -471,7 +568,7 @@ async function run() {
   const template = fs.readFileSync(templatePath, "utf-8");
   let ok = 0, ko = 0, seoKo = 0;
 
-  for (const route of routes) {
+  for (const route of [...routes, ...routesEn]) {
     try {
       const appHtml = render(route);
       let html      = template.replace('<div id="root"></div>', '<div id="root">' + appHtml + '</div>');

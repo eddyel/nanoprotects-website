@@ -1,9 +1,11 @@
 import { useState, useRef, useEffect } from 'react';
 import { X, ChevronLeft, ChevronRight } from 'lucide-react';
-import { Link } from 'wouter';
+import { Link, useLocation } from 'wouter';
 import Navigation from '@/components/Navigation';
 import LazyImage from '@/components/LazyImage';
 import { useLanguage } from '@/contexts/LanguageContext';
+import { legendeTraduite } from '@/lib/legendes-showroom';
+import { equivalent, normalise } from '@/lib/langues';
 
 interface GalleryImage {
   id: string;
@@ -123,6 +125,7 @@ function vignette(src?: string): string {
 
 export default function Showroom() {
   const { t, language } = useLanguage();
+  const [chemin] = useLocation();
   const [selectedCategory, setSelectedCategory] = useState('Tous');
   const [selectedImage, setSelectedImage] = useState<GalleryImage | null>(null);
   const [isPlaying, setIsPlaying] = useState(false);
@@ -188,6 +191,20 @@ export default function Showroom() {
   const tx = (key: string, fallback: string): string =>
     (t.showroom[key as keyof typeof t.showroom] as string) || fallback;
 
+  // Legende d'une photo, dans l'ordre : cle de traduction si l'entree en a une,
+  // sinon table des legendes traduites, sinon la legende francaise de l'entree.
+  //
+  // Mesure du 10 dec. 2026 : 30 des 52 photos avaient ete ajoutees sans cle de
+  // traduction. La page anglaise du showroom affichait donc 54 fragments de
+  // texte francais sur 125, ce que Google traite comme un contenu trompeur.
+  const cle = (k: string): string | undefined =>
+    k ? (t.showroom[k as keyof typeof t.showroom] as string) : undefined;
+  const titreImage = (img: GalleryImage): string =>
+    cle(img.titleKey) || legendeTraduite(img.id, language)?.title || img.title;
+  const descImage = (img: GalleryImage): string =>
+    cle(img.descriptionKey) || legendeTraduite(img.id, language)?.description
+    || img.description || img.title;
+
   // Pages dediees par materiau, rendues en permanence dans le HTML.
   // Ajouter un materiau revient a ajouter un objet dans chaque langue.
   type MatLink = { href: string; label: string; text: string; cta: string };
@@ -225,7 +242,19 @@ export default function Showroom() {
       ],
     },
   };
-  const mat = matLinks[language] ?? matLinks.fr;
+  // Sur une page anglaise, les liens matiere visent la version anglaise quand
+  // elle existe. Les pages Pierre de Taza et Carreaux Beldi n'ont pas encore de
+  // version anglaise : leur lien reste francais, ce que equivalent() signale en
+  // renvoyant null. Mieux vaut un lien utile en francais qu'un lien absent.
+  const brut = matLinks[language] ?? matLinks.fr;
+  const enAnglais = normalise(chemin).startsWith('/en');
+  const mat = {
+    ...brut,
+    items: brut.items.map((it) => ({
+      ...it,
+      href: (enAnglais ? equivalent(it.href, 'en') : null) ?? it.href,
+    })),
+  };
 
   // Balisage des videos.
   // Sans VideoObject, Google ne sait pas qu'une video existe sur cette page :
@@ -237,8 +266,8 @@ export default function Showroom() {
     .map((img) => ({
       '@context': 'https://schema.org',
       '@type': 'VideoObject',
-      name: tx(img.titleKey, img.title),
-      description: tx(img.descriptionKey, img.description || img.title),
+      name: titreImage(img),
+      description: descImage(img),
       thumbnailUrl: [SITE + img.videoPoster],
       contentUrl: SITE + img.videoMp4,
       uploadDate: VIDEO_PUBLISHED,
@@ -284,8 +313,8 @@ export default function Showroom() {
         '@type': 'ImageObject',
         contentUrl: SITE + img.beforeImage,
         url: SITE + img.beforeImage,
-        name: tx(img.titleKey, img.title),
-        description: tx(img.descriptionKey, img.description || img.title),
+        name: titreImage(img),
+        description: descImage(img),
       })),
   };
 
@@ -335,7 +364,7 @@ export default function Showroom() {
               className="group cursor-pointer relative overflow-hidden rounded-lg shadow-lg hover:shadow-2xl transition-all w-full text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
               onClick={() => setSelectedImage(image)}
               onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setSelectedImage(image); } }}
-              aria-label={`View details of ${t.showroom[image.titleKey as keyof typeof t.showroom] || image.title}`}
+              aria-label={`View details of ${titreImage(image)}`}
             >
               {image.isVideo ? (
                 <div className="relative w-full h-64 bg-black">
@@ -356,21 +385,21 @@ export default function Showroom() {
                 <div className="relative w-full h-64 overflow-hidden">
                   <span className="absolute top-2.5 left-2.5 z-10 px-3 py-1.5 rounded text-xs font-semibold uppercase text-white bg-black/75">{t.showroom.labelBefore}</span>
                   <span className="absolute top-2.5 right-2.5 z-10 px-3 py-1.5 rounded text-xs font-semibold uppercase text-white bg-[rgba(163,50,21,0.9)]">{t.showroom.labelAfter}</span>
-                  <LazyImage src={vignette(image.beforeImage)} alt={`${t.showroom[image.titleKey as keyof typeof t.showroom] || image.title} - NanoProtects Marrakech`} className="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-300" />
+                  <LazyImage src={vignette(image.beforeImage)} alt={`${titreImage(image)} - NanoProtects Marrakech`} className="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-300" />
                 </div>
               ) : (
                 <div className="relative w-full h-64 overflow-hidden">
                   <span className="absolute top-2.5 left-2.5 z-10 px-3 py-1.5 rounded text-xs font-semibold uppercase text-white bg-black/75">{t.showroom.labelBefore}</span>
                   <span className="absolute top-2.5 right-2.5 z-10 px-3 py-1.5 rounded text-xs font-semibold uppercase text-white bg-[rgba(163,50,21,0.9)]">{t.showroom.labelAfter}</span>
-                  <LazyImage src={vignette(image.beforeImage)} alt={`${t.showroom[image.titleKey as keyof typeof t.showroom] || image.title} avant - NanoProtects`} className="w-full h-full object-cover" />
+                  <LazyImage src={vignette(image.beforeImage)} alt={`${titreImage(image)} avant - NanoProtects`} className="w-full h-full object-cover" />
                   <div className="absolute inset-0 flex items-center justify-center bg-black/40 group-hover:bg-black/50 transition">
                     <div className="text-white text-center"><div className="text-sm font-semibold">{t.showroom.clickToEnlarge}</div></div>
                   </div>
                 </div>
               )}
               <div className="p-4 bg-white">
-                <h3 className="font-semibold text-gray-800">{t.showroom[image.titleKey as keyof typeof t.showroom] || image.title}</h3>
-                <p className="text-sm text-gray-600">{t.showroom[image.descriptionKey as keyof typeof t.showroom] || image.description || image.title}</p>
+                <h3 className="font-semibold text-gray-800">{titreImage(image)}</h3>
+                <p className="text-sm text-gray-600">{descImage(image)}</p>
               </div>
             </button>
           ))}

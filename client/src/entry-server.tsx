@@ -38,6 +38,17 @@ const routeMap: Record<string, React.ComponentType> = {
   "/renovation-carreaux-ciment-beldi-marrakech": RenovationCarreauxBeldi,
   "/renovation-marbre-marrakech": RenovationMarbre,
   "/contact":               Contact,
+
+  // Adresses anglaises. Memes composants : LanguageProvider lit le prefixe
+  // /en/ dans le chemin et sert le dictionnaire anglais, cote serveur comme
+  // cote navigateur. Doit rester identique a EN_VERS_FR dans lib/langues.ts.
+  "/en/about":                    APropos,
+  "/en/why-choose-us":            PourquoiNousChoisir,
+  "/en/our-method":               NotreMethode,
+  "/en/materials-expertise":      MateriauxExpertises,
+  "/en/bejmat-cleaning-marrakech": NettoyageBejmat,
+  "/en/showroom":                 Showroom,
+  "/en/contact":                  Contact,
 };
 
 export function render(url: string): string {

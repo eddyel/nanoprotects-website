@@ -31,6 +31,21 @@
 # L'ordre compte : Netlify applique la premiere regle qui correspond.
 # ---------------------------------------------------------------------------
 
+# L'adresse /en/ n'a pas de page : l'accueil n'existe pas en anglais. Plutot
+# qu'un 404 pour quelqu'un qui tape ou devine /en/, on l'envoie sur la page
+# d'entree anglaise. Redirection permanente, donc sans contenu duplique.
+[[redirects]]
+  from = "/en"
+  to = "/en/about/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/en/"
+  to = "/en/about/"
+  status = 301
+  force = true
+
 [[redirects]]
   from = "/confirmation"
   to = "/index.html"
