@@ -34,6 +34,7 @@ const SUJETS: Record<string, string> = {
   '/nos-realisations': 'apres avoir vu vos realisations',
   '/classement-hotelier-maroc-etat-des-sols': 'au sujet du classement hotelier',
   '/temps-cycles-entretien-sols-hotellerie': 'au sujet des cycles d entretien',
+  '/chantiers-en-chiffres': 'apres avoir lu vos deux chantiers de reference',
 };
 
 /**
@@ -44,7 +45,25 @@ const SUJETS: Record<string, string> = {
  */
 const SANS_BOUTON = ['/contact', '/confirmation', '/merci'];
 
-const BASE = 'Bonjour, je vous contacte depuis votre site';
+/**
+ * Sujets des pages anglaises, et message d'ouverture par langue.
+ *
+ * Mesure du 10 decembre 2026 : depuis /en/about/, le message pre-rempli partait
+ * en francais. Un directeur d'exploitation anglophone envoyait donc un message
+ * qu'il ne comprenait pas lui-meme, au moment precis ou il prend contact.
+ */
+const SUJETS_EN: Record<string, string> = {
+  '/en/bejmat-cleaning-marrakech': 'about bejmat',
+  '/en/materials-expertise': 'about your expertise',
+  '/en/showroom': 'after seeing your work',
+  '/en/projects-in-figures': 'after reading about your two reference projects',
+  '/en/about': 'after reading about your company',
+  '/en/why-choose-us': 'after reading why hotels work with you',
+  '/en/our-method': 'about your method',
+};
+
+const BASE_FR = 'Bonjour, je vous contacte depuis votre site';
+const BASE_EN = 'Hello, I am contacting you from your website';
 
 export default function ContactDirect() {
   const [location] = useLocation();
@@ -52,15 +71,17 @@ export default function ContactDirect() {
 
   if (SANS_BOUTON.includes(chemin)) return null;
 
-  const sujet = SUJETS[chemin];
-  const texte = encodeURIComponent(sujet ? `${BASE} ${sujet}.` : `${BASE}.`);
+  const anglais = chemin === '/en' || chemin.startsWith('/en/');
+  const base = anglais ? BASE_EN : BASE_FR;
+  const sujet = anglais ? SUJETS_EN[chemin] : SUJETS[chemin];
+  const texte = encodeURIComponent(sujet ? `${base} ${sujet}.` : `${base}.`);
 
   return (
     <a
       href={`https://wa.me/${NUMERO}?text=${texte}`}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label="Nous écrire sur WhatsApp"
+      aria-label={anglais ? "Message us on WhatsApp" : "Nous écrire sur WhatsApp"}
       className="np-wa"
     >
       {/* Bulle de message pleine, dessinee ici. Ce n'est pas la marque

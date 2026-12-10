@@ -144,8 +144,10 @@ export default function Showroom() {
 
   // SEO — title dynamique par langue
   useEffect(() => {
-    // En francais, le titre est gere par SEOUpdater (App.tsx) pour rester identique au pre-rendu.
-    if (language === 'fr') return;
+    // Francais et anglais : le titre est pose par SEOUpdater (App.tsx), avec
+    // les memes valeurs que le pre-rendu. Les titres ci-dessous font 78 a 96
+    // caracteres, au-dela des 60 que Google affiche.
+    if (language === 'fr' || language === 'en') return;
     const pageTitles: Record<string, string> = {
       fr: 'Nos Réalisations – Avant/Après Bejmat, Zellige, Pierre Taza, Marbre | NanoProtects Marrakech',
       en: 'Our Projects – Before/After Bejmat, Zellige, Taza Stone, Marble | NanoProtects Marrakech',

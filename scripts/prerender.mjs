@@ -82,7 +82,7 @@ const pageSeoEn = {
     description: "Deep cleaning, varnish stripping and invisible protection of bejmat floors for hotels and riads in Marrakech. Maintained in cycles, not promised in years.",
   },
   "/en/showroom": {
-    title: "Before and After | Our Work in Marrakech Riads and Hotels",
+    title: "Before and After | Our Work in Marrakech Riads",
     description: "Photo and video gallery of our work on bejmat, zellige, taza stone and marble in Marrakech riads and hotels. Visible results, lasting protection.",
   },
   "/en/projects-in-figures": {
@@ -112,7 +112,7 @@ const pageSeo = {
     description: "Décapage, ponçage humide et protection des carreaux de ciment beldi à Marrakech. Le motif est dans l’épaisseur : l’abrasion se dose. Hôtels et riads.",
   },
   "/renovation-marbre-marrakech": {
-    title: "Rénovation et cristallisation du marbre à Marrakech | NanoProtects",
+    title: "Rénovation du marbre à Marrakech | NanoProtects",
     description: "Retrait du tartre, polissage, cristallisation et protection du marbre à Marrakech. Sols, plans vasques, tables et fontaines. Hôtels, riads et résidences.",
   },
   "/renovation-pierre-de-taza-marrakech": {
@@ -124,7 +124,7 @@ const pageSeo = {
     description: "Cadences de référence du secteur en mètres et minutes : temps de nettoyage au 100 m², temps par chambre, cycles et fréquences en hôtellerie.",
   },
   "/materiaux-expertises": {
-    title: "Nettoyage Bejmat, Zellige, Pierre Taza, Marbre | NanoProtects",
+    title: "Bejmat, Zellige, Pierre de Taza, Marbre | NanoProtects",
     description: "Nettoyage et protection nano du bejmat, zellige, carreaux beldi, pierre de Taza et marbre. Solutions durables pour hôtels et riads à Marrakech.",
   },
   "/showroom": {
@@ -136,7 +136,7 @@ const pageSeo = {
     description: "Galerie avant/après de nos interventions en riads et hôtels à Marrakech : bejmat, zellige, pierre de Taza, marbre. Résultats visibles, protection durable.",
   },
   "/notre-methode": {
-    title: "Notre Méthode : Nettoyage puis Protection Nano | NanoProtects",
+    title: "Notre méthode : nettoyer, puis protéger | NanoProtects",
     description: "Diagnostic, nettoyage régénérant puis protection nanotechnologique invisible, entretenue par cycles. Découvrez notre méthode en trois étapes.",
   },
   "/pourquoi-nous-choisir": {

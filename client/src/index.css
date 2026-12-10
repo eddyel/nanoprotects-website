@@ -698,3 +698,29 @@
     display: none;
   }
 }
+
+/* ---------------------------------------------------------------------------
+   Panneau du menu mobile.
+
+   Mesure du 10 decembre 2026 : le panneau mesurait 1 017 px de haut dans une
+   fenetre de 844 px, en position relative a l'interieur d'un bandeau fixe. Ni
+   la page ni le panneau ne defilaient : 254 px etaient simplement hors
+   d'atteinte, et avec eux les entrees "A Propos", "Contact", le selecteur de
+   langue et les trois liens sociaux. Sur un Android de 640 px, dix elements
+   etaient perdus, dont "Nos Realisations".
+
+   "Contact" inaccessible depuis le menu, sur 60,8 % du trafic, etait le defaut
+   le plus couteux du site.
+
+   100dvh et non 100vh : sur mobile, vh ignore la barre d'adresse du navigateur
+   et donne une hauteur superieure a la zone reellement visible.
+   overscroll-behavior empeche le defilement de se propager a la page une fois
+   le bas du menu atteint.
+   --------------------------------------------------------------------------- */
+.np-menu-mobile {
+  max-height: calc(100vh - 5rem);
+  max-height: calc(100dvh - 5rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}

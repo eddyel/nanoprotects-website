@@ -73,7 +73,7 @@ const pageSeoFr: Record<string, { title: string; description: string }> = {
     description: "Décapage, ponçage humide et protection des carreaux de ciment beldi à Marrakech. Le motif est dans l’épaisseur : l’abrasion se dose. Hôtels et riads.",
   },
   "/renovation-marbre-marrakech": {
-    title: "Rénovation et cristallisation du marbre à Marrakech | NanoProtects",
+    title: "Rénovation du marbre à Marrakech | NanoProtects",
     description: "Retrait du tartre, polissage, cristallisation et protection du marbre à Marrakech. Sols, plans vasques, tables et fontaines. Hôtels, riads et résidences.",
   },
   "/renovation-pierre-de-taza-marrakech": {
@@ -81,7 +81,7 @@ const pageSeoFr: Record<string, { title: string; description: string }> = {
     description: "Décapage, ponçage humide et protection des sols en pierre de Taza à Marrakech. Méthode à l’eau, sans décapant chimique, pour hôtels et riads.",
   },
   "/materiaux-expertises": {
-    title: "Nettoyage Bejmat, Zellige, Pierre Taza, Marbre | NanoProtects",
+    title: "Bejmat, Zellige, Pierre de Taza, Marbre | NanoProtects",
     description: "Nettoyage et protection nano du bejmat, zellige, carreaux beldi, pierre de Taza et marbre. Solutions durables pour hôtels et riads à Marrakech.",
   },
   "/showroom": {
@@ -93,7 +93,7 @@ const pageSeoFr: Record<string, { title: string; description: string }> = {
     description: "Galerie avant/après de nos interventions en riads et hôtels à Marrakech : bejmat, zellige, pierre de Taza, marbre. Résultats visibles, protection durable.",
   },
   "/notre-methode": {
-    title: "Notre Méthode : Nettoyage puis Protection Nano | NanoProtects",
+    title: "Notre méthode : nettoyer, puis protéger | NanoProtects",
     description: "Diagnostic, nettoyage régénérant puis protection nanotechnologique invisible, entretenue par cycles. Découvrez notre méthode en trois étapes.",
   },
   "/pourquoi-nous-choisir": {
@@ -143,6 +143,10 @@ const pageSeoEn: Record<string, { title: string; description: string }> = {
   "/en/projects-in-figures": {
     title: "Two Projects in Figures | NanoProtects Marrakech",
     description: "5,500 m² across five materials in two months, and 4,300 m² of textiles in 21 days, both in establishments that stayed open. Our reference projects.",
+  },
+  "/en/showroom": {
+    title: "Before and After | Our Work in Marrakech Riads",
+    description: "Photo and video gallery of our work on bejmat, zellige, taza stone and marble in Marrakech riads and hotels. Visible results, lasting protection.",
   },
   "/en/contact": {
     title: "Free Assessment | Contact NanoProtects Marrakech",

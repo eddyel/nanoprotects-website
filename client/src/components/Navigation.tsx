@@ -248,7 +248,7 @@ export default function Navigation() {
       {/* Menu mobile — framer-motion chargé en lazy uniquement ici */}
       {mobileMenuOpen && (
         <Suspense fallback={
-          <div className="lg:hidden bg-secondary border-t border-white/10 relative z-50">
+          <div className="lg:hidden bg-secondary border-t border-white/10 relative z-50 np-menu-mobile">
             <div className="container py-4">
               {menuItems.map((item) => (
                 <Link key={item.path} href={item.path} className="block text-lg py-3 px-4 rounded text-white/90" onClick={() => setMobileMenuOpen(false)}>
@@ -278,7 +278,7 @@ export default function Navigation() {
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -10 }}
                     transition={{ duration: 0.2, ease: 'easeOut' }}
-                    className="lg:hidden bg-secondary border-t border-white/10 relative z-50"
+                    className="lg:hidden bg-secondary border-t border-white/10 relative z-50 np-menu-mobile"
                   >
                     <div className="container py-4 space-y-3">
                       <div className="flex flex-col space-y-2">
