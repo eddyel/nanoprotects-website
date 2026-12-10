@@ -17,6 +17,7 @@ import RenovationPierreTaza from "./pages/RenovationPierreTaza";
 import RenovationCarreauxBeldi from "./pages/RenovationCarreauxBeldi";
 import RenovationMarbre      from "./pages/RenovationMarbre";
 import Contact              from "./pages/Contact";
+import ChantiersEnChiffres from "./pages/ChantiersEnChiffres";
 // Monte ici aussi, et pas seulement dans App.tsx : le rendu serveur appelle
 // la page seule. Sans cette ligne, le bouton de contact n'existerait pas dans
 // le HTML pre-rendu, donc ni pour les moteurs, ni avant que le JavaScript
@@ -39,6 +40,7 @@ const routeMap: Record<string, React.ComponentType> = {
   "/renovation-carreaux-ciment-beldi-marrakech": RenovationCarreauxBeldi,
   "/renovation-marbre-marrakech": RenovationMarbre,
   "/contact":               Contact,
+  "/chantiers-en-chiffres": ChantiersEnChiffres,
 
   // Adresses anglaises. Memes composants : LanguageProvider lit le prefixe
   // /en/ dans le chemin et sert le dictionnaire anglais, cote serveur comme
@@ -49,6 +51,7 @@ const routeMap: Record<string, React.ComponentType> = {
   "/en/materials-expertise":      MateriauxExpertises,
   "/en/bejmat-cleaning-marrakech": NettoyageBejmat,
   "/en/showroom":                 Showroom,
+  "/en/projects-in-figures":      ChantiersEnChiffres,
   "/en/contact":                  Contact,
 };
 

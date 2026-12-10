@@ -89,7 +89,7 @@ const methode: { numero: string; titre: string; texte: string }[] = [
     numero: '3',
     titre: 'Protection',
     texte:
-      'Application d’une protection hydrofuge et oléofuge non filmogène : elle pénètre dans le support au lieu de former un film en surface, donc la matière continue de respirer et garde son aspect d’origine. Elle s’entretient par cycles plutôt qu’elle ne s’épuise : sur un sol d’exploitation intensive, une première intervention à 24 mois, puis tous les 36 mois.',
+      'Application d’une protection hydrofuge et oléofuge non filmogène : elle pénètre dans le support au lieu de former un film en surface, donc la matière continue de respirer et garde son aspect d’origine. Nous l’estimons à 3 à 5 ans selon le passage et l’exposition.',
   },
 ];
 
@@ -100,7 +100,7 @@ const faq: { q: string; a: string }[] = [
   },
   {
     q: 'Combien de temps dure la protection ?',
-    a: 'Elle ne s’arrête pas d’un coup, elle s’entretient. La durée réelle dépend du passage, de l’exposition, intérieure ou extérieure, au soleil et à l’eau, et de l’entretien courant. Sur bejmat, le premier entretien intervient à 24 mois, puis tous les 36 mois. Sur marbre, la cristallisation se refait une fois par an.',
+    a: 'Nous l’estimons à 3 à 5 ans. La durée réelle dépend du passage, de l’exposition, intérieure ou extérieure, au soleil et à l’eau, et de l’entretien courant. Sur bejmat, le premier entretien intervient à 24 mois, puis tous les 36 mois. Sur marbre, la cristallisation se refait une fois par an.',
   },
   {
     q: 'Est-ce que la protection change l’aspect du sol ?',
@@ -217,13 +217,13 @@ export default function Home() {
 
         <div className="absolute bottom-4 left-0 right-0 z-10 flex justify-center items-center gap-6 md:gap-8 md:bottom-2">
           <a href="https://web.facebook.com/NanoProtects" target="_blank" rel="noopener noreferrer" className="text-white/75 hover:text-[#A75C16] transition-all duration-300 hover:scale-110 p-1" aria-label="Visit NanoProtects on Facebook">
-            <SiFacebook className="w-7 h-7" aria-hidden="true" focusable="false" />
+            <SiFacebook className="w-7 h-7" />
           </a>
           <a href="https://www.linkedin.com/company/nanoprotects" target="_blank" rel="noopener noreferrer" className="text-white/75 hover:text-[#A75C16] transition-all duration-300 hover:scale-110 p-1" aria-label="Visit NanoProtects on LinkedIn">
-            <SiLinkedin className="w-7 h-7" aria-hidden="true" focusable="false" />
+            <SiLinkedin className="w-7 h-7" />
           </a>
           <a href="https://www.instagram.com/nanoprotects" target="_blank" rel="noopener noreferrer" className="text-white/75 hover:text-[#A75C16] transition-all duration-300 hover:scale-110 p-1" aria-label="Visit NanoProtects on Instagram">
-            <SiInstagram className="w-7 h-7" aria-hidden="true" focusable="false" />
+            <SiInstagram className="w-7 h-7" />
           </a>
         </div>
       </section>
@@ -342,56 +342,47 @@ export default function Home() {
 
           {/* Reference chiffree. Remontee en 3e position le 10 dec. 2026 : la
               section etait 6e sur 8, a 67 % de la page, soit huit ecrans de
-              defilement sur mobile ou se trouvent 60,8 % des visiteurs. La
-              preuve arrive desormais juste apres le principe, avant le
-              catalogue des matieres et la methode.
-              L'ancre np-ancre menage la hauteur du bandeau fixe. */}
+              defilement sur mobile ou se trouvent 60,8 % des visiteurs.
+              Le detail des deux chantiers vit sur /chantiers-en-chiffres, qui a
+              sa propre adresse indexable et existe en anglais : repeter ici le
+              texte integral creerait un doublon entre deux pages du site. */}
           <section id="chantiers" className="np-ancre py-14 px-4 md:px-8">
             <div className="max-w-5xl mx-auto">
               <h2 className="font-display text-2xl md:text-3xl font-bold mb-6" style={{ color: BRAND }}>
                 Deux chantiers, en chiffres
               </h2>
-              <div className="max-w-3xl space-y-5">
-                {/* Chantier cinq matieres. Il demontre ce que la page affirme plus
-                    haut : qu un geste qui convient au marbre detruit un carreau de
-                    ciment. Les reperes trop signants (pavillons, hammam, salle de
-                    sport) sont volontairement remplaces par des formulations plus
-                    larges, l etablissement n ayant pas donne d accord ecrit. */}
-                <div className="rounded-lg p-6 md:p-8" style={cardStyle}>
-                  <p className="text-gray-800 text-lg leading-relaxed mb-4">
-                    <strong>5 500 m² rénovés et protégés en deux mois, dans un Relais &amp; Châteaux resté ouvert.</strong>
-                  </p>
-                  <p className="text-gray-800 leading-relaxed mb-4">
-                    Cinq matériaux, cinq protocoles. Pierre de Taza sur la voie pavée carrossable et les chemins de
-                    circulation extérieurs. Bejmat sur la zone de restauration extérieure. Marbre sur une partie de la
-                    plage de la piscine principale, les consoles intérieures et extérieures et les espaces humides.
-                    Pierre blanche sur les plages des piscines secondaires et une autre partie de la plage principale.
-                    Carreaux beldi sur la majeure partie de la plage principale et les espaces communs intérieurs.
-                  </p>
-                  <p className="text-gray-800 leading-relaxed">
-                    Aucune de ces cinq surfaces ne se traite comme sa voisine.
-                  </p>
-                </div>
-                <div className="rounded-lg p-6 md:p-8" style={cardStyle}>
-                  <p className="text-gray-800 text-lg leading-relaxed">
-                    <strong>4 300 m² de textile traités en 21 jours dans un palace de Marrakech en exploitation.</strong>{' '}
-                    Tentures, mobilier tapissé des suites et des villas, moquettes de tous les couloirs. Nettoyage sur
-                    site par injection-extraction, sans démontage, avec séchage rapide pour que les chambres reviennent
-                    en exploitation au plus vite.
-                  </p>
-                </div>
+              <div className="rounded-lg p-6 md:p-8 max-w-3xl" style={cardStyle}>
+                <p className="text-gray-800 text-lg leading-relaxed mb-4">
+                  <strong>5 500 m² rénovés et protégés en deux mois, dans un Relais &amp; Châteaux resté ouvert.</strong>{' '}
+                  Cinq matériaux, cinq protocoles, sur la voie carrossable, les plages de piscine, les espaces de
+                  restauration et les espaces humides.
+                </p>
+                <p className="text-gray-800 text-lg leading-relaxed mb-5">
+                  <strong>4 300 m² de textile traités en 21 jours dans un palace de Marrakech en exploitation.</strong>{' '}
+                  Tentures, mobilier tapissé des suites et des villas, moquettes de tous les couloirs, nettoyés sur
+                  site sans démontage.
+                </p>
                 <p className="text-sm text-gray-600">
                   Nous ne nommons pas nos clients sans leur accord écrit. Les références nominatives sont
                   communiquées sur demande, après autorisation de l’établissement.
                 </p>
               </div>
-              <Link
-                href="/showroom"
-                className="inline-block mt-7 font-bold underline underline-offset-4"
-                style={{ color: BRAND }}
-              >
-                Voir nos réalisations en photos et en vidéo &rarr;
-              </Link>
+              <div className="flex flex-wrap gap-6 mt-7">
+                <Link
+                  href="/chantiers-en-chiffres"
+                  className="font-bold underline underline-offset-4"
+                  style={{ color: BRAND }}
+                >
+                  Le détail des deux chantiers &rarr;
+                </Link>
+                <Link
+                  href="/showroom"
+                  className="font-bold underline underline-offset-4"
+                  style={{ color: BRAND }}
+                >
+                  Voir nos réalisations en photos et en vidéo &rarr;
+                </Link>
+              </div>
             </div>
           </section>
 

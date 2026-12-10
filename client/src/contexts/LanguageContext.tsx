@@ -32,7 +32,15 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
       return;
     }
     const saved = localStorage.getItem('nanoprotects-language') as Language;
-    if (saved && ['fr', 'ar', 'es', 'en'].includes(saved)) {
+    // L'anglais a ses propres adresses depuis le 10 decembre 2026. Une
+    // preference anglaise memorisee ne s'applique donc plus a une adresse
+    // francaise : elle produisait une page hybride, navigation en anglais et
+    // contenu en francais, puisque les pages sans version anglaise ont leur
+    // texte ecrit en dur. Mieux vaut une page entierement francaise qu'une
+    // page a moitie traduite. L'arabe et l'espagnol n'ont pas d'adresses et
+    // restent donc pilotes par la preference.
+    if (saved === 'en') return;
+    if (saved && ['fr', 'ar', 'es'].includes(saved)) {
       setLanguageState(saved);
       document.documentElement.dir = saved === 'ar' ? 'rtl' : 'ltr';
       document.documentElement.lang = saved;

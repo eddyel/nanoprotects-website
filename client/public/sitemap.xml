@@ -141,4 +141,18 @@
     <priority>0.7</priority>
   </url>
 
+  <url>
+    <loc>https://nanoprotects.com/chantiers-en-chiffres/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://nanoprotects.com/en/projects-in-figures/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
 </urlset>

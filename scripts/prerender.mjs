@@ -19,6 +19,7 @@ const routes = [
   "/renovation-carreaux-ciment-beldi-marrakech",
   "/renovation-marbre-marrakech",
   "/showroom", "/nos-realisations", "/contact",
+  "/chantiers-en-chiffres",
 ];
 
 // Pages alias : meme contenu qu'une autre page, canonical vers la page principale.
@@ -50,6 +51,7 @@ const enVersFr = {
   "/en/materials-expertise":       "/materiaux-expertises",
   "/en/bejmat-cleaning-marrakech": "/nettoyage-bejmat-marrakech",
   "/en/showroom":                  "/showroom",
+  "/en/projects-in-figures":       "/chantiers-en-chiffres",
   "/en/contact":                   "/contact",
 };
 const frVersEn = Object.fromEntries(Object.entries(enVersFr).map(([en, fr]) => [fr, en]));
@@ -82,6 +84,10 @@ const pageSeoEn = {
   "/en/showroom": {
     title: "Before and After | Our Work in Marrakech Riads and Hotels",
     description: "Photo and video gallery of our work on bejmat, zellige, taza stone and marble in Marrakech riads and hotels. Visible results, lasting protection.",
+  },
+  "/en/projects-in-figures": {
+    title: "Two Projects in Figures | NanoProtects Marrakech",
+    description: "5,500 m² across five materials in two months, and 4,300 m² of textiles in 21 days, both in establishments that stayed open. Our reference projects.",
   },
   "/en/contact": {
     title: "Free Assessment | Contact NanoProtects Marrakech",
@@ -145,6 +151,10 @@ const pageSeo = {
     title: "Diagnostic Gratuit Nano-Protection | Contact NanoProtects",
     description: "Demandez votre diagnostic gratuit et sans engagement pour vos surfaces : bejmat, zellige, marbre, pierre de Taza. Réponse sous 24 heures ouvrées.",
   },
+ "/chantiers-en-chiffres": {
+   title: "Deux chantiers en chiffres | NanoProtects Marrakech",
+   description: "5 500 m² en cinq matériaux en deux mois, et 4 300 m² de textile en 21 jours, dans des établissements restés ouverts. Nos chantiers de référence.",
+ },
 };
 
 // Contenus qui doivent obligatoirement se trouver dans le HTML pre-rendu de la page.
@@ -426,6 +436,18 @@ function checkPageHead(html, route) {
   if (count(/hreflang=/gi) !== hrefAttendues) {
     problems.push("balises hreflang : " + count(/hreflang=/gi) + " au lieu de " + hrefAttendues);
   }
+  // Une page anglaise ne doit contenir ni caracteres arabes ni marqueurs
+  // espagnols. Mesure du 10 dec. 2026 : cinq cles du dictionnaire etaient
+  // decalees d'un bloc (fr, ar, es, en au lieu de fr, en, ar, es), ce qui
+  // affichait "Ceramica" et une legende entiere en espagnol sur la page
+  // anglaise du showroom. Le build s'arrete desormais si cela se reproduit.
+  if (enVersFr[route]) {
+    const texte = html.replace(/<script[\s\S]*?<\/script>/gi, "").replace(/<[^>]+>/g, " ");
+    if (/[\u0600-\u06FF]/.test(texte)) problems.push("caracteres arabes sur une page anglaise");
+    const esp = texte.match(/\b(Cer\u00e1mica|Prueba de agua|Playa de Piscina|limpieza|protecci\u00f3n)\b/gi);
+    if (esp) problems.push("espagnol sur une page anglaise : " + [...new Set(esp)].join(", "));
+  }
+
   const langAttendue = enVersFr[route] ? "en" : "fr";
   if (!html.includes('<html lang="' + langAttendue + '">')) {
     problems.push("attribut lang du document attendu : " + langAttendue);

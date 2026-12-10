@@ -26,6 +26,7 @@ const RenovationPierreTaza = lazy(() => import("./pages/RenovationPierreTaza"));
 const RenovationCarreauxBeldi = lazy(() => import("./pages/RenovationCarreauxBeldi"));
 const RenovationMarbre = lazy(() => import("./pages/RenovationMarbre"));
 const Contact = lazy(() => import("./pages/Contact"));
+const ChantiersEnChiffres = lazy(() => import("./pages/ChantiersEnChiffres"));
 const Confirmation = lazy(() => import("./pages/Confirmation"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 
@@ -107,6 +108,10 @@ const pageSeoFr: Record<string, { title: string; description: string }> = {
     title: "Diagnostic Gratuit Nano-Protection | Contact NanoProtects",
     description: "Demandez votre diagnostic gratuit et sans engagement pour vos surfaces : bejmat, zellige, marbre, pierre de Taza. Réponse sous 24 heures ouvrées.",
   },
+  "/chantiers-en-chiffres": {
+    title: "Deux chantiers en chiffres | NanoProtects Marrakech",
+    description: "5 500 m² en cinq matériaux en deux mois, et 4 300 m² de textile en 21 jours, dans des établissements restés ouverts. Nos chantiers de référence.",
+  },
 };
 
 // Titre et description des pages anglaises. Doit rester identique a
@@ -134,6 +139,10 @@ const pageSeoEn: Record<string, { title: string; description: string }> = {
   "/en/bejmat-cleaning-marrakech": {
     title: "Bejmat Cleaning and Protection in Marrakech | NanoProtects",
     description: "Deep cleaning, varnish stripping and invisible protection of bejmat floors for hotels and riads in Marrakech. Maintained in cycles, not promised in years.",
+  },
+  "/en/projects-in-figures": {
+    title: "Two Projects in Figures | NanoProtects Marrakech",
+    description: "5,500 m² across five materials in two months, and 4,300 m² of textiles in 21 days, both in establishments that stayed open. Our reference projects.",
   },
   "/en/contact": {
     title: "Free Assessment | Contact NanoProtects Marrakech",
@@ -219,6 +228,7 @@ function Router() {
         <Route path="/renovation-carreaux-ciment-beldi-marrakech" component={RenovationCarreauxBeldi} />
         <Route path="/renovation-marbre-marrakech" component={RenovationMarbre} />
         <Route path="/contact" component={Contact} />
+        <Route path="/chantiers-en-chiffres" component={ChantiersEnChiffres} />
         <Route path="/confirmation" component={Confirmation} />
         <Route path="/merci" component={Confirmation} />
         <Route path="/404" component={NotFound} />
@@ -233,6 +243,7 @@ function Router() {
         <Route path="/en/materials-expertise" component={MateriauxExpertises} />
         <Route path="/en/bejmat-cleaning-marrakech" component={NettoyageBejmat} />
         <Route path="/en/showroom" component={Showroom} />
+        <Route path="/en/projects-in-figures" component={ChantiersEnChiffres} />
         <Route path="/en/contact" component={Contact} />
 
         {/* Final fallback route */}

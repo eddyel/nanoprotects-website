@@ -636,39 +636,61 @@
 }
 
 /* ---------------------------------------------------------------------------
-   Rappel chiffre des chantiers, en bas des pages de lecture.
+   Rappel des deux chantiers, en bas des pages de lecture.
 
-   Une ligne, pas un encadre : la phrase doit porter le fait pour qui ne clique
-   pas, sans devenir un bandeau publicitaire repete de page en page.
+   La premiere version etait une simple ligne de texte gris, jugee invisible a
+   l'usage. Le chiffre porte desormais la lecture : c'est lui qu'on retient, et
+   c'est lui qui donne envie d'ouvrir la page.
    --------------------------------------------------------------------------- */
 .np-rappel {
-  padding: 1.75rem 1rem 2.5rem;
-  background: rgba(167, 92, 22, 0.07);
+  padding: 2.5rem 1rem 3rem;
+  background: rgba(167, 92, 22, 0.1);
+  border-top: 1px solid rgba(167, 92, 22, 0.2);
 }
-.np-rappel p {
-  max-width: 64rem;
+.np-rappel-boite {
+  max-width: 44rem;
   margin: 0 auto;
-  color: #3f3f46;
-  font-size: 0.95rem;
-  line-height: 1.7;
   text-align: center;
 }
-.np-rappel a {
+.np-rappel-chiffre {
+  font-size: 2.75rem;
+  line-height: 1.05;
+  font-weight: 800;
   color: #a33215;
-  font-weight: 600;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  white-space: nowrap;
+  letter-spacing: -0.02em;
+  margin: 0 0 0.5rem;
 }
-.np-rappel a:hover {
-  color: #7a3f0f;
+.np-rappel-texte {
+  color: #3f3f46;
+  font-size: 1.05rem;
+  line-height: 1.6;
+  margin: 0 0 1.25rem;
+}
+.np-rappel-texte strong {
+  color: #27272a;
+}
+.np-rappel-lien {
+  display: inline-block;
+  min-height: 48px;
+  padding: 0.85rem 1.6rem;
+  border-radius: 0.375rem;
+  background: #a33215;
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.15s ease;
+}
+.np-rappel-lien:hover,
+.np-rappel-lien:focus-visible {
+  background: #7a3f0f;
+  color: #fff;
 }
 @media (min-width: 768px) {
   .np-rappel {
-    padding: 2rem 2rem 2.75rem;
+    padding: 3rem 2rem 3.5rem;
   }
-  .np-rappel p {
-    font-size: 1rem;
+  .np-rappel-chiffre {
+    font-size: 3.5rem;
   }
 }
 @media print {

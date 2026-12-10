@@ -26,6 +26,7 @@ export const EN_VERS_FR: Record<string, string> = {
   '/en/materials-expertise': '/materiaux-expertises',
   '/en/bejmat-cleaning-marrakech': '/nettoyage-bejmat-marrakech',
   '/en/showroom': '/showroom',
+  '/en/projects-in-figures': '/chantiers-en-chiffres',
   '/en/contact': '/contact',
 };
 

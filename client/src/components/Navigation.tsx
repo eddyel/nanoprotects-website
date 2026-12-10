@@ -28,11 +28,16 @@ export default function Navigation() {
   // Les pages sans version anglaise gardent l'ancien comportement : la langue
   // change sur place, l'adresse ne bouge pas.
   const changerLangue = useCallback((code: string) => {
-    const cible = code === 'en' ? equivalent(location, 'en')
-                : normalise(location).startsWith('/en') ? equivalent(location, 'fr')
-                : null;
+    if (code === 'en') {
+      // L'anglais vit a ses propres adresses. Si la page courante n'en a pas,
+      // on conduit vers le point d'entree anglais plutot que de laisser un
+      // bouton sans effet ou d'afficher une page a moitie traduite.
+      navigate((equivalent(location, 'en') ?? ACCUEIL_EN) + '/');
+      return;
+    }
+    const retour = normalise(location).startsWith('/en') ? equivalent(location, 'fr') : null;
     setLanguage(code as any);
-    if (cible) navigate(cible + '/');
+    if (retour) navigate(retour + '/');
   }, [location, setLanguage, navigate]);
 
   useEffect(() => {

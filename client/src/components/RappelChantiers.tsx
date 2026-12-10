@@ -1,38 +1,50 @@
 import { useLocation } from 'wouter';
+import { Link } from 'wouter';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { normalise } from '@/lib/langues';
 
 /**
- * Rappel chiffre des deux chantiers, avec lien vers la section de l'accueil.
+ * Rappel des deux chantiers de reference, en bas des pages de lecture.
  *
- * Mesure du 10 decembre 2026 : la section "Deux chantiers, en chiffres" etait
- * 6e sur 8 et n'avait aucun identifiant d'ancrage. Aucune autre page n'y
- * renvoyait, et personne ne la trouvait.
- *
- * Une ligne et non un encadre : treize pages portant le meme bloc visuel
- * deviendraient du remplissage. La phrase porte le fait meme si personne ne
- * clique, ce qui est l'essentiel.
+ * Premiere version du 10 decembre 2026 : une ligne de texte gris au bas de la
+ * page. Jugee "bien trop timide, pratiquement invisible" a l'usage, et elle
+ * renvoyait vers /#chantiers, c'est-a-dire en haut de la page d'accueil, le
+ * visiteur devant ensuite faire defiler pour trouver l'information. Deux
+ * defauts corriges ici : le bloc se voit, et le lien mene a une page dediee
+ * qui s'ouvre directement sur le contenu attendu.
  *
  * Pages exclues :
- *   /              la section y est deja
- *   /contact       le visiteur est en train de convertir, rien ne doit le detourner
- *   /confirmation  et /merci, qui ne sont pas des pages de lecture
- *   /404
- *   /en/*          la section n'existe que sur l'accueil francais : y renvoyer
- *                  ferait sortir de l'anglais un visiteur anglophone, ce que
- *                  l'ensemble du travail de ce jour visait justement a eviter.
- *
- * Le lien est une navigation complete et non un Link de wouter : le site n'a
- * aucune gestion d'ancre, et seul le navigateur sait positionner /#chantiers.
+ *   /                        la section figure deja sur l'accueil
+ *   /chantiers-en-chiffres   et sa version anglaise : on y est
+ *   /contact                 le visiteur convertit, rien ne doit le detourner
+ *   /confirmation, /merci, /404
  */
-const EXCLUES = ['/', '/contact', '/confirmation', '/merci', '/404'];
+const EXCLUES = [
+  '/',
+  '/contact',
+  '/confirmation',
+  '/merci',
+  '/404',
+  '/chantiers-en-chiffres',
+  '/en/contact',
+  '/en/projects-in-figures',
+];
 
-const TEXTES = {
-  phrase:
-    'Nous avons traité 5 500 m² en cinq matériaux en deux mois, dans un établissement resté ouvert.',
-  phraseExpertises:
-    'Cinq de ces matériaux ont été traités sur un même chantier : 5 500 m² en deux mois, dans un établissement resté ouvert.',
-  lien: 'Les deux chantiers en chiffres',
+const T = {
+  fr: {
+    chiffre: '5 500 m²',
+    tete: 'en cinq matériaux, en deux mois',
+    corps: 'dans un établissement resté ouvert. Et 4 300 m² de textile traités en 21 jours dans un palace en exploitation.',
+    lien: 'Les deux chantiers en chiffres',
+    href: '/chantiers-en-chiffres',
+  },
+  en: {
+    chiffre: '5,500 m²',
+    tete: 'across five materials, in two months',
+    corps: 'in an establishment that stayed open. And 4,300 m² of textiles treated in 21 days in a working palace hotel.',
+    lien: 'Both projects, in figures',
+    href: '/en/projects-in-figures',
+  },
 };
 
 export default function RappelChantiers() {
@@ -40,18 +52,24 @@ export default function RappelChantiers() {
   const { language } = useLanguage();
   const chemin = normalise(location);
 
-  if (language !== 'fr') return null;
   if (EXCLUES.includes(chemin)) return null;
-  if (chemin.startsWith('/en')) return null;
+  // L'arabe et l'espagnol n'ont pas d'adresse propre : les y envoyer afficherait
+  // la page francaise. On s'abstient plutot que de casser leur langue.
+  if (language !== 'fr' && language !== 'en') return null;
 
-  const surExpertises = chemin === '/materiaux-expertises';
+  const t = language === 'en' ? T.en : T.fr;
 
   return (
     <aside className="np-rappel">
-      <p>
-        {surExpertises ? TEXTES.phraseExpertises : TEXTES.phrase}{' '}
-        <a href="/#chantiers">{TEXTES.lien}</a>
-      </p>
+      <div className="np-rappel-boite">
+        <p className="np-rappel-chiffre">{t.chiffre}</p>
+        <p className="np-rappel-texte">
+          <strong>{t.tete}</strong>, {t.corps}
+        </p>
+        <Link href={t.href} className="np-rappel-lien">
+          {t.lien}
+        </Link>
+      </div>
     </aside>
   );
 }
