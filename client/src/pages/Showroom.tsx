@@ -370,14 +370,37 @@ export default function Showroom() {
             >
               {image.isVideo ? (
                 <div className="relative w-full h-64 bg-black">
-                  {/* Vignette : une vraie image, pas un element video.
-                      Le poster d'une balise video n'est pas indexe comme image,
-                      et preload="metadata" telechargeait l'en-tete des trois
-                      videos a chaque ouverture de la page. */}
-                  <LazyImage
-                    src={vignette(image.videoPoster)}
-                    alt={`${tx(image.titleKey, image.title)} - NanoProtects Marrakech`}
+                  {/*
+                    Un vrai element video, et non une image, avec preload="none".
+
+                    Pourquoi un element video : la page declare quatre
+                    VideoObject en JSON-LD, mais l'adresse du fichier .mp4
+                    n'apparaissait nulle part dans le HTML pre-rendu. Elle
+                    n'etait injectee qu'au clic, par le JavaScript de la
+                    visionneuse. Google voyait donc une declaration sans lecteur
+                    et repondait "No video indexed" dans Search Console.
+
+                    Pourquoi preload="none" et non "metadata" : "none" ne
+                    telecharge strictement rien, pas meme l'en-tete. Les quatre
+                    en-tetes representaient environ 440 Ko a chaque ouverture de
+                    la page, ce qui avait motive le retrait de l'element video.
+                    Ici l'element ne sert qu'a afficher son poster et a declarer
+                    le fichier : la lecture se fait dans la visionneuse, qui
+                    garde son propre preload="metadata".
+
+                    Le poster utilise la vignette et non l'image pleine. Il se
+                    charge sans differe, contrairement a LazyImage, soit au plus
+                    93 Ko pour les quatre cases reunies.
+                  */}
+                  <video
+                    src={image.videoMp4}
+                    poster={vignette(image.videoPoster)}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                    preload="none"
+                    muted
+                    playsInline
+                    tabIndex={-1}
+                    aria-label={`${tx(image.titleKey, image.title)} - NanoProtects Marrakech`}
                   />
                   <div className="absolute inset-0 flex items-center justify-center bg-black/40 group-hover:bg-black/50 transition pointer-events-none">
                     <div className="text-white text-4xl">▶</div>

@@ -10,7 +10,11 @@ const PAGE_URL = 'https://nanoprotects.com/renovation-carreaux-ciment-beldi-marr
 const SITE_URL = 'https://nanoprotects.com/';
 const PHONE_DISPLAY = '+212 675 971 971';
 const PHONE_TEL = '+212675971971';
-const WHATSAPP_URL = 'https://wa.me/212675971971';
+// Message pre-rempli : sans lui, le visiteur arrive sur une conversation
+// WhatsApp vide et doit rediger lui-meme, au moment precis ou il se decide.
+const WHATSAPP_URL =
+  'https://wa.me/212675971971?text=' +
+  encodeURIComponent('Bonjour, je vous contacte depuis votre page sur les carreaux beldi.');
 
 // Image de tete de la page : un sol de restaurant en carreaux de ciment beldi
 // borde de zellige, photographie avant et apres. C'est l'element le plus grand

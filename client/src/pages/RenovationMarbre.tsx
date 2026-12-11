@@ -13,7 +13,11 @@ import Navigation from '@/components/Navigation';
 const PAGE_URL = 'https://nanoprotects.com/renovation-marbre-marrakech/';
 const SITE_URL = 'https://nanoprotects.com/';
 const PHONE_TEL = '+212675971971';
-const WHATSAPP_URL = 'https://wa.me/212675971971';
+// Message pre-rempli : sans lui, le visiteur arrive sur une conversation
+// WhatsApp vide et doit rediger lui-meme, au moment precis ou il se decide.
+const WHATSAPP_URL =
+  'https://wa.me/212675971971?text=' +
+  encodeURIComponent('Bonjour, je vous contacte depuis votre page sur le marbre.');
 
 // Image de tete : marbre noir dont le calcaire a ete retire, puis traite
 // antiderapant. C'est le plus grand element du premier ecran, donc celui qui

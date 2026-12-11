@@ -10,10 +10,22 @@ const PAGE_URL = 'https://nanoprotects.com/renovation-pierre-de-taza-marrakech/'
 const SITE_URL = 'https://nanoprotects.com/';
 const PHONE_DISPLAY = '+212 675 971 971';
 const PHONE_TEL = '+212675971971';
-const WHATSAPP_URL = 'https://wa.me/212675971971';
+// Message pre-rempli : sans lui, le visiteur arrive sur une conversation
+// WhatsApp vide et doit rediger lui-meme, au moment precis ou il se decide.
+// La pastille flottante le fait depuis le lot 1, ces boutons de page non.
+const WHATSAPP_URL =
+  'https://wa.me/212675971971?text=' +
+  encodeURIComponent('Bonjour, je vous contacte depuis votre page sur la pierre de Taza.');
 
 const VIDEO_MP4 = '/images/showroom/pierre-taza-test-eau-plage-piscine.mp4';
 const VIDEO_POSTER = '/images/showroom/pierre-taza-test-eau-plage-piscine-poster.webp';
+
+// Les trois photos du bandeau existent en 700 pixels dans le sous-dossier
+// thumb, deja genere pour la galerie du showroom.
+function vignetteTaza(src: string): string {
+  const i = src.lastIndexOf('/');
+  return `${src.slice(0, i)}/thumb${src.slice(i)}`;
+}
 
 const PUBLISHED = '2026-12-02';
 
@@ -315,22 +327,46 @@ export default function RenovationPierreTaza() {
               {[
                 {
                   src: '/images/showroom/pierre-taza-plage-piscine-traite-non-traite.webp',
+                  h: 485,
                   alt: 'Plage de piscine en pierre de Taza, zone non traitée et zone hydrofuge et oléofuge, Marrakech',
                   legende: 'Plage de piscine. À gauche la zone non traitée, à droite la zone hydrofuge et oléofuge. Même eau, même sol, au même instant.',
                 },
                 {
                   src: '/images/showroom/pierre-taza-grise-patio-arcades.webp',
+                  h: 390,
                   alt: 'Dalles de pierre de Taza grise dans un patio à arcades, avant et après rénovation, Marrakech',
                   legende: 'Patio à arcades en pierre de Taza grise. La pierre se rencontre en gris et en beige : les deux reçoivent le même traitement.',
                 },
                 {
                   src: '/images/showroom/pierre-taza-mur-salle-de-bain-coulures.webp',
+                  h: 485,
                   alt: 'Mur de salle de bain en pierre de Taza, retrait des coulures et protection hydrofuge, Marrakech',
                   legende: 'Mur de salle de bain. Retrait des coulures, puis protection hydrofuge. La pierre garde son aspect mat.',
                 },
               ].map((p) => (
                 <li key={p.src} className="rounded-lg overflow-hidden" style={{ backgroundColor: 'rgba(255,255,255,0.92)', border: '1px solid rgba(167,92,22,0.25)' }}>
-                  <img src={p.src} alt={p.alt} className="w-full h-44 object-cover" width={1400} height={970} loading="lazy" decoding="async" />
+                  {/*
+                    Deux largeurs declarees, et le navigateur choisit.
+
+                    Ces trois cases font environ 326 pixels de large a l'ecran.
+                    La page servait le fichier de 1400 pixels a tout le monde,
+                    soit 423 Ko pour les trois. Un ecran ordinaire n'a besoin
+                    que de la version 700, qui pese 105 Ko a elle trois, et un
+                    ecran retina prend la version 1400 comme avant. Personne ne
+                    perd en qualite, et la plupart des visiteurs economisent
+                    318 Ko.
+                  */}
+                  <img
+                    src={vignetteTaza(p.src)}
+                    srcSet={`${vignetteTaza(p.src)} 700w, ${p.src} 1400w`}
+                    sizes="(min-width: 768px) 33vw, 100vw"
+                    alt={p.alt}
+                    className="w-full h-44 object-cover"
+                    width={700}
+                    height={p.h}
+                    loading="lazy"
+                    decoding="async"
+                  />
                   <p className="text-sm text-gray-700 leading-relaxed p-4">{p.legende}</p>
                 </li>
               ))}

@@ -14,7 +14,8 @@ const PAGE_URL = 'https://nanoprotects.com/nettoyage-bejmat-marrakech/';
 const SITE_URL = 'https://nanoprotects.com/';
 const PHONE_DISPLAY = '+212 675 971 971';
 const PHONE_TEL = '+212675971971';
-const WHATSAPP_URL = 'https://wa.me/212675971971';
+// L'adresse WhatsApp de cette page est construite dans le composant, avec un
+// message pre-rempli dans la langue affichee : voir whatsappUrl plus bas.
 
 type Item = { title: string; text: string };
 type Faq = { q: string; a: string };
@@ -329,6 +330,27 @@ export default function NettoyageBejmat() {
   const lien = useLienLocalise();
   const c = content[language] ?? content.fr;
 
+  // Message WhatsApp pre-rempli, calcule ici et non dans le dictionnaire.
+  //
+  // Sans lui, les deux boutons de cette page ouvraient une conversation vide :
+  // le visiteur devait rediger lui-meme, au moment precis ou il se decide.
+  //
+  // Il est calcule a partir de language plutot qu'ajoute au dictionnaire
+  // content, parce que ce dictionnaire est ordonne fr, ar, es, en : deux bogues
+  // livres en decembre venaient d'une insertion faite en supposant l'ordre
+  // fr, en, ar, es. Une expression explicite ne peut pas se decaler.
+  const whatsappUrl =
+    'https://wa.me/212675971971?text=' +
+    encodeURIComponent(
+      language === 'en'
+        ? 'Hello, I am contacting you from your page about bejmat cleaning.'
+        : language === 'ar'
+          ? 'مرحبا، أتواصل معكم من صفحتكم الخاصة بتنظيف البجماط.'
+          : language === 'es'
+            ? 'Hola, les contacto desde su página sobre la limpieza del bejmat.'
+            : 'Bonjour, je vous contacte depuis votre page sur le nettoyage du bejmat.',
+    );
+
   // En francais, le titre est gere par SEOUpdater (App.tsx) pour rester identique au pre-rendu.
   useEffect(() => {
     // Francais et anglais : le titre est pose par SEOUpdater (App.tsx), avec
@@ -415,7 +437,7 @@ export default function NettoyageBejmat() {
                 {c.ctaDiagnostic}
               </Link>
               <a
-                href={WHATSAPP_URL}
+                href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center rounded-md px-6 py-3 font-semibold min-h-[44px] border-2"
@@ -678,7 +700,7 @@ export default function NettoyageBejmat() {
                 {c.ctaDiagnostic}
               </Link>
               <a
-                href={WHATSAPP_URL}
+                href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center rounded-md px-6 py-3 font-semibold min-h-[44px] border-2"

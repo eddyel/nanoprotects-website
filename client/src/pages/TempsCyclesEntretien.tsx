@@ -9,7 +9,11 @@ const PAGE_URL = 'https://nanoprotects.com/temps-cycles-entretien-sols-hotelleri
 const SITE_URL = 'https://nanoprotects.com/';
 const PHONE_DISPLAY = '+212 675 971 971';
 const PHONE_TEL = '+212675971971';
-const WHATSAPP_URL = 'https://wa.me/212675971971';
+// Message pre-rempli : sans lui, le visiteur arrive sur une conversation
+// WhatsApp vide et doit rediger lui-meme, au moment precis ou il se decide.
+const WHATSAPP_URL =
+  'https://wa.me/212675971971?text=' +
+  encodeURIComponent('Bonjour, je vous contacte après avoir lu votre page sur les temps et cycles d’entretien.');
 
 const SRC_ISSA = 'https://www.kimpaper.com/wp-content/resources/Kim-Paper-ISSA-Cleaning-Times.pdf';
 const SRC_ISSA_ORG = 'https://www.issa.com/cleaning-times/';

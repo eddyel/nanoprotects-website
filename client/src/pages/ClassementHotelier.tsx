@@ -10,7 +10,11 @@ const PAGE_URL = 'https://nanoprotects.com/classement-hotelier-maroc-etat-des-so
 const SITE_URL = 'https://nanoprotects.com/';
 const PHONE_DISPLAY = '+212 675 971 971';
 const PHONE_TEL = '+212675971971';
-const WHATSAPP_URL = 'https://wa.me/212675971971';
+// Message pre-rempli : sans lui, le visiteur arrive sur une conversation
+// WhatsApp vide et doit rediger lui-meme, au moment precis ou il se decide.
+const WHATSAPP_URL =
+  'https://wa.me/212675971971?text=' +
+  encodeURIComponent('Bonjour, je vous contacte après avoir lu votre page sur le classement hôtelier.');
 
 const ARRETE_URL = 'https://mtaess.gov.ma/wp-content/uploads/2025/06/Arrete-985-24-fixant-les-normes-de-classement-des-etablissements-dhebergement-touristique.pdf';
 const MINISTERE_URL = 'https://mtaess.gov.ma/fr/hebergement-touristique-2-500-etablissements-sous-visites-mysteres-des-mai-2026/';
