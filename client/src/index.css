@@ -636,7 +636,7 @@
 }
 
 /* ---------------------------------------------------------------------------
-   Rappel des deux chantiers, en bas des pages de lecture.
+   Rappel des chantiers de reference, en bas des pages de lecture.
 
    La premiere version etait une simple ligne de texte gris, jugee invisible a
    l'usage. Le chiffre porte desormais la lecture : c'est lui qu'on retient, et

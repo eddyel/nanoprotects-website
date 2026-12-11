@@ -109,8 +109,8 @@ const pageSeoFr: Record<string, { title: string; description: string }> = {
     description: "Demandez votre diagnostic gratuit et sans engagement pour vos surfaces : bejmat, zellige, marbre, pierre de Taza. Réponse sous 24 heures ouvrées.",
   },
   "/chantiers-en-chiffres": {
-    title: "Deux chantiers en chiffres | NanoProtects Marrakech",
-    description: "5 500 m² en cinq matériaux en deux mois, et 4 300 m² de textile en 21 jours, dans des établissements restés ouverts. Nos chantiers de référence.",
+    title: "Quatre chantiers en chiffres | NanoProtects",
+    description: "12 450 m² sur quatre chantiers de référence, dans des établissements pour la plupart restés ouverts. Les surfaces, les matériaux et les délais réels.",
   },
 };
 
@@ -141,8 +141,8 @@ const pageSeoEn: Record<string, { title: string; description: string }> = {
     description: "Deep cleaning, varnish stripping and invisible protection of bejmat floors for hotels and riads in Marrakech. Maintained in cycles, not promised in years.",
   },
   "/en/projects-in-figures": {
-    title: "Two Projects in Figures | NanoProtects Marrakech",
-    description: "5,500 m² across five materials in two months, and 4,300 m² of textiles in 21 days, both in establishments that stayed open. Our reference projects.",
+    title: "Four Projects in Figures | NanoProtects",
+    description: "12,450 m² across four reference projects, most of them in establishments that stayed open. The real surfaces, materials and timescales.",
   },
   "/en/showroom": {
     title: "Before and After | Our Work in Marrakech Riads",

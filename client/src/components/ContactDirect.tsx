@@ -34,7 +34,7 @@ const SUJETS: Record<string, string> = {
   '/nos-realisations': 'apres avoir vu vos realisations',
   '/classement-hotelier-maroc-etat-des-sols': 'au sujet du classement hotelier',
   '/temps-cycles-entretien-sols-hotellerie': 'au sujet des cycles d entretien',
-  '/chantiers-en-chiffres': 'apres avoir lu vos deux chantiers de reference',
+  '/chantiers-en-chiffres': 'apres avoir lu vos chantiers de reference',
 };
 
 /**
@@ -56,7 +56,7 @@ const SUJETS_EN: Record<string, string> = {
   '/en/bejmat-cleaning-marrakech': 'about bejmat',
   '/en/materials-expertise': 'about your expertise',
   '/en/showroom': 'after seeing your work',
-  '/en/projects-in-figures': 'after reading about your two reference projects',
+  '/en/projects-in-figures': 'after reading about your reference projects',
   '/en/about': 'after reading about your company',
   '/en/why-choose-us': 'after reading why hotels work with you',
   '/en/our-method': 'about your method',

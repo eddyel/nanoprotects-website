@@ -4,7 +4,7 @@ import { useLanguage } from '@/contexts/LanguageContext';
 import { normalise } from '@/lib/langues';
 
 /**
- * Rappel des deux chantiers de reference, en bas des pages de lecture.
+ * Rappel des chantiers de reference, en bas des pages de lecture.
  *
  * Premiere version du 10 decembre 2026 : une ligne de texte gris au bas de la
  * page. Jugee "bien trop timide, pratiquement invisible" a l'usage, et elle
@@ -34,15 +34,15 @@ const T = {
   fr: {
     chiffre: '5 500 m²',
     tete: 'en cinq matériaux, en deux mois',
-    corps: 'dans un établissement resté ouvert. Et 4 300 m² de textile traités en 21 jours dans un palace en exploitation.',
-    lien: 'Les deux chantiers en chiffres',
+    corps: 'dans un établissement resté ouvert. Avec trois autres chantiers, 12 450 m² traités au total.',
+    lien: 'Les quatre chantiers en chiffres',
     href: '/chantiers-en-chiffres',
   },
   en: {
     chiffre: '5,500 m²',
     tete: 'across five materials, in two months',
-    corps: 'in an establishment that stayed open. And 4,300 m² of textiles treated in 21 days in a working palace hotel.',
-    lien: 'Both projects, in figures',
+    corps: 'in an establishment that stayed open. With three further projects, 12,450 m² treated in all.',
+    lien: 'All four projects, in figures',
     href: '/en/projects-in-figures',
   },
 };

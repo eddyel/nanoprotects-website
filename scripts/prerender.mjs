@@ -86,8 +86,8 @@ const pageSeoEn = {
     description: "Photo and video gallery of our work on bejmat, zellige, taza stone and marble in Marrakech riads and hotels. Visible results, lasting protection.",
   },
   "/en/projects-in-figures": {
-    title: "Two Projects in Figures | NanoProtects Marrakech",
-    description: "5,500 m² across five materials in two months, and 4,300 m² of textiles in 21 days, both in establishments that stayed open. Our reference projects.",
+    title: "Four Projects in Figures | NanoProtects",
+    description: "12,450 m² across four reference projects, most of them in establishments that stayed open. The real surfaces, materials and timescales.",
   },
   "/en/contact": {
     title: "Free Assessment | Contact NanoProtects Marrakech",
@@ -152,8 +152,8 @@ const pageSeo = {
     description: "Demandez votre diagnostic gratuit et sans engagement pour vos surfaces : bejmat, zellige, marbre, pierre de Taza. Réponse sous 24 heures ouvrées.",
   },
  "/chantiers-en-chiffres": {
-   title: "Deux chantiers en chiffres | NanoProtects Marrakech",
-   description: "5 500 m² en cinq matériaux en deux mois, et 4 300 m² de textile en 21 jours, dans des établissements restés ouverts. Nos chantiers de référence.",
+   title: "Quatre chantiers en chiffres | NanoProtects",
+   description: "12 450 m² sur quatre chantiers de référence, dans des établissements pour la plupart restés ouverts. Les surfaces, les matériaux et les délais réels.",
  },
 };
 
@@ -205,6 +205,17 @@ const requiredMarkers = {
     '"@type":"FAQPage"',
     '"@type":"Service"',
   ],
+  // Les quatre chantiers sont rendus depuis un tableau. Si ce tableau se vide
+  // ou si la boucle regresse, la page resterait valide et perdrait sa raison
+  // d'etre sans que rien ne le signale : d'ou un marqueur par chantier.
+  "/chantiers-en-chiffres": [
+    "Quatre chantiers, en chiffres",
+    "12 450 m² traités sur ces quatre chantiers",
+    "5 500 m² rénovés et protégés en deux mois",
+    "4 300 m² de textile traités en 21 jours",
+    "1 800 m² de plages de piscine en pierre de Taza",
+    "850 m² dans un riad de prestige",
+  ],
   "/classement-hotelier-maroc-etat-des-sols": [
     "Classement hôtelier au Maroc : ce que la réforme exige de vos sols",
     "Ce que les grilles demandent aux sols",
@@ -229,7 +240,7 @@ const requiredMarkers = {
   "/": [
     "NanoProtects, nettoyage et protection des surfaces traditionnelles marocaines",
     "On ne prot\u00e8ge bien que ce qui a \u00e9t\u00e9 remis en \u00e9tat",
-    "Deux chantiers, en chiffres",
+    "Quatre chantiers, en chiffres",
     "5 500 m\u00b2 r\u00e9nov\u00e9s et prot\u00e9g\u00e9s en deux mois",
     "4 300 m\u00b2 de textile trait\u00e9s en 21 jours",
     '"@type":"FAQPage"',

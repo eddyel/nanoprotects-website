@@ -343,13 +343,13 @@ export default function Home() {
           {/* Reference chiffree. Remontee en 3e position le 10 dec. 2026 : la
               section etait 6e sur 8, a 67 % de la page, soit huit ecrans de
               defilement sur mobile ou se trouvent 60,8 % des visiteurs.
-              Le detail des deux chantiers vit sur /chantiers-en-chiffres, qui a
+              Le detail des chantiers vit sur /chantiers-en-chiffres, qui a
               sa propre adresse indexable et existe en anglais : repeter ici le
               texte integral creerait un doublon entre deux pages du site. */}
           <section id="chantiers" className="np-ancre py-14 px-4 md:px-8">
             <div className="max-w-5xl mx-auto">
               <h2 className="font-display text-2xl md:text-3xl font-bold mb-6" style={{ color: BRAND }}>
-                Deux chantiers, en chiffres
+                Quatre chantiers, en chiffres
               </h2>
               <div className="rounded-lg p-6 md:p-8 max-w-3xl" style={cardStyle}>
                 <p className="text-gray-800 text-lg leading-relaxed mb-4">
@@ -362,6 +362,11 @@ export default function Home() {
                   Tentures, mobilier tapissé des suites et des villas, moquettes de tous les couloirs, nettoyés sur
                   site sans démontage.
                 </p>
+                <p className="text-gray-800 text-lg leading-relaxed mb-5">
+                  Et deux autres chantiers : <strong>1 800 m² de plages de piscine en pierre de Taza en trois
+                  jours</strong>, puis <strong>850 m² dans un riad de prestige</strong>, sols, murs, stuc et miroirs,
+                  en 18 jours. <strong>12 450 m² traités au total.</strong>
+                </p>
                 <p className="text-sm text-gray-600">
                   Nous ne nommons pas nos clients sans leur accord écrit. Les références nominatives sont
                   communiquées sur demande, après autorisation de l’établissement.
@@ -373,7 +378,7 @@ export default function Home() {
                   className="font-bold underline underline-offset-4"
                   style={{ color: BRAND }}
                 >
-                  Le détail des deux chantiers &rarr;
+                  Les quatre chantiers en chiffres &rarr;
                 </Link>
                 <Link
                   href="/showroom"
