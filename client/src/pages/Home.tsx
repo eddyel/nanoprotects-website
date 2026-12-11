@@ -217,13 +217,13 @@ export default function Home() {
 
         <div className="absolute bottom-4 left-0 right-0 z-10 flex justify-center items-center gap-6 md:gap-8 md:bottom-2">
           <a href="https://web.facebook.com/NanoProtects" target="_blank" rel="noopener noreferrer" className="text-white/75 hover:text-[#A75C16] transition-all duration-300 hover:scale-110 p-1" aria-label="Visit NanoProtects on Facebook">
-            <SiFacebook className="w-7 h-7" />
+            <SiFacebook className="w-7 h-7" aria-hidden="true" focusable="false" />
           </a>
           <a href="https://www.linkedin.com/company/nanoprotects" target="_blank" rel="noopener noreferrer" className="text-white/75 hover:text-[#A75C16] transition-all duration-300 hover:scale-110 p-1" aria-label="Visit NanoProtects on LinkedIn">
-            <SiLinkedin className="w-7 h-7" />
+            <SiLinkedin className="w-7 h-7" aria-hidden="true" focusable="false" />
           </a>
           <a href="https://www.instagram.com/nanoprotects" target="_blank" rel="noopener noreferrer" className="text-white/75 hover:text-[#A75C16] transition-all duration-300 hover:scale-110 p-1" aria-label="Visit NanoProtects on Instagram">
-            <SiInstagram className="w-7 h-7" />
+            <SiInstagram className="w-7 h-7" aria-hidden="true" focusable="false" />
           </a>
         </div>
       </section>

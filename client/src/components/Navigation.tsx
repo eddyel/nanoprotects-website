@@ -230,7 +230,7 @@ export default function Navigation() {
             <a href="https://www.instagram.com/nanoprotects" target="_blank" rel="noopener noreferrer" className="text-white/80 hover:text-[#A75C16] transition-all duration-300 hover:scale-110 rounded p-1" aria-label="Visit NanoProtects on Instagram"><SiInstagram className="w-6 h-6" aria-hidden="true" focusable="false" /></a>
 
             <Select value={language} onValueChange={changerLangue}>
-              <SelectTrigger className="w-auto border-0 bg-transparent text-white hover:bg-white/10 focus:ring-0 px-3 py-1.5 h-auto"><SelectValue placeholder="Language" /></SelectTrigger>
+              <SelectTrigger aria-label={language === 'en' ? 'Choose a language' : 'Choisir la langue'} className="w-auto border-0 bg-transparent text-white hover:bg-white/10 focus:ring-0 px-3 py-1.5 h-auto"><SelectValue placeholder="Language" /></SelectTrigger>
               <SelectContent className="bg-secondary border-white/20">
                 {languages.map((lang) => (
                   <SelectItem key={lang.code} value={lang.code} className="text-white hover:bg-white/10 focus:bg-white/10 cursor-pointer">{lang.label}</SelectItem>
@@ -325,7 +325,7 @@ export default function Navigation() {
 
                       <div className="pt-4">
                         <Select value={language} onValueChange={(value) => { changerLangue(value); setMobileMenuOpen(false); }}>
-                          <SelectTrigger className="w-full border border-white/20 bg-white/10 text-white focus:ring-0 py-2 min-h-[44px]"><SelectValue placeholder="Language" /></SelectTrigger>
+                          <SelectTrigger aria-label={language === 'en' ? 'Choose a language' : 'Choisir la langue'} className="w-full border border-white/20 bg-white/10 text-white focus:ring-0 py-2 min-h-[44px]"><SelectValue placeholder="Language" /></SelectTrigger>
                           <SelectContent className="bg-secondary border-white/20">
                             {languages.map((lang) => (
                               <SelectItem key={lang.code} value={lang.code} className="text-white hover:bg-white/10 focus:bg-white/10 cursor-pointer">{lang.label}</SelectItem>
